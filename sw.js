@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = '6';
+const BUILD = '7';
 const tafsir = new URL('tafsir-muyassar-v1.0.1.json',self.registration.scope).href;
 const scope = self.registration.scope;
 const prefix = `quran-private-shell:${scope}:`;
