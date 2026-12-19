@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="quran-app-shell" content="1">
-<meta name="quran-app-release" content="10">
+<meta name="quran-app-release" content="11">
 <!--
   Tanzil Quran Text
   Copyright (C) 2007-2021 Tanzil Project
@@ -343,8 +343,6 @@ body:has(#tafsir-sheet[open]){overflow:hidden}
 .adh-surah-tracked:first-child{margin-block-start:4px}
 .adh-surah-tracked h4{color:var(--ink);font-size:14px;margin-block-end:5px}
 .adh-surah-tracked .adh-basmala{color:var(--muted);margin-block-end:12px}
-.adh-verse{padding-block:7px;border-block-start:1px solid var(--line)}
-.adh-verse .adh-text{margin-block:0 3px}
 .adh-counter{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-block:4px 8px}
 .adh-counter button{min-height:44px;padding:5px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .adh-counter [data-adh-count]{font-variant-numeric:tabular-nums}
@@ -1113,7 +1111,7 @@ function adhValue(key,max){
 const adhCountLabel=(n,max)=>max?(n===max?`تمّ ${ard(n)} من ${ard(max)}`:`${ard(n)} من ${ard(max)}`):ard(n);
 function adhCounter(key,title,scope,max=null){
   const n=adhValue(key,max);
-  const label=scope==='ayah'?'عدّاد الآية':scope==='surah'?'السورة كاملة':'العدّاد';
+  const label=scope==='surah'?'السورة كاملة':'العدّاد';
   return `<div class="adh-counter" data-counter-scope="${scope}" data-counter-max="${max||''}">
     <button type="button" data-adh-count="${key}" aria-labelledby="adh-scope-${key} adh-value-${key} adh-subject-${key}" ${max&&n===max?'disabled':''}><span id="adh-scope-${key}">${label}</span> · <bdi id="adh-value-${key}" data-adh-value>${adhCountLabel(n,max)}</bdi></button>
     <button type="button" data-adh-reset="${key}" aria-label="تصفير العدّاد: ${title}" ${n?'':'hidden'}>تصفير</button>
@@ -1133,15 +1131,15 @@ function adhCard(id){
     const name=surahName(s), lines=DATA.verses[s-1];
     if(!daily)return `<div class="adh-surah"><small>${name}</small><p class="adh-text">${DATA.basmalah}<br>${lines.map(verse).join(' ')}</p></div>`;
     const key=`${id}-s${s}`;
-    // The attested repetition applies to the whole surah, never to the individual ayah counters.
+    // The attested repetition applies to the whole surah.
     return `<section class="adh-surah adh-surah-tracked" aria-label="سورة ${name}"><h4>${name}</h4>
       ${item.quantity?adhCounter(key,`سورة ${name}`,'surah',item.quantity):''}
       <p class="adh-text adh-basmala">${DATA.basmalah}</p>
-      ${lines.map((a,j)=>`<div class="adh-verse"><p class="adh-text">${verse(a,j)}</p>${adhCounter(`${key}-a${j+1}`,`${name}، الآية ${ard(j+1)}`,'ayah')}</div>`).join('')}
+      <p class="adh-text">${lines.map(verse).join(' ')}</p>
     </section>`;
   };
   return `<article class="card adh-card" aria-labelledby="adh-title-${id}" data-adh-card="${id}">
-    <div class="adh-heading"><${daily?'h3':'h4'} id="adh-title-${id}">${item.title}</${daily?'h3':'h4'}>${item.quantity?`<span class="adh-count">${isQuran?`كل سورة ${ard(item.quantity)} مرات`:`× <bdi>${ard(item.quantity)}</bdi>`}</span>`:''}</div>
+    <div class="adh-heading"><${daily?'h3':'h4'} id="adh-title-${id}">${item.title}</${daily?'h3':'h4'}>${item.quantity&&!isQuran?`<span class="adh-count">× <bdi>${ard(item.quantity)}</bdi></span>`:''}</div>
     <div class="adh-actions">${ADH_TRACKS[id]?`<button type="button" data-adh-play="${id}" aria-labelledby="adh-play-label-${id} adh-title-${id}"><span id="adh-play-label-${id}">▶ استمع</span></button>`:''}</div>
     <p class="adh-status" role="status" data-adh-status></p>
     ${isQuran?item.text.map(qtext).join(''):`<p class="adh-text${daily?'':' adh-text-dua'}">${item.text}</p>${daily||item.quantity?adhCounter(id,item.title,'dua',item.quantity):''}`}
@@ -1153,7 +1151,7 @@ function adhCard(id){
 }
 function viewAdhkar(){
   const labels=Object.entries(ADH_MODES).map(([key,label])=>`<button type="button" data-adh-mode="${key}" aria-pressed="${adhMode===key}">${label}</button>`).join('');
-  const summary=adhMode==='duas'?'أدعية مأثورة مرتبة حسب الموضوع، مع معانيها وما ثبت في فضلها.':'عدّاد كل آية مفتوح. تكرار السور يُحسب للسورة كاملة.';
+  const summary=adhMode==='duas'?'أدعية مأثورة مرتبة حسب الموضوع، مع معانيها وما ثبت في فضلها.':'تكرار كل سورة بيتحسب من العدّاد تحت اسمها.';
   const contents=adhMode==='duas'?ADH_DATA.groups.map(([topic,ids],i)=>`<section aria-labelledby="adh-group-${i}"><h3 class="adh-section-title" id="adh-group-${i}">${topic}</h3>${ids.map(adhCard).join('')}</section>`).join(''):ADH_DATA[adhMode].map(adhCard).join('');
   return `${pageTitle(ADH_MODES[adhMode],summary)}<div class="adh-nav" role="group" aria-label="الأذكار والأدعية">${labels}</div><p class="adh-meta">${Object.keys(ADH_TRACKS).length?'الصوت المسجّل: محمد جمعة لـ <a href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer">OpenDua</a>.':'مصادر الأذكار والأدعية مكتوبة تحت كل نص.'}</p>${contents}${Object.keys(ADH_TRACKS).length?'<p class="adh-meta">'+ADH_AUDIO_CREDIT+'</p>':''}`;
 }
