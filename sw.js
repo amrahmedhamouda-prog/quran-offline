@@ -1,9 +1,10 @@
 'use strict';
-const BUILD = '5';
+const BUILD = '6';
+const tafsir = new URL('tafsir-muyassar-v1.0.1.json',self.registration.scope).href;
 const scope = self.registration.scope;
 const prefix = `quran-private-shell:${scope}:`;
 const version = `${prefix}${BUILD}`;
-const items = ['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const items = ['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png',tafsir];
 const urls = new Set(items.map(path => new URL(path, scope).href));
 const launch = scope;
 const appShell = async response => response.ok && !response.redirected &&
@@ -35,6 +36,7 @@ self.addEventListener('fetch', event => {
   if (!isLaunch && !urls.has(req.url)) return;
   event.respondWith((async () => {
     // A versioned update link has the same offline shell as the installed icon.
+    if(req.url===tafsir){const saved=await (await caches.open(version)).match(tafsir);if(saved)return saved;}
     try {
       const response = await fetch(req, {cache:'no-store'});
       if (response.ok) return response;
