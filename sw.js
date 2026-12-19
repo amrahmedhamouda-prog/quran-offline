@@ -1,10 +1,11 @@
 'use strict';
-const BUILD = '7';
+const BUILD = '8';
+const adhkarAudio = new URL('adhkar-audio-v1.bin',self.registration.scope).href;
 const tafsir = new URL('tafsir-muyassar-v1.0.1.json',self.registration.scope).href;
 const scope = self.registration.scope;
 const prefix = `quran-private-shell:${scope}:`;
 const version = `${prefix}${BUILD}`;
-const items = ['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png',tafsir];
+const items = ['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png',tafsir,adhkarAudio];
 const urls = new Set(items.map(path => new URL(path, scope).href));
 const launch = scope;
 const appShell = async response => response.ok && !response.redirected &&
@@ -16,7 +17,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   for (const url of urls) {
     const response = await fetch(url === launch ? new URL('./?v='+BUILD, scope) : url, {cache:'no-store', credentials:'same-origin', redirect:'error'});
     const mime = (response.headers.get('Content-Type') || '').toLowerCase();
-    if (!response.ok || (url === launch ? !(await appShell(response)) : url.endsWith('.png') ? !mime.includes('image/png') : !mime.includes('json') && !mime.includes('webmanifest')))
+    if (!response.ok || (url === launch ? !(await appShell(response)) : url.endsWith('.png') ? !mime.includes('image/png') : url===adhkarAudio ? !mime.includes('octet-stream') && !mime.includes('audio/') : !mime.includes('json') && !mime.includes('webmanifest')))
       throw new Error('The app files could not be saved for offline use.');
     await cache.put(url, response);
   }
@@ -36,7 +37,7 @@ self.addEventListener('fetch', event => {
   if (!isLaunch && !urls.has(req.url)) return;
   event.respondWith((async () => {
     // A versioned update link has the same offline shell as the installed icon.
-    if(req.url===tafsir){const saved=await (await caches.open(version)).match(tafsir);if(saved)return saved;}
+    if(req.url===tafsir||req.url===adhkarAudio){const saved=await (await caches.open(version)).match(req.url);if(saved)return saved;}
     try {
       const response = await fetch(req, {cache:'no-store'});
       if (response.ok) return response;

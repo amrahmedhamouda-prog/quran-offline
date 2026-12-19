@@ -1,0 +1,25 @@
+Recitation by Muhammad Jumah for OpenDua.
+Licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Publisher terms: https://opendua.org/licence/audio
+Original recordings (unedited; bundled as concatenated independent MP3 byte ranges): OpenDua audio v0.0.3.
+
+ikhlas: https://audio.opendua.org/hisn/v0.0.3/OD-076.mp3
+sayyid: https://audio.opendua.org/hisn/v0.0.3/OD-079.mp3
+protect: https://audio.opendua.org/hisn/v0.0.3/OD-086.mp3
+afiyah: https://audio.opendua.org/hisn/v0.0.3/OD-084.mp3
+tasbih: https://audio.opendua.org/hisn/v0.0.3/OD-091.mp3
+byyou-am: https://audio.opendua.org/hisn/v0.0.3/OD-078-1.mp3
+byyou-pm: https://audio.opendua.org/hisn/v0.0.3/OD-078-2.mp3
+juwayriyah: https://audio.opendua.org/hisn/v0.0.3/OD-094.mp3
+evening-refuge: https://audio.opendua.org/hisn/v0.0.3/OD-097.mp3
+good: https://audio.opendua.org/hisn/v0.0.3/OD-235.mp3
+guidance: https://audio.opendua.org/hisn/v0.0.3/OD-046.mp3
+life: https://audio.opendua.org/hisn/v0.0.3/OD-095.mp3
+yunus: https://audio.opendua.org/hisn/v0.0.3/OD-124.mp3
+distress: https://audio.opendua.org/hisn/v0.0.3/OD-125.mp3
+worry: https://audio.opendua.org/hisn/v0.0.3/OD-121.mp3
+healing: https://audio.opendua.org/hisn/v0.0.3/OD-147.mp3
+visit: https://audio.opendua.org/hisn/v0.0.3/OD-148.mp3
+prayer: https://audio.opendua.org/hisn/v0.0.3/OD-057.mp3
+refuge: https://audio.opendua.org/hisn/v0.0.3/OD-042.mp3
+ask: https://audio.opendua.org/hisn/v0.0.3/OD-262-2.mp3
