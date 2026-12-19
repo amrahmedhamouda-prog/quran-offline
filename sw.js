@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = '9';
+const BUILD = '10';
 const adhkarAudio = new URL('adhkar-audio-v1.bin',self.registration.scope).href;
 const tafsir = new URL('tafsir-muyassar-v1.0.1.json',self.registration.scope).href;
 const scope = self.registration.scope;
@@ -15,10 +15,10 @@ const appShell = async response => response.ok && !response.redirected &&
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version);
   // Reuse unchanged, versioned assets from the previous release rather than downloading them again.
-  const previous = `${prefix}8`;
-  const prior = (await caches.has(previous)) ? await caches.open(previous) : null;
+  const previous = [9,8].map(build=>`${prefix}${build}`);
+  const prior = await Promise.all((await caches.keys()).filter(key=>previous.includes(key)).map(key=>caches.open(key)));
   for (const url of urls) {
-    const saved = prior && (url === tafsir || url === adhkarAudio) ? await prior.match(url) : null;
+    const saved = (url === tafsir || url === adhkarAudio) ? (await Promise.all(prior.map(cache=>cache.match(url)))).find(Boolean) : null;
     const response = saved || await fetch(url === launch ? new URL('./?v='+BUILD, scope) : url, {cache:'no-store', credentials:'same-origin', redirect:'error'});
     const mime = (response.headers.get('Content-Type') || '').toLowerCase();
     if (!response.ok || (url === launch ? !(await appShell(response)) : url.endsWith('.png') ? !mime.includes('image/png') : url===adhkarAudio ? !mime.includes('octet-stream') && !mime.includes('audio/') : !mime.includes('json') && !mime.includes('webmanifest')))

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="quran-app-shell" content="1">
-<meta name="quran-app-release" content="9">
+<meta name="quran-app-release" content="10">
 <!--
   Tanzil Quran Text
   Copyright (C) 2007-2021 Tanzil Project
@@ -339,6 +339,21 @@ body:has(#tafsir-sheet[open]){overflow:hidden}
 .adh-surah + .adh-surah{border-block-start:1px solid var(--line);padding-block-start:8px}
 .adh-surah small{color:var(--muted);font-size:12px;font-weight:700;display:block;margin-block-start:9px}
 .adh-surah p{margin-block-start:1px}
+.adh-surah-tracked{margin-block-start:12px;padding-block-start:12px}
+.adh-surah-tracked:first-child{margin-block-start:4px}
+.adh-surah-tracked h4{color:var(--ink);font-size:14px;margin-block-end:5px}
+.adh-surah-tracked .adh-basmala{color:var(--muted);margin-block-end:12px}
+.adh-verse{padding-block:7px;border-block-start:1px solid var(--line)}
+.adh-verse .adh-text{margin-block:0 3px}
+.adh-counter{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-block:4px 8px}
+.adh-counter button{min-height:44px;padding:5px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.adh-counter [data-adh-count]{font-variant-numeric:tabular-nums}
+.adh-counter[data-counter-scope=surah] [data-adh-count],.adh-counter[data-counter-scope=dua] [data-adh-count]{background:var(--quiet)}
+.adh-counter [data-adh-count]:disabled{color:var(--muted);cursor:default}
+.adh-counter [data-adh-reset]{font-size:12px}
+.adh-haptic-setting{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:44px;font-size:14px}
+.adh-haptic-setting input{width:18px;height:18px;accent-color:var(--accent)}
+.adh-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .adh-context{background:var(--quiet);border-radius:10px;padding:7px 10px;margin:9px 0 8px;font-size:13px;line-height:1.7}
 .adh-context b{color:var(--accent)}
 .adh-context p{margin:1px 0 0}
@@ -743,6 +758,12 @@ const getTheme=key=>Object.prototype.hasOwnProperty.call(THEMES,key)?key:'cream'
 const getQuranFont=key=>Object.prototype.hasOwnProperty.call(QURAN_FONTS,key)?key:'amiri';
 state.theme=getTheme(store.get('theme','cream'));
 state.quranFont=getQuranFont(store.get('quran-font','amiri'));
+state.adhHaptic=store.get('adh-haptic',true)!==false;
+function pulseAdhCounter(){
+  if(state.adhHaptic&&typeof navigator.vibrate==='function'){
+    try{navigator.vibrate(15);}catch(e){}
+  }
+}
 function applyTheme(){
   document.documentElement.dataset.theme=state.theme;
   document.querySelector('meta[name="theme-color"]').content=THEMES[state.theme][1];
@@ -990,6 +1011,10 @@ function viewPrefs(){
   <div class="font-choices" role="group" aria-labelledby="font-title">${Object.entries(QURAN_FONTS).map(([key,label])=>`<button type="button" data-font-choice="${key}" aria-pressed="${key===state.quranFont}" onclick="selectQuranFont('${key}')">${label}</button>`).join('')}</div>
   <div class="quran-sample" aria-label="معاينة خط المصحف: ${DATA.verses[111][0]}">${DATA.verses[111][0]}</div>
   <div class="reading-size"><span>حجم الخط</span>${sizeControls()}</div></section>`;
+  const supportsHaptic=typeof navigator.vibrate==='function';
+  h+=`<section class="card settings-card"><h2 class="theme-title">عدّادات الأذكار</h2>
+    <label class="adh-haptic-setting"><input id="adh-haptic-setting" type="checkbox" ${state.adhHaptic&&supportsHaptic?'checked':''} ${supportsHaptic?'':'disabled'}> اهتزاز خفيف مع العدّ</label>
+    ${supportsHaptic?'':'<p class="settings-caption">المتصفح الحالي ما بيدعمش الاهتزاز.</p>'}</section>`;
   h+=`<div class="note">تقدر تضيف التطبيق للشاشة الرئيسية من قائمة المتصفح. افتحه بنفس المتصفح عشان تنزيلاتك وموضع قراءتك يفضلوا محفوظين.</div>`+`<section class="card settings-card" id="app-sources"><h2 class="theme-title">المصادر والتراخيص</h2>${creditsHTML()}<p class="credits">تسجيلات الأذكار والأدعية: ${ADH_AUDIO_CREDIT}</p><p class="credits">التفسير: ${sourceLink(TAFSIR_BASE,'التفسير الميسر، موسوعة القرآن الكريم')}، إصدار <bdi dir="ltr">1.0.1</bdi>، صادر عن مجمع الملك فهد لطباعة المصحف الشريف. ${sourceLink('https://quranenc.com/ar/home/about/conditions','شروط إعادة النشر')}.</p></section>`;
   h+=`<details class="credits font-licenses"><summary>رخص الخطوط الإضافية</summary>${$('#additional-font-licenses').innerHTML}</details>`;
   h+=`<h3 class="sec">قارئ المصحف الافتراضي</h3><div class="card" style="padding:4px 10px">`;
@@ -1071,20 +1096,55 @@ const ADH_AUDIO_CREDIT=`<a href="https://opendua.org/licence/audio" target="_bla
 const adhPlayer=new Audio();
 adhPlayer.preload='none';
 let adhMode='morning',adhAsset,adhURL,adhPlaying,adhTicket=0;
+// Session-local progress, including reloads on this device. Each period has its own keys.
 const adhTally={morning:{},evening:{},duas:{}};
+try{
+  const prior=JSON.parse(sessionStorage.getItem('qz:adh-counter-session')||'{}');
+  for(const mode of ['morning','evening'])Object.assign(adhTally[mode],prior[mode]);
+}catch(e){}
+function saveAdhCounters(){
+  if(adhMode==='duas')return;
+  try{sessionStorage.setItem('qz:adh-counter-session',JSON.stringify({morning:adhTally.morning,evening:adhTally.evening}));}catch(e){}
+}
+function adhValue(key,max){
+  const n=adhTally[adhMode][key];
+  return Number.isSafeInteger(n)&&n>=0?Math.min(n,max||Number.MAX_SAFE_INTEGER):0;
+}
+const adhCountLabel=(n,max)=>max?(n===max?`تمّ ${ard(n)} من ${ard(max)}`:`${ard(n)} من ${ard(max)}`):ard(n);
+function adhCounter(key,title,scope,max=null){
+  const n=adhValue(key,max);
+  const label=scope==='ayah'?'عدّاد الآية':scope==='surah'?'السورة كاملة':'العدّاد';
+  return `<div class="adh-counter" data-counter-scope="${scope}" data-counter-max="${max||''}">
+    <button type="button" data-adh-count="${key}" aria-labelledby="adh-scope-${key} adh-value-${key} adh-subject-${key}" ${max&&n===max?'disabled':''}><span id="adh-scope-${key}">${label}</span> · <bdi id="adh-value-${key}" data-adh-value>${adhCountLabel(n,max)}</bdi></button>
+    <button type="button" data-adh-reset="${key}" aria-label="تصفير العدّاد: ${title}" ${n?'':'hidden'}>تصفير</button>
+    <span class="adh-sr-only" id="adh-subject-${key}">${title}</span><span class="adh-sr-only" role="status" data-adh-progress></span>
+  </div>`;
+}
 function adhPack(){
   return adhAsset||(adhAsset=fetch('adhkar-audio-v1.bin').then(r=>{if(!r.ok)throw Error('adhkar audio');return r.arrayBuffer()}).catch(error=>{adhAsset=null;throw error}));
 }
 function adhCard(id){
   const item=ADH_DATA.entries[id];
-  const i=adhTally[adhMode][id]||0;
   const meaning=ADH_MEANINGS[id];
-  const qtext=s=>`<div class="adh-surah"><small>${surahName(s)}</small><p class="adh-text">${DATA.basmalah}<br>${DATA.verses[s-1].map((a,j)=>`${a} <span class="an" aria-hidden="true">﴿${ard(j+1)}﴾</span>`).join(' ')}</p></div>`;
+  const daily=adhMode!=='duas';
+  const isQuran=Array.isArray(item.text);
+  const verse=(a,j)=>`${a} <span class="an" aria-hidden="true">﴿${ard(j+1)}﴾</span>`;
+  const qtext=s=>{
+    const name=surahName(s), lines=DATA.verses[s-1];
+    if(!daily)return `<div class="adh-surah"><small>${name}</small><p class="adh-text">${DATA.basmalah}<br>${lines.map(verse).join(' ')}</p></div>`;
+    const key=`${id}-s${s}`;
+    // The attested repetition applies to the whole surah, never to the individual ayah counters.
+    return `<section class="adh-surah adh-surah-tracked" aria-label="سورة ${name}"><h4>${name}</h4>
+      ${item.quantity?adhCounter(key,`سورة ${name}`,'surah',item.quantity):''}
+      <p class="adh-text adh-basmala">${DATA.basmalah}</p>
+      ${lines.map((a,j)=>`<div class="adh-verse"><p class="adh-text">${verse(a,j)}</p>${adhCounter(`${key}-a${j+1}`,`${name}، الآية ${ard(j+1)}`,'ayah')}</div>`).join('')}
+    </section>`;
+  };
   return `<article class="card adh-card" aria-labelledby="adh-title-${id}" data-adh-card="${id}">
-    <div class="adh-heading"><${adhMode==='duas'?'h4':'h3'} id="adh-title-${id}">${item.title}</${adhMode==='duas'?'h4':'h3'}>${item.quantity?`<span class="adh-count">× <bdi>${ard(item.quantity)}</bdi></span>`:''}</div>
-    <div class="adh-actions">${ADH_TRACKS[id]?`<button type="button" data-adh-play="${id}" aria-labelledby="adh-play-label-${id} adh-title-${id}"><span id="adh-play-label-${id}">▶ استمع</span></button>`:''}${item.quantity?`<button type="button" data-adh-count="${id}" aria-labelledby="adh-count-label-${id} adh-title-${id}" ${i===item.quantity?'disabled':''}><span id="adh-count-label-${id}">${adhCountLabel(i,item.quantity)}</span></button><button type="button" data-adh-reset="${id}" aria-label="تصفير العداد: ${item.title}" ${!i?'hidden':''}>تصفير</button>`:''}</div>
+    <div class="adh-heading"><${daily?'h3':'h4'} id="adh-title-${id}">${item.title}</${daily?'h3':'h4'}>${item.quantity?`<span class="adh-count">${isQuran?`كل سورة ${ard(item.quantity)} مرات`:`× <bdi>${ard(item.quantity)}</bdi>`}</span>`:''}</div>
+    <div class="adh-actions">${ADH_TRACKS[id]?`<button type="button" data-adh-play="${id}" aria-labelledby="adh-play-label-${id} adh-title-${id}"><span id="adh-play-label-${id}">▶ استمع</span></button>`:''}</div>
     <p class="adh-status" role="status" data-adh-status></p>
-    ${Array.isArray(item.text)?item.text.map(qtext).join(''):`<p class="adh-text${adhMode==='duas'?' adh-text-dua':''}">${item.text}</p>`}
+    ${isQuran?item.text.map(qtext).join(''):`<p class="adh-text${daily?'':' adh-text-dua'}">${item.text}</p>${daily||item.quantity?adhCounter(id,item.title,'dua',item.quantity):''}`}
     <div class="adh-context"><b>المعنى</b><p>${meaning||item.detail}</p>${meaning&&item.mode==='context'?`<p class="adh-status">${item.detail}</p>`:''}</div>
     ${item.mode==='merit'?`<div class="adh-context adh-merit"><b>الفضل الوارد</b><p>${item.detail}</p></div>`:''}
     ${!ADH_TRACKS[id]?'<p class="adh-status">النص متاح للقراءة، ولا يوجد تسجيل مطابق لهذا اللفظ هنا بعد.</p>':''}
@@ -1093,11 +1153,10 @@ function adhCard(id){
 }
 function viewAdhkar(){
   const labels=Object.entries(ADH_MODES).map(([key,label])=>`<button type="button" data-adh-mode="${key}" aria-pressed="${adhMode===key}">${label}</button>`).join('');
-  const summary=adhMode==='duas'?'أدعية مأثورة مرتبة حسب الموضوع، مع معانيها وما ثبت في فضلها.':'ورد مختار من السنة. العداد اختياري، ويظهر لما ورد له عدد في المصدر.';
+  const summary=adhMode==='duas'?'أدعية مأثورة مرتبة حسب الموضوع، مع معانيها وما ثبت في فضلها.':'عدّاد كل آية مفتوح. تكرار السور يُحسب للسورة كاملة.';
   const contents=adhMode==='duas'?ADH_DATA.groups.map(([topic,ids],i)=>`<section aria-labelledby="adh-group-${i}"><h3 class="adh-section-title" id="adh-group-${i}">${topic}</h3>${ids.map(adhCard).join('')}</section>`).join(''):ADH_DATA[adhMode].map(adhCard).join('');
   return `${pageTitle(ADH_MODES[adhMode],summary)}<div class="adh-nav" role="group" aria-label="الأذكار والأدعية">${labels}</div><p class="adh-meta">${Object.keys(ADH_TRACKS).length?'الصوت المسجّل: محمد جمعة لـ <a href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer">OpenDua</a>.':'مصادر الأذكار والأدعية مكتوبة تحت كل نص.'}</p>${contents}${Object.keys(ADH_TRACKS).length?'<p class="adh-meta">'+ADH_AUDIO_CREDIT+'</p>':''}`;
 }
-const adhCountLabel=(n,max)=>n===max?`تمّ ${ard(max)} من ${ard(max)}`:`عددت ${ard(n)} من ${ard(max)}`;
 function adhStatus(id,msg){const node=$(`[data-adh-card="${id}"] [data-adh-status]`);if(node)node.textContent=msg;}
 function adhSync(){
   document.querySelectorAll('[data-adh-play]').forEach(btn=>{
@@ -1136,6 +1195,9 @@ adhPlayer.addEventListener('play',adhSync);
 adhPlayer.addEventListener('pause',adhSync);
 adhPlayer.addEventListener('ended',adhSync);
 audio.addEventListener('play',()=>adhPlayer.pause());
+$('#view').addEventListener('change',e=>{
+  if(e.target.id==='adh-haptic-setting'){state.adhHaptic=e.target.checked;store.set('adh-haptic',state.adhHaptic);}
+});
 $('#view').addEventListener('click',e=>{
   if(cur.tab!=='adhkar')return;
   const btn=e.target.closest('button');if(!btn)return;
@@ -1143,12 +1205,16 @@ $('#view').addEventListener('click',e=>{
   if(mode&&mode!==adhMode){adhStop();adhMode=mode;render();window.scrollTo(0,0);$(`[data-adh-mode="${mode}"]`).focus({preventScroll:true});}
   else if(btn.dataset.adhPlay)void adhPlay(btn.dataset.adhPlay);
   else if(id){
-    const box=btn.closest('.adh-card'), count=box.querySelector('[data-adh-count]'), reset=box.querySelector('[data-adh-reset]');
-    const max=ADH_DATA.entries[id].quantity;
-    const n=adhTally[adhMode][id]=btn===reset?0:Math.min(max,(adhTally[adhMode][id]||0)+1);
-    count.firstElementChild.textContent=adhCountLabel(n,max);count.disabled=n===max;reset.hidden=!n;
-    adhStatus(id,n?adhCountLabel(n,max):'العداد رجع للصفر.');
-    if(n===max)reset.focus({preventScroll:true});else if(btn===reset)count.focus({preventScroll:true});
+    const box=btn.closest('.adh-counter'), count=box.querySelector('[data-adh-count]'), reset=box.querySelector('[data-adh-reset]');
+    const max=Number(box.dataset.counterMax)||null;
+    const n=adhTally[adhMode][id]=btn===reset?0:Math.min(max||Number.MAX_SAFE_INTEGER,adhValue(id,max)+1);
+    const done=max!==null&&n===max;
+    saveAdhCounters();
+    if(btn===count)pulseAdhCounter();
+    box.querySelector('[data-adh-value]').textContent=adhCountLabel(n,max);
+    count.disabled=done;reset.hidden=!n;
+    box.querySelector('[data-adh-progress]').textContent=n?adhCountLabel(n,max):'العدّاد رجع للصفر.';
+    if(done)reset.focus({preventScroll:true});else if(btn===reset)count.focus({preventScroll:true});
   }
 });
 
