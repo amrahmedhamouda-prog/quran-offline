@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="quran-app-shell" content="1">
+<meta name="quran-app-release" content="2">
 <!--
   Tanzil Quran Text 
   Copyright (C) 2007-2021 Tanzil Project
@@ -136,13 +137,147 @@ h3.sec{font-size:14px;color:var(--muted);margin:14px 4px 8px}
 .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:26px 10px}
 .back{background:none;border:none;font-size:14px;color:var(--accent);cursor:pointer;font-family:inherit;padding:6px 0;font-weight:700}
 .toast{position:fixed;bottom:150px;left:50%;transform:translateX(-50%);background:#12352a;color:#fff;padding:9px 18px;border-radius:20px;font-size:12.5px;z-index:40;display:none;max-width:86vw;text-align:center}
+.app-setup{padding:8px 12px;margin:0 0 10px;font-size:13px}.app-setup summary{cursor:pointer;color:var(--accent);font-weight:700}.app-setup ol{margin:4px 0;padding-inline-start:21px}.app-setup p{margin:4px 0}.fallback-row{color:inherit;text-decoration:none}.fallback-row .snm,.fallback-row .smt{display:block}
 </style>
 <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="./icon-192.png">
 </head>
 <body>
 <header class="top"><h1>قرآن كريم</h1><p>مصحف يعمل بلا إنترنت — النص كامل بداخله</p></header>
-<main id="view"></main>
+<main id="view">
+<p class="note" id="startup-note" role="status">جاري تحميل المصحف…</p>
+<noscript><p class="note">شغّل JavaScript في Chrome عشان تفتح السور وتسمع التلاوات.</p></noscript>
+<div class="card" style="padding:4px 10px" aria-label="فهرس السور">
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/1"><span class="snum">١</span><span><span class="snm">سورة الفاتحة</span><span class="smt">مكية • ٧ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/2"><span class="snum">٢</span><span><span class="snm">سورة البقرة</span><span class="smt">مدنية • ٢٨٦ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/3"><span class="snum">٣</span><span><span class="snm">سورة آل عمران</span><span class="smt">مدنية • ٢٠٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/4"><span class="snum">٤</span><span><span class="snm">سورة النساء</span><span class="smt">مدنية • ١٧٦ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/5"><span class="snum">٥</span><span><span class="snm">سورة المائدة</span><span class="smt">مدنية • ١٢٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/6"><span class="snum">٦</span><span><span class="snm">سورة الأنعام</span><span class="smt">مكية • ١٦٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/7"><span class="snum">٧</span><span><span class="snm">سورة الأعراف</span><span class="smt">مكية • ٢٠٦ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/8"><span class="snum">٨</span><span><span class="snm">سورة الأنفال</span><span class="smt">مدنية • ٧٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/9"><span class="snum">٩</span><span><span class="snm">سورة التوبة</span><span class="smt">مدنية • ١٢٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/10"><span class="snum">١٠</span><span><span class="snm">سورة يونس</span><span class="smt">مكية • ١٠٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/11"><span class="snum">١١</span><span><span class="snm">سورة هود</span><span class="smt">مكية • ١٢٣ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/12"><span class="snum">١٢</span><span><span class="snm">سورة يوسف</span><span class="smt">مكية • ١١١ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/13"><span class="snum">١٣</span><span><span class="snm">سورة الرعد</span><span class="smt">مدنية • ٤٣ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/14"><span class="snum">١٤</span><span><span class="snm">سورة ابراهيم</span><span class="smt">مكية • ٥٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/15"><span class="snum">١٥</span><span><span class="snm">سورة الحجر</span><span class="smt">مكية • ٩٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/16"><span class="snum">١٦</span><span><span class="snm">سورة النحل</span><span class="smt">مكية • ١٢٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/17"><span class="snum">١٧</span><span><span class="snm">سورة الإسراء</span><span class="smt">مكية • ١١١ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/18"><span class="snum">١٨</span><span><span class="snm">سورة الكهف</span><span class="smt">مكية • ١١٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/19"><span class="snum">١٩</span><span><span class="snm">سورة مريم</span><span class="smt">مكية • ٩٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/20"><span class="snum">٢٠</span><span><span class="snm">سورة طه</span><span class="smt">مكية • ١٣٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/21"><span class="snum">٢١</span><span><span class="snm">سورة الأنبياء</span><span class="smt">مكية • ١١٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/22"><span class="snum">٢٢</span><span><span class="snm">سورة الحج</span><span class="smt">مدنية • ٧٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/23"><span class="snum">٢٣</span><span><span class="snm">سورة المؤمنون</span><span class="smt">مكية • ١١٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/24"><span class="snum">٢٤</span><span><span class="snm">سورة النور</span><span class="smt">مدنية • ٦٤ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/25"><span class="snum">٢٥</span><span><span class="snm">سورة الفرقان</span><span class="smt">مكية • ٧٧ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/26"><span class="snum">٢٦</span><span><span class="snm">سورة الشعراء</span><span class="smt">مكية • ٢٢٧ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/27"><span class="snum">٢٧</span><span><span class="snm">سورة النمل</span><span class="smt">مكية • ٩٣ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/28"><span class="snum">٢٨</span><span><span class="snm">سورة القصص</span><span class="smt">مكية • ٨٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/29"><span class="snum">٢٩</span><span><span class="snm">سورة العنكبوت</span><span class="smt">مكية • ٦٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/30"><span class="snum">٣٠</span><span><span class="snm">سورة الروم</span><span class="smt">مكية • ٦٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/31"><span class="snum">٣١</span><span><span class="snm">سورة لقمان</span><span class="smt">مكية • ٣٤ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/32"><span class="snum">٣٢</span><span><span class="snm">سورة السجدة</span><span class="smt">مكية • ٣٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/33"><span class="snum">٣٣</span><span><span class="snm">سورة الأحزاب</span><span class="smt">مدنية • ٧٣ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/34"><span class="snum">٣٤</span><span><span class="snm">سورة سبإ</span><span class="smt">مكية • ٥٤ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/35"><span class="snum">٣٥</span><span><span class="snm">سورة فاطر</span><span class="smt">مكية • ٤٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/36"><span class="snum">٣٦</span><span><span class="snm">سورة يس</span><span class="smt">مكية • ٨٣ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/37"><span class="snum">٣٧</span><span><span class="snm">سورة الصافات</span><span class="smt">مكية • ١٨٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/38"><span class="snum">٣٨</span><span><span class="snm">سورة ص</span><span class="smt">مكية • ٨٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/39"><span class="snum">٣٩</span><span><span class="snm">سورة الزمر</span><span class="smt">مكية • ٧٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/40"><span class="snum">٤٠</span><span><span class="snm">سورة غافر</span><span class="smt">مكية • ٨٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/41"><span class="snum">٤١</span><span><span class="snm">سورة فصلت</span><span class="smt">مكية • ٥٤ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/42"><span class="snum">٤٢</span><span><span class="snm">سورة الشورى</span><span class="smt">مكية • ٥٣ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/43"><span class="snum">٤٣</span><span><span class="snm">سورة الزخرف</span><span class="smt">مكية • ٨٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/44"><span class="snum">٤٤</span><span><span class="snm">سورة الدخان</span><span class="smt">مكية • ٥٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/45"><span class="snum">٤٥</span><span><span class="snm">سورة الجاثية</span><span class="smt">مكية • ٣٧ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/46"><span class="snum">٤٦</span><span><span class="snm">سورة الأحقاف</span><span class="smt">مكية • ٣٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/47"><span class="snum">٤٧</span><span><span class="snm">سورة محمد</span><span class="smt">مدنية • ٣٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/48"><span class="snum">٤٨</span><span><span class="snm">سورة الفتح</span><span class="smt">مدنية • ٢٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/49"><span class="snum">٤٩</span><span><span class="snm">سورة الحجرات</span><span class="smt">مدنية • ١٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/50"><span class="snum">٥٠</span><span><span class="snm">سورة ق</span><span class="smt">مكية • ٤٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/51"><span class="snum">٥١</span><span><span class="snm">سورة الذاريات</span><span class="smt">مكية • ٦٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/52"><span class="snum">٥٢</span><span><span class="snm">سورة الطور</span><span class="smt">مكية • ٤٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/53"><span class="snum">٥٣</span><span><span class="snm">سورة النجم</span><span class="smt">مكية • ٦٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/54"><span class="snum">٥٤</span><span><span class="snm">سورة القمر</span><span class="smt">مكية • ٥٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/55"><span class="snum">٥٥</span><span><span class="snm">سورة الرحمن</span><span class="smt">مدنية • ٧٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/56"><span class="snum">٥٦</span><span><span class="snm">سورة الواقعة</span><span class="smt">مكية • ٩٦ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/57"><span class="snum">٥٧</span><span><span class="snm">سورة الحديد</span><span class="smt">مدنية • ٢٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/58"><span class="snum">٥٨</span><span><span class="snm">سورة المجادلة</span><span class="smt">مدنية • ٢٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/59"><span class="snum">٥٩</span><span><span class="snm">سورة الحشر</span><span class="smt">مدنية • ٢٤ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/60"><span class="snum">٦٠</span><span><span class="snm">سورة الممتحنة</span><span class="smt">مدنية • ١٣ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/61"><span class="snum">٦١</span><span><span class="snm">سورة الصف</span><span class="smt">مدنية • ١٤ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/62"><span class="snum">٦٢</span><span><span class="snm">سورة الجمعة</span><span class="smt">مدنية • ١١ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/63"><span class="snum">٦٣</span><span><span class="snm">سورة المنافقون</span><span class="smt">مدنية • ١١ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/64"><span class="snum">٦٤</span><span><span class="snm">سورة التغابن</span><span class="smt">مدنية • ١٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/65"><span class="snum">٦٥</span><span><span class="snm">سورة الطلاق</span><span class="smt">مدنية • ١٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/66"><span class="snum">٦٦</span><span><span class="snm">سورة التحريم</span><span class="smt">مدنية • ١٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/67"><span class="snum">٦٧</span><span><span class="snm">سورة الملك</span><span class="smt">مكية • ٣٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/68"><span class="snum">٦٨</span><span><span class="snm">سورة القلم</span><span class="smt">مكية • ٥٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/69"><span class="snum">٦٩</span><span><span class="snm">سورة الحاقة</span><span class="smt">مكية • ٥٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/70"><span class="snum">٧٠</span><span><span class="snm">سورة المعارج</span><span class="smt">مكية • ٤٤ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/71"><span class="snum">٧١</span><span><span class="snm">سورة نوح</span><span class="smt">مكية • ٢٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/72"><span class="snum">٧٢</span><span><span class="snm">سورة الجن</span><span class="smt">مكية • ٢٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/73"><span class="snum">٧٣</span><span><span class="snm">سورة المزمل</span><span class="smt">مكية • ٢٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/74"><span class="snum">٧٤</span><span><span class="snm">سورة المدثر</span><span class="smt">مكية • ٥٦ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/75"><span class="snum">٧٥</span><span><span class="snm">سورة القيامة</span><span class="smt">مكية • ٤٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/76"><span class="snum">٧٦</span><span><span class="snm">سورة الانسان</span><span class="smt">مدنية • ٣١ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/77"><span class="snum">٧٧</span><span><span class="snm">سورة المرسلات</span><span class="smt">مكية • ٥٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/78"><span class="snum">٧٨</span><span><span class="snm">سورة النبإ</span><span class="smt">مكية • ٤٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/79"><span class="snum">٧٩</span><span><span class="snm">سورة النازعات</span><span class="smt">مكية • ٤٦ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/80"><span class="snum">٨٠</span><span><span class="snm">سورة عبس</span><span class="smt">مكية • ٤٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/81"><span class="snum">٨١</span><span><span class="snm">سورة التكوير</span><span class="smt">مكية • ٢٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/82"><span class="snum">٨٢</span><span><span class="snm">سورة الإنفطار</span><span class="smt">مكية • ١٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/83"><span class="snum">٨٣</span><span><span class="snm">سورة المطففين</span><span class="smt">مكية • ٣٦ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/84"><span class="snum">٨٤</span><span><span class="snm">سورة الإنشقاق</span><span class="smt">مكية • ٢٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/85"><span class="snum">٨٥</span><span><span class="snm">سورة البروج</span><span class="smt">مكية • ٢٢ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/86"><span class="snum">٨٦</span><span><span class="snm">سورة الطارق</span><span class="smt">مكية • ١٧ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/87"><span class="snum">٨٧</span><span><span class="snm">سورة الأعلى</span><span class="smt">مكية • ١٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/88"><span class="snum">٨٨</span><span><span class="snm">سورة الغاشية</span><span class="smt">مكية • ٢٦ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/89"><span class="snum">٨٩</span><span><span class="snm">سورة الفجر</span><span class="smt">مكية • ٣٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/90"><span class="snum">٩٠</span><span><span class="snm">سورة البلد</span><span class="smt">مكية • ٢٠ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/91"><span class="snum">٩١</span><span><span class="snm">سورة الشمس</span><span class="smt">مكية • ١٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/92"><span class="snum">٩٢</span><span><span class="snm">سورة الليل</span><span class="smt">مكية • ٢١ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/93"><span class="snum">٩٣</span><span><span class="snm">سورة الضحى</span><span class="smt">مكية • ١١ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/94"><span class="snum">٩٤</span><span><span class="snm">سورة الشرح</span><span class="smt">مكية • ٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/95"><span class="snum">٩٥</span><span><span class="snm">سورة التين</span><span class="smt">مكية • ٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/96"><span class="snum">٩٦</span><span><span class="snm">سورة العلق</span><span class="smt">مكية • ١٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/97"><span class="snum">٩٧</span><span><span class="snm">سورة القدر</span><span class="smt">مكية • ٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/98"><span class="snum">٩٨</span><span><span class="snm">سورة البينة</span><span class="smt">مدنية • ٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/99"><span class="snum">٩٩</span><span><span class="snm">سورة الزلزلة</span><span class="smt">مدنية • ٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/100"><span class="snum">١٠٠</span><span><span class="snm">سورة العاديات</span><span class="smt">مكية • ١١ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/101"><span class="snum">١٠١</span><span><span class="snm">سورة القارعة</span><span class="smt">مكية • ١١ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/102"><span class="snum">١٠٢</span><span><span class="snm">سورة التكاثر</span><span class="smt">مكية • ٨ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/103"><span class="snum">١٠٣</span><span><span class="snm">سورة العصر</span><span class="smt">مكية • ٣ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/104"><span class="snum">١٠٤</span><span><span class="snm">سورة الهمزة</span><span class="smt">مكية • ٩ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/105"><span class="snum">١٠٥</span><span><span class="snm">سورة الفيل</span><span class="smt">مكية • ٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/106"><span class="snum">١٠٦</span><span><span class="snm">سورة قريش</span><span class="smt">مكية • ٤ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/107"><span class="snum">١٠٧</span><span><span class="snm">سورة الماعون</span><span class="smt">مكية • ٧ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/108"><span class="snum">١٠٨</span><span><span class="snm">سورة الكوثر</span><span class="smt">مكية • ٣ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/109"><span class="snum">١٠٩</span><span><span class="snm">سورة الكافرون</span><span class="smt">مكية • ٦ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/110"><span class="snum">١١٠</span><span><span class="snm">سورة النصر</span><span class="smt">مدنية • ٣ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/111"><span class="snum">١١١</span><span><span class="snm">سورة المسد</span><span class="smt">مكية • ٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/112"><span class="snum">١١٢</span><span><span class="snm">سورة الإخلاص</span><span class="smt">مكية • ٤ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/113"><span class="snum">١١٣</span><span><span class="snm">سورة الفلق</span><span class="smt">مكية • ٥ آية</span></span></a>
+<a class="srow fallback-row" href="./?v=2&amp;read=1#reader/114"><span class="snum">١١٤</span><span><span class="snm">سورة الناس</span><span class="smt">مكية • ٦ آية</span></span></a>
+</div>
+</main>
+<script>
+(function () {
+  var note = document.getElementById('startup-note');
+  setTimeout(function () {
+    if (!note.parentNode) return;
+    note.textContent = 'المصحف ما حمّلش بالكامل. اتصل بالإنترنت و';
+    var retry = document.createElement('a');
+    retry.href = './?v=2&retry=1';
+    retry.textContent = 'افتح الصفحة من جديد';
+    note.appendChild(retry);
+    note.appendChild(document.createTextNode('. لو المشكلة مستمرة، تأكد إن JavaScript مفعّل في Chrome.'));
+  }, 5000);
+})();
+</script>
 <div class="audiobar" id="abar" style="display:none"><div class="in">
 <button id="ab-play" aria-label="تشغيل">▶</button>
 <div class="ti"><b id="ab-title"></b><span id="ab-sub"></span><div class="prog"><i id="ab-prog"></i></div><p id="ab-status" role="status" aria-live="polite" hidden></p></div>
@@ -164,11 +299,18 @@ const TRENDING=[{"rid": "dosari", "s": 93}, {"rid": "kurdi", "s": 55}, {"rid": "
 const $=s=>document.querySelector(s);
 const ard=n=>Number(n).toLocaleString('ar-EG');
 const store={get(k,d){try{const v=localStorage.getItem('qz:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('qz:'+k,JSON.stringify(v))}catch(e){}}};
-let cur={tab:'home',surah:null,reciter:null,sub:store.get('sub','murattal')};
-let state={reciter:store.get('reciter','dosari'),font:store.get('font',26),last:store.get('last',null)};
+const validSub=s=>['murattal','mujawwad','trend'].includes(s)?s:'murattal';
+const validSurah=s=>Number.isInteger(s)&&s>=1&&s<=DATA.surahs.length;
+const validReciter=id=>RECITERS.some(r=>r.id===id);
+function validLast(last){
+  return last&&validSurah(last.s)&&Number.isInteger(last.a)&&last.a>=1&&last.a<=DATA.surahs[last.s-1].ayahs ? last : null;
+}
+const savedReciter=store.get('reciter','dosari'),savedFont=Number(store.get('font',26));
+let cur={tab:'home',surah:null,reciter:null,sub:validSub(store.get('sub','murattal'))};
+let state={reciter:validReciter(savedReciter)?savedReciter:'dosari',font:savedFont>=18&&savedFont<=40?savedFont:26,last:validLast(store.get('last',null))};
 document.documentElement.style.setProperty('--quran-size',state.font+'px');
 const THEMES={cream:'كريمي',light:'فاتح',night:'ليلي'};
-const getTheme=key=>Object.hasOwn(THEMES,key)?key:'cream';
+const getTheme=key=>Object.prototype.hasOwnProperty.call(THEMES,key)?key:'cream';
 state.theme=getTheme(store.get('theme','cream'));
 function applyTheme(){
   document.documentElement.dataset.theme=state.theme;
@@ -199,7 +341,7 @@ let dlJobs={};
 const audio=new Audio();audio.preload='auto';
 let playing=null, playIntent=0, localAudioURL=null;
 const surahName=s=>'سورة '+DATA.surahs[s-1].name;
-const hasRecording=(rid,s)=>!COVERAGE_GAPS[rid]?.includes(s);
+const hasRecording=(rid,s)=>!(COVERAGE_GAPS[rid] && COVERAGE_GAPS[rid].includes(s));
 function fmtT(t){if(!isFinite(t))return'--:--';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function playbackStatus(message=''){
   const status=$('#ab-status');status.textContent=message;status.hidden=!message;
@@ -308,9 +450,20 @@ function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';cl
 function norm(s){return s.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا')}
 function creditsHTML(){return`<div class="credits">نص القرآن: <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل (Tanzil)</a> — نص مصحح ومراجَع، رخصة CC-BY 3.0.<br>التلاوات: <a href="https://www.mp3quran.net" target="_blank" rel="noopener">MP3Quran.net</a> — بتنزّل من خوادمهم مباشرة على جهازك.<br>خط المصحف: Amiri Quran (<a href="./Amiri-Quran-OFL.txt" target="_blank" rel="noopener">رخصة OFL</a>).</div>`}
 
+let offlineStatus='جاري تجهيز القراءة بدون نت…';
+function showOfflineStatus(message){
+  offlineStatus=message;
+  const el=document.getElementById('offline-status');if(el)el.textContent=message;
+}
 function viewHome(){
   const last=state.last;
-  let h='';
+  let h=`<details class="card app-setup"><summary>التثبيت والقراءة بدون نت</summary>
+  <p id="offline-status" class="note" role="status" aria-live="polite">${offlineStatus}</p>
+  <ol class="note">
+  <li>افتح الرابط وإنت متصل بالإنترنت. على أندرويد افتحه في Chrome، وعلى آيفون في Safari.</li>
+  <li>من قائمة Chrome اختار «إضافة إلى الشاشة الرئيسية» ثم «تثبيت» لو متاح. في Safari اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»، وفعّل «فتح كتطبيق ويب» لو ظهر.</li>
+  <li>افتح المصحف من الأيقونة وإنت متصل مرة واحدة. القراءة جاهزة بعد الحفظ. للصوت، نزّل السور اللي عايزها من «الاستماع» وإنت متصل.</li>
+  </ol></details>`;
   if(last){const s=DATA.surahs[last.s-1];
     h+=`<div class="card continue" onclick="openSurah(${last.s},${last.a})"><div class="ic">▶</div><div><b>كمّل قراءة: سورة ${s.name}</b><span>من الآية ${ard(last.a)}</span></div></div>`}
   h+=`<input class="search" id="srch" placeholder="ابحث عن سورة…" oninput="filterSurahs(this.value)"><div class="card" id="slist" style="padding:4px 10px">`;
@@ -390,8 +543,10 @@ function trackScroll(){
   if(scrollH)window.removeEventListener('scroll',scrollH);
   scrollH=null;
   if(cur.tab!=='reader')return;
+  const trackedSurah=cur.surah;
   let tick=false;
   scrollH=()=>{if(tick)return;tick=true;setTimeout(()=>{tick=false;
+    if(cur.tab!=='reader'||cur.surah!==trackedSurah)return;
     const y=window.scrollY+120;let best=1;
     for(let i=1;i<=DATA.surahs[cur.surah-1].ayahs;i++){const el=document.getElementById('a-'+i);if(!el)break;if(el.offsetTop<=y)best=i;else break}
     if(!state.last||state.last.s!==cur.surah||state.last.a!==best){state.last={s:cur.surah,a:best};store.set('last',state.last)}
@@ -416,14 +571,30 @@ async function render(){
 function go(t){cur={tab:t,surah:null,reciter:null,sub:cur.sub};window.scrollTo(0,0);render()}
 document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 (function(){try{const h=location.hash.slice(1);if(!h)return;const p=h.split('/');
-if(p[0]==='reader'){cur={tab:'reader',surah:+p[1]||1,reciter:null,sub:cur.sub}}
-else if(p[0]==='reciter'){cur={tab:'listen',reciter:p[1]||'dosari',surah:null,sub:cur.sub}}
-else if(['home','listen','dls','prefs'].includes(p[0])){cur={tab:p[0],surah:null,reciter:null,sub:p[1]||cur.sub}}}catch(e){}})();
+if(p[0]==='reader'&&validSurah(+p[1])){cur={tab:'reader',surah:+p[1],reciter:null,sub:cur.sub}}
+else if(p[0]==='reciter'){cur={tab:'listen',reciter:validReciter(p[1])?p[1]:'dosari',surah:null,sub:cur.sub}}
+else if(['home','listen','dls','prefs'].includes(p[0])){cur={tab:p[0],surah:null,reciter:null,sub:p[1]?validSub(p[1]):cur.sub}}}catch(e){}})();
 render();
 </script>
 <script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(error => console.error('Offline app setup failed:', error));
+  (function(){
+    function pending(){if(typeof showOfflineStatus==='function')showOfflineStatus('لسه القراءة ما اتحفظتش بدون نت. افتح الصفحة وإنت متصل وجرّب تاني.');}
+    const timer=setTimeout(pending,15000);
+    function check(){navigator.serviceWorker.ready.then(function(registration){
+      if(!navigator.serviceWorker.controller)return;
+      const scope=registration.scope;
+      return caches.match(scope,{cacheName:'quran-private-shell:'+scope+':2'}).then(function(response){
+        if(response&&typeof showOfflineStatus==='function'){
+          clearTimeout(timer);showOfflineStatus('القراءة جاهزة بدون نت. الصوت بيشتغل بدون نت للسور اللي نزّلتها.');
+        }
+      });
+    }).catch(pending);}
+    navigator.serviceWorker.addEventListener('controllerchange',check);
+    navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'}).then(check).catch(pending);
+  })();
+} else if(typeof showOfflineStatus==='function') {
+  showOfflineStatus('الحفظ بدون نت مش متاح في المتصفح ده. جرّب Chrome أو Safari.');
 }
 </script>
 </body>

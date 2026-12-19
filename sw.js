@@ -1,5 +1,5 @@
-const BUILD = "36c1acf3fb88d590";
 'use strict';
+const BUILD = '2';
 const scope = self.registration.scope;
 const prefix = `quran-private-shell:${scope}:`;
 const version = `${prefix}${BUILD}`;
@@ -8,12 +8,12 @@ const urls = new Set(items.map(path => new URL(path, scope).href));
 const launch = scope;
 const appShell = async response => response.ok && !response.redirected &&
   (response.headers.get('Content-Type') || '').includes('text/html') &&
-  (await response.clone().text()).includes('<meta name="quran-app-shell" content="1">');
+  (await response.clone().text()).includes(`<meta name="quran-app-release" content="${BUILD}">`);
 
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version);
   for (const url of urls) {
-    const response = await fetch(url, {cache:'no-store', credentials:'same-origin', redirect:'error'});
+    const response = await fetch(url === launch ? new URL('./?v='+BUILD, scope) : url, {cache:'no-store', credentials:'same-origin', redirect:'error'});
     const mime = (response.headers.get('Content-Type') || '').toLowerCase();
     if (!response.ok || (url === launch ? !(await appShell(response)) : url.endsWith('.png') ? !mime.includes('image/png') : !mime.includes('json') && !mime.includes('webmanifest')))
       throw new Error('The app files could not be saved for offline use.');
@@ -30,12 +30,18 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || !req.url.startsWith(scope)) return;
-  if (!(req.url === scope || urls.has(req.url))) return;
+  const url = new URL(req.url);
+  const isLaunch = req.mode === 'navigate' && (url.pathname === new URL(scope).pathname || url.pathname === new URL('index.html', scope).pathname);
+  if (!isLaunch && !urls.has(req.url)) return;
   event.respondWith((async () => {
-    // Only an offline/network failure uses the saved local copy.
-    try { return await fetch(req, {cache:'no-store'}); }
-    catch (error) {
-      const cached = await (await caches.open(version)).match(req.url === scope ? launch : req.url);
+    // A versioned update link has the same offline shell as the installed icon.
+    try {
+      const response = await fetch(req, {cache:'no-store'});
+      if (response.ok) return response;
+      const cached = await (await caches.open(version)).match(isLaunch ? launch : req.url);
+      return cached || response;
+    } catch (error) {
+      const cached = await (await caches.open(version)).match(isLaunch ? launch : req.url);
       if (cached) return cached;
       throw error;
     }
