@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = '2';
+const BUILD = '3';
 const scope = self.registration.scope;
 const prefix = `quran-private-shell:${scope}:`;
 const version = `${prefix}${BUILD}`;
