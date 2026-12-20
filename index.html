@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="quran-app-shell" content="1">
-<meta name="quran-app-release" content="19">
+<meta name="quran-app-release" content="20">
 <!--
   Tanzil Quran Text
   Copyright (C) 2007-2021 Tanzil Project
@@ -1900,7 +1900,7 @@ const madinahBookmarks=()=>validMadinahPage(store.get('madinah-1441-read-page',1
 const madinahURL=chunk=>new URL(chunk[0],MADINAH_NATIVE?MADINAH_HOME:location.href).href;
 let madinahImage=null,madinahDB=null,madinahJob=null,madinahFull=null;
 let madinahZoom=1;
-function madinahEntry(){const page=madinahBookmarks();return `<button type="button" class="madina-entry" id="open-madinah" onclick="openMadinah(${page})"><span><strong>صفحات مصحف المدينة</strong><small>رواية حفص · ٦٠٤ صفحة${page>1?' · كمّل من صفحة '+ard(page):''}</small></span><span aria-hidden="true" class="madina-enter-icon">←</span></button>`;}
+function madinahEntry(){const page=madinahBookmarks();return `<button type="button" class="madina-entry" id="open-madinah" onclick="openMadinah(${page})"><span><strong>تحفيظ القرآن</strong><small>رواية حفص · ٦٠٤ صفحة${page>1?' · كمّل من صفحة '+ard(page):''}</small></span><span aria-hidden="true" class="madina-enter-icon">←</span></button>`;}
 function madinahControls(page){return `<div class="madina-nav"><div class="madina-menu-row"><button type="button" id="madina-index" onclick="go('home')">الفهرس</button><h2 class="madina-title">مصحف المدينة · حفص</h2><button type="button" id="madina-text" onclick="go('home');document.getElementById('srch')?.focus()">خطوط القراءة</button></div><div class="madina-controls"><button id="madina-prev" type="button" onclick="openMadinah(${page-1})" ${page===1?'disabled':''} aria-label="الصفحة السابقة"><span aria-hidden="true" class="madina-arrow">›</span><span class="madina-direction"> السابقة</span></button><form class="madina-jump" onsubmit="jumpMadinah(event)"><input id="madina-page-number" type="text" inputmode="numeric" pattern="[0-9٠-٩۰-۹]{1,3}" maxlength="3" value="${ard(page)}" aria-label="رقم الصفحة"><button type="submit">اذهب</button><span class="madina-position">من ٦٠٤</span></form><div class="madina-zoom" aria-label="تكبير وتصغير الصفحة"><button type="button" aria-label="تصغير الصفحة" onclick="zoomMadinah(-1)">−</button><button type="button" aria-label="تكبير الصفحة" onclick="zoomMadinah(1)">+</button></div><button id="madina-next" type="button" onclick="openMadinah(${page+1})" ${page===604?'disabled':''} aria-label="الصفحة التالية"><span class="madina-direction">التالية </span><span aria-hidden="true" class="madina-arrow">‹</span></button></div></div>`;}
 function madinahColorFilter(){
  const ctx=document.createElement('canvas').getContext('2d'),root=getComputedStyle(document.documentElement);
