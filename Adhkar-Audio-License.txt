@@ -37,3 +37,12 @@ contentment: https://audio.opendua.org/hisn/v0.0.3/OD-087.mp3
 hayy: https://audio.opendua.org/hisn/v0.0.3/OD-088.mp3
 fitra-am: https://audio.opendua.org/hisn/v0.0.3/OD-090-1.mp3
 tahleel-ten: https://audio.opendua.org/hisn/v0.0.3/OD-092.mp3
+
+Further licensed OpenDua tracks (byte-identical original audio):
+gratitude-am: https://audio.opendua.org/hisn/v0.0.3/OD-081-1.mp3
+gratitude-pm: https://audio.opendua.org/hisn/v0.0.3/OD-081-2.mp3
+body-wellbeing: https://audio.opendua.org/hisn/v0.0.3/OD-082.mp3
+daily-tahleel: https://audio.opendua.org/hisn/v0.0.3/OD-093.mp3
+daily-istighfar: https://audio.opendua.org/hisn/v0.0.3/OD-096.mp3
+salawat-general: https://audio.opendua.org/hisn/v0.0.3/OD-098.mp3
+baqarah-ending: https://audio.opendua.org/hisn/v0.0.3/OD-101.mp3

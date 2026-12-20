@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="quran-app-shell" content="1">
-<meta name="quran-app-release" content="13">
+<meta name="quran-app-release" content="14">
 <!--
   Tanzil Quran Text
   Copyright (C) 2007-2021 Tanzil Project
@@ -318,11 +318,6 @@ body:has(#tafsir-sheet[open]){overflow:hidden}
 #haram-tracks a[hidden]{display:none}
 
 .reader-sheet .quran{touch-action:pan-y pinch-zoom}
-.reader-pages{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center;font-size:13px;color:var(--muted);margin:8px 0}
-.reader-pages button{color:var(--accent);background:var(--card);padding:4px 7px;border:1px solid var(--line);border-radius:10px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}
-.reader-pages button:disabled{color:var(--muted);opacity:.65;cursor:default}
-.reader-pages button:first-child{justify-self:start}.reader-pages button:last-child{justify-self:end}
-.pages-bottom{padding-top:7px;border-top:1px solid var(--line)}
 
 .haram-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 9px}.haram-filters label{font-size:13px;font-weight:700;min-width:0;color:var(--muted)}.haram-filters select{width:100%;min-height:44px;margin-top:4px;border:1px solid var(--line);color:var(--ink);background:var(--card);border-radius:10px;font:inherit;padding-inline:5px}
 .haram-coverage p{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 8px}.haram-supplements a{display:block;padding:9px 1px;border-top:1px solid var(--line);color:var(--accent);font-size:14px;text-decoration:none;line-height:1.55}.haram-supplements a:hover{text-decoration:underline}.haram-supplements a span{display:block;font-size:12px;color:var(--muted)}
@@ -386,7 +381,6 @@ body.has-audio .toast{bottom:calc(var(--nav-height) + var(--mushafi-player-heigh
 #tafsir-reading{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 .tafsir-head{flex:0 0 auto}.tafsir-grip{flex:0 0 26px;display:grid;place-items:center;touch-action:none;cursor:grab}
 .tafsir-grip i{display:block;width:38px;height:4px;border-radius:12px;background:var(--muted)}
-.reader-pages.pages-bottom{margin-block:14px 0;padding-block-start:10px}
 .adh-counter[data-counter-scope] [data-adh-count]:not(:disabled){background:var(--accent);color:var(--on-accent);border-color:var(--accent);min-height:48px;padding-inline:12px}
 .adh-count-plus{display:inline-grid;place-items:center;font-size:18px;margin-inline-end:5px}
 .adh-actions button[data-adh-play]{min-height:50px;padding-inline:15px;font-size:14px}
@@ -1091,47 +1085,86 @@ function setReciter(id){if(!validReciter(id))return;state.reciter=id;store.set('
 function sizeControls(){return `<div class="fsctl" role="group" aria-label="حجم خط المصحف"><button type="button" aria-label="تصغير خط المصحف" onclick="chFont(-2)">−</button><b id="quran-size-value" aria-live="polite">${ard(state.font)}</b><button type="button" aria-label="تكبير خط المصحف" onclick="chFont(2)">+</button></div>`}
 function chFont(d){state.font=Math.min(40,Math.max(18,state.font+d));store.set('font',state.font);document.documentElement.style.setProperty('--quran-size',state.font+'px');$('#quran-size-value').textContent=ard(state.font)}
 function viewReader(s){
-  const meta=DATA.surahs[s-1],pages=readerPages(s),page=cur.page||0,[start,end]=pages[page];
-  const vs=DATA.verses[s-1].slice(start,end);
+  const meta=DATA.surahs[s-1],vs=DATA.verses[s-1];
   let h=`<div class="reader-tools"><button type="button" class="back" onclick="go('home')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg> الفهرس</button><div class="reader-size-control"><span class="size-control-label">حجم الخط</span>${sizeControls()}</div></div>
   <article class="reader-sheet" aria-label="سورة ${meta.name}"><div class="reader-head"><h2>سورة ${meta.name}</h2><p>${meta.type} • ${ard(meta.ayahs)} آية • التلاوة: ${R(state.reciter).name}</p></div>`;
-  h+=`<p class="reader-tip">للتفسير، اضغط مطوّلًا على الآية أو اضغط رقمها.${pages.length>1?' اسحب يمين أو شمال لتقليب الصفحات.':''}</p>`;
-  if(s!==9&&page===0)h+=`<div class="basmalah">${meta.b||DATA.basmalah}</div>`;
-  h+='<div class="quran">'+vs.map((v,i)=>{const a=start+i+1;return `<span class="aya" data-ayah="${a}" id="a-${a}">${v} <button type="button" class="ayah-no" data-tafsir-ayah="${a}" aria-label="تفسير الآية ${ard(a)}">﴿${ard(a)}﴾</button></span>`}).join(' ')+'</div>';
-  h+=pageControls(page,pages)+'</article>';
+  h+=`<p class="reader-tip">اقرأ بالتمرير لفوق وتحت. للتفسير، اضغط مطوّلًا على الآية أو اضغط رقمها.</p>`;
+  if(s!==9 )h+=`<div class="basmalah">${meta.b||DATA.basmalah}</div>`;
+  h+='<div class="quran">'+vs.map((v,i)=>{const a=i+1;return `<span class="aya" data-ayah="${a}" id="a-${a}">${v} <button type="button" class="ayah-no" data-tafsir-ayah="${a}" aria-label="تفسير الآية ${ard(a)}">﴿${ard(a)}﴾</button></span>`}).join(' ')+'</div>';
+  h+='</article>';
   return h;
 }
-let restoringReader=false;
-async function openSurah(s,a,{pageTurn=false,focus=false}={}){
-  a=validLast({s,a})?.a||1;
-  const page=pageForAyah(s,a),reader={tab:'reader',surah:s,page,reciter:null,sub:cur.sub};
-  cur=reader;navRecord();state.last={s,a};store.set('last',state.last);
-  restoringReader=true;
-  await render();
-  const first=readerPages(s)[page][0]+1;
-  if(!pageTurn&&a>first&&document.fonts)await document.fonts.ready;
-  if(cur!==reader)return;
-  const el=!pageTurn&&a>first?document.getElementById('a-'+a):null;
-  const top=el?Math.max(0,window.scrollY+el.getBoundingClientRect().top-120):0;
-  window.scrollTo({top,behavior:'instant'});
-  if(focus)$('#reader-page-label')?.focus({preventScroll:true});
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cur===reader)restoringReader=false}));
+const READING_POSITIONS='reader-positions-v1';
+let activeReader=null,restoringReader=false,readerSaveTimer=null;
+const readerLayout=()=>[document.documentElement.clientWidth, window.innerHeight, state.font, state.quranFont].join(':');
+function savedReader(s){
+  const record=store.get(READING_POSITIONS,{})?.[s];
+  if(record&&validLast({s,a:record.a})&&Number.isFinite(record.y)&&record.y>=0&&Number.isFinite(record.ratio)&&typeof record.layout==='string')return record;
+  if(state.last?.s===s)return {a:state.last.a};
+  return null;
 }
-let scrollH=null;
+function visibleAyah(s,y){
+  if(y<=1)return {a:1,ratio:0};
+  const reference=120;
+  const verses=DATA.verses[s-1];let lo=1,hi=verses.length,best=1;
+  while(lo<=hi){const m=(lo+hi)>>1, el=document.getElementById('a-'+m);if(!el)break;
+    if(el.getBoundingClientRect().top<=reference){best=m;lo=m+1;}else hi=m-1;
+  }
+  const rect=document.getElementById('a-'+best)?.getBoundingClientRect();
+  return {a:best,ratio:rect?Math.max(0,Math.min(1,(reference-rect.top)/Math.max(1,rect.height))):0};
+}
+function flushReaderPosition(){
+  if(readerSaveTimer!==null){clearTimeout(readerSaveTimer);readerSaveTimer=null;}
+  if(!activeReader||restoringReader||!activeReader.node.isConnected||$('#tafsir-sheet').open)return;
+  const s=activeReader.s, y=window.scrollY, {a,ratio}=visibleAyah(s,y), layout=readerLayout();
+  const positions=store.get(READING_POSITIONS,{})||{};
+  const was=positions[s];
+  if(!was||was.y!==y||was.a!==a||was.layout!==layout){store.set(READING_POSITIONS,{...positions,[s]:{y,a,ratio,layout}});}
+  if(state.last?.s!==s||state.last.a!==a){state.last={s,a};store.set('last',state.last);}
+}
 function trackScroll(){
-  if(scrollH)window.removeEventListener('scroll',scrollH);
-  scrollH=null;
-  if(cur.tab!=='reader')return;
-  const trackedReader=cur;
-  let tick=false;
-  scrollH=()=>{if(tick||restoringReader)return;tick=true;setTimeout(()=>{tick=false;
-    if(cur!==trackedReader||restoringReader)return;
-    const [start,end]=readerPages(cur.surah)[cur.page||0];let best=start+1;
-    for(let i=start+1;i<=end;i++){const el=document.getElementById('a-'+i);if(!el)break;if(el.getBoundingClientRect().top<=120)best=i;else break}
-    if(!state.last||state.last.s!==cur.surah||state.last.a!==best){state.last={s:cur.surah,a:best};store.set('last',state.last)}
-  },250)};
-  window.addEventListener('scroll',scrollH,{passive:true});
+  const node=$('.reader-sheet');activeReader=cur.tab==='reader'&&node?{s:cur.surah,node}:null;
 }
+window.addEventListener('scroll',()=>{
+  if(!activeReader||restoringReader||readerSaveTimer!==null)return;
+  readerSaveTimer=setTimeout(flushReaderPosition,120);
+},{passive:true});
+window.addEventListener('pagehide',flushReaderPosition);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushReaderPosition();});
+async function restoreReader(route,spot){
+  if(document.fonts)await document.fonts.ready;
+  if(cur!==route)return false;
+  let top=0;
+  if(spot?.y>0&&spot.layout===readerLayout())top=spot.y;
+  else if(spot?.y!==0&&spot?.a){
+    const rect=document.getElementById('a-'+spot.a)?.getBoundingClientRect();
+    if(rect)top=Math.max(0,window.scrollY+rect.top+(spot.ratio||0)*rect.height-120);
+  }
+  window.scrollTo({top,behavior:'instant'});
+  await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+  if(cur!==route)return false;
+  restoringReader=false;flushReaderPosition();return true;
+}
+async function openSurah(s,a){
+  if(!validSurah(s))return;
+  flushReaderPosition();
+  const saved=savedReader(s), explicitly=validLast({s,a});
+  const spot=explicitly&&(!saved||explicitly.a!==saved.a)?{a:explicitly.a}:saved;
+  const reader={tab:'reader',surah:s,reciter:null,sub:cur.sub};
+  cur=reader;restoringReader=true;navRecord();
+  await render();await restoreReader(reader,spot);
+}
+// Open old page-number deep links at the first verse of that former page.
+function legacyPageAyah(s,page){
+  if(!validSurah(s)||!Number.isInteger(page)||page<1)return 0;
+  const starts=[1];let start=0,weight=0;
+  DATA.verses[s-1].forEach((verse,i)=>{
+    const len=verse.replace(/\p{Mark}/gu,'').length+9;
+    if(i>start&&weight+len>430){starts.push(i+1);start=i;weight=0;}weight+=len;
+  });
+  return starts[Math.min(page,starts.length-1)];
+}
+
 async function refreshMarks(){
   if(cur.tab==='home'){const keys=await idbKeys();keys.forEach(k=>{const[rid,s]=k.split('/');if(rid===state.reciter){const el=document.getElementById('dlh-'+s);if(el)el.textContent='⬇ متنزلة'}})}
   if(cur.tab==='listen')document.querySelectorAll('[data-track]').forEach(btn=>{
@@ -1139,8 +1172,8 @@ async function refreshMarks(){
   });
   if(playing)paintDlBtn(playing.rid,playing.s,$('#ab-dl'));
 }
-const ADH_DATA={"entries":{"ikhlas":{"title":"الإخلاص والمعوّذتان","sources":[{"name":"سنن أبي داود ٥٠٨٢","url":"https://sunnah.com/abudawud:5082"},{"name":"جامع الترمذي ٣٥٧٥","url":"https://sunnah.com/tirmidhi:3575"}],"text":[112,113,114],"quantity":3,"mode":"merit","detail":"قال النبي ﷺ عن قراءة السور الثلاث صباحًا ومساءً: «تَكْفِيكَ مِنْ كُلِّ شَيْءٍ». تُقرأ كل سورة ثلاث مرات.","grades":"حسّنه الألباني"},"sayyid":{"title":"سيّد الاستغفار","sources":[{"name":"مشكاة المصابيح ٢٣٣٥ (لفظ القراءة)","url":"https://ar.assabile.com/hadith/mishkat-al-masabih/2335"},{"name":"صحيح البخاري ٦٣٠٦ (أصل الذكر وفضله)","url":"https://sunnah.com/bukhari:6306"}],"text":"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعَتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","quantity":null,"mode":"merit","detail":"من قاله نهارًا موقنًا به فمات قبل أن يمسي فهو من أهل الجنة، ومن قاله ليلًا وهو موقن به فمات قبل أن يصبح فهو من أهل الجنة.","grades":null},"protect":{"title":"بسم الله الذي لا يضر","sources":[{"name":"سنن أبي داود ٥٠٨٨","url":"https://sunnah.com/abudawud:5088"}],"text":"بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","quantity":3,"mode":"merit","detail":"من قاله ثلاثًا إذا أصبح لم تصبه فجأة بلاء حتى يمسي، ومن قاله ثلاثًا إذا أمسى لم تصبه فجأة بلاء حتى يصبح، كما جاء في الحديث.","grades":"صحّحه الألباني"},"afiyah":{"title":"العفو والعافية","sources":[{"name":"صحيح الترغيب ٦٥٩ (لفظ القراءة)","url":"https://dorar.net/hadith/sharh/131323"},{"name":"سنن أبي داود ٥٠٧٤ (وقت الذكر)","url":"https://sunnah.com/abudawud:5074"}],"text":"اللَّهمَّ إنِّي أسألُكَ العفوَ والعافيةَ ، في الدُّنيا والآخرةِ ، اللَّهمَّ إنِّي أسألُكَ العفوَ والعافيةَ ، في دِيني و دُنيايَ ، وأهلي ومالي ، اللَّهمَّ استُرْ عَوراتي ، و آمِنْ رَوعاتِي ، اللَّهمَّ احفَظْني من بينِ يديَّ ، ومن خلفي ، وعن يميني ، وعن شمالي ، ومن فَوقِي ، وأعوذُ بعظمتِكَ أن أُغْتَالَ مِن تحتي","quantity":null,"mode":"context","detail":"كان النبي ﷺ لا يدع هذا الدعاء صباحًا ومساءً. فيه سؤال العافية والستر والأمان والحفظ.","grades":null},"tasbih":{"title":"سبحان الله وبحمده","sources":[{"name":"صحيح مسلم ٢٦٩٢","url":"https://sunnah.com/muslim:2692"}],"text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","quantity":100,"mode":"merit","detail":"من قاله مئة مرة صباحًا ومساءً لم يأتِ أحد يوم القيامة بأفضل مما جاء به، إلا من قال مثله أو زاد عليه.","grades":null},"byyou-am":{"title":"اللهم بك أصبحنا","sources":[{"name":"سنن أبي داود ٥٠٦٨","url":"https://sunnah.com/abudawud:5068"}],"text":"اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله إذا أصبح. هذه صيغة رواية أبي داود.","grades":"صحّحه الألباني"},"byyou-pm":{"title":"اللهم بك أمسينا","sources":[{"name":"سنن ابن ماجه ٣٨٦٨","url":"https://sunnah.com/ibnmajah:3868"}],"text":"اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَى وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ","quantity":null,"mode":"context","detail":"علّم النبي ﷺ أصحابه هذا الذكر عند المساء، وهذا لفظ رواية ابن ماجه.","grades":"صحّحه محققو دار السلام"},"juwayriyah":{"title":"تسبيح بعد الصبح","sources":[{"name":"صحيح مسلم ٢٧٢٦","url":"https://sunnah.com/muslim:2726a"}],"text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ","quantity":3,"mode":"merit","detail":"قال النبي ﷺ لجويرية بعد الصبح إنه قال هذه الكلمات ثلاث مرات، ولو وُزنت بما قالت منذ أول النهار لوزنتهنّ.","grades":null},"evening-refuge":{"title":"الاستعاذة بكلمات الله","sources":[{"name":"صحيح مسلم ٢٧٠٩","url":"https://sunnah.com/muslim:2709a"},{"name":"صحيح الترغيب: لفظ التكرار ثلاثًا","url":"https://dorar.net/hadith/sharh/113908"}],"text":"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","quantity":3,"mode":"merit","detail":"وردت الاستعاذة عند المساء في صحيح مسلم دون ذكر العدد، وجاء في الرواية التي صحّحها الألباني تكرارها ثلاث مرات.","grades":null},"good":{"title":"حسنة الدنيا والآخرة","sources":[{"name":"صحيح مسلم ٢٦٩٠، الرواية الثانية (لفظ القراءة)","url":"https://sunnah.com/muslim:2690b"},{"name":"صحيح البخاري ٦٣٨٩ (كان يكثر منه)","url":"https://sunnah.com/bukhari:6389"}],"text":"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","quantity":null,"mode":"context","detail":"قال أنس رضي الله عنه إن هذا كان أكثر دعاء النبي ﷺ. وهو يجمع سؤال خير الدنيا والآخرة والنجاة من النار.","grades":null},"guidance":{"title":"المغفرة في السجود","sources":[{"name":"صحيح مسلم ٤٨٣","url":"https://sunnah.com/muslim:483"}],"text":"اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلاَنِيَتَهُ وَسِرَّهُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله في سجوده، وفيه طلب مغفرة كل الذنوب.","grades":null},"life":{"title":"علم نافع ورزق طيب","sources":[{"name":"سنن ابن ماجه ٩٢٥","url":"https://sunnah.com/ibnmajah:925"}],"text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله حين يسلّم من صلاة الصبح. فيه سؤال العلم النافع والرزق الطيب والعمل المتقبّل.","grades":"صحّحه محققو دار السلام"},"yunus":{"title":"دعوة ذي النون","sources":[{"name":"جامع الترمذي ٣٥٠٥","url":"https://sunnah.com/tirmidhi:3505"}],"text":"لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","quantity":null,"mode":"merit","detail":"ذكر النبي ﷺ دعاء يونس عليه السلام في بطن الحوت، وبيّن أنه ما دعا به مسلم في شيء إلا استجاب الله له.","grades":"صحّحه محققو دار السلام"},"distress":{"title":"دعاء الكرب","sources":[{"name":"سنن أبي داود ١٥٢٥","url":"https://sunnah.com/abudawud:1525"}],"text":"اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئًا","quantity":null,"mode":"context","detail":"علّم النبي ﷺ أسماء بنت عُميس رضي الله عنها هذه الكلمات لتقولها عند الكرب.","grades":"صحّحه الألباني"},"worry":{"title":"الهمّ والحزن والدَّين","sources":[{"name":"صحيح البخاري ٦٣٦٣","url":"https://sunnah.com/bukhari:6363"}],"text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يدعو به. فيه الاستعاذة من الهم والحزن والعجز والكسل والجبن والبخل وثِقل الدَّين وغلبة الناس.","grades":null},"healing":{"title":"عند عيادة المريض","sources":[{"name":"صحيح البخاري ٥٦٥٦","url":"https://sunnah.com/bukhari:5656"}],"text":"لاَ بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقولها عند عيادة المريض، يرجو أن يكون مرضه طهورًا له.","grades":null},"visit":{"title":"عند زيارة المريض","sources":[{"name":"سنن أبي داود ٣١٠٦","url":"https://sunnah.com/abudawud:3106"}],"text":"أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ","quantity":7,"mode":"merit","detail":"وردت العافية لمن يُدعى له بهذا سبع مرات عند زيارته، بشرط الحديث: «لَمْ يَحْضُرْ أَجَلُهُ».","grades":"صحّحه الألباني"},"prayer":{"title":"طلب المغفرة في الصلاة","sources":[{"name":"صحيح البخاري ٨٣٤","url":"https://sunnah.com/bukhari:834"}],"text":"اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ","quantity":null,"mode":"context","detail":"علّمه النبي ﷺ لأبي بكر رضي الله عنه لما سأله عن دعاء يدعو به في صلاته.","grades":null},"refuge":{"title":"دعاء الركوع والسجود","sources":[{"name":"صحيح البخاري ٧٩٤","url":"https://sunnah.com/bukhari:794"}],"text":"سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله في ركوعه وسجوده. فيه التسبيح وحمد الله وطلب المغفرة.","grades":null},"ask":{"title":"دعاء المغفرة والرزق","sources":[{"name":"صحيح مسلم ٢٦٩٧","url":"https://sunnah.com/muslim:2697a"}],"text":"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي","quantity":null,"mode":"context","detail":"كان النبي ﷺ يعلّمه من أسلم. يجمع سؤال المغفرة والرحمة والهداية والرزق.","grades":null},"kursi":{"title":"آية الكرسي","sources":[{"name":"سورة البقرة، الآية ٢٥٥","url":"https://quran.com/2/255"},{"name":"حديث أُبَيّ بن كعب، تخريج ابن حبان","url":"https://dorar.net/h/UA2ZPwXk?sims=1"},{"name":"حصن المسلم ٧٥ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"quantity":null,"mode":"context","detail":"","grades":null,"meaning":"تجمع الآية معاني التوحيد، وكمال حياة الله وقيّوميّته، وسعة علمه وملكه وحفظه لكل شيء.","quranVerse":[2,255],"preface":"أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ"},"kingdom-am":{"title":"أصبحنا وأصبح الملك لله","sources":[{"name":"صحيح مسلم ٢٧٢٣","url":"https://sunnah.com/muslim:2723b"},{"name":"حصن المسلم ٧٧ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نقرّ بأن الملك والحمد لله وحده، ونسأله خير اليوم وما بعده، ونستعيذ به من شرّه ومن الكسل وسوء الكِبَر وعذاب النار والقبر."},"kingdom-pm":{"title":"أمسينا وأمسى الملك لله","sources":[{"name":"صحيح مسلم ٢٧٢٣","url":"https://sunnah.com/muslim:2723b"},{"name":"حصن المسلم ٧٧ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نقرّ بأن الملك والحمد لله وحده، ونسأله خير الليلة وما بعدها، ونستعيذ به من شرّها ومن الكسل وسوء الكِبَر وعذاب النار والقبر."},"unseen":{"title":"الاستعاذة من شر النفس والشيطان","sources":[{"name":"سنن أبي داود ٥٠٦٧","url":"https://sunnah.com/abudawud:5067"},{"name":"جامع الترمذي ٣٥٢٩ (وردت فيه الزيادة بلفظ قريب)","url":"https://sunnah.com/tirmidhi:3529"},{"name":"الكلم الطيب، تخريج اللفظ والزيادة","url":"https://dorar.net/h/XhTPrLoK?sims=1"},{"name":"حصن المسلم ٨٥ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نسأل الله، عالم الغيب والشهادة، أن يعصمنا من شر أنفسنا والشيطان، ومن أن نسيء إلى أنفسنا أو نتسبب في أذى مسلم."},"contentment":{"title":"رضيت بالله ربًّا","sources":[{"name":"نتائج الأفكار لابن حجر، ٢/٣٧١","url":"https://dorar.net/h/Q98ohMlN/osoul"},{"name":"مسند أحمد ١٨٩٦٧ (لفظ التكرار)","url":"https://dorar.net/h/5FZ7xmOP?osoul=1"},{"name":"حصن المسلم ٨٧ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً","quantity":3,"mode":"context","detail":"","grades":null,"meaning":"نُقرّ بالرِّضا بالله ربًّا، وبالإسلام دينًا، وبمحمد ﷺ نبيًّا."},"hayy":{"title":"يا حيّ يا قيّوم","sources":[{"name":"السنن الكبرى للنسائي ١٠٣٣٠، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"},{"name":"السلسلة الصحيحة، ٧/٥٥٧","url":"https://dorar.net/h/aZCbtkn8?sims=1"},{"name":"حصن المسلم ٨٨ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نطلب من الله برحمته أن يصلح أمورنا كلّها، وألّا يكلنا إلى أنفسنا ولو لحظة."},"fitra-am":{"title":"أصبحنا على فطرة الإسلام","sources":[{"name":"مسند أحمد ١٥٣٦٣، شرح حصن المسلم","url":"https://binwahaf.com/ar/audio-book-lesson/1130/"},{"name":"حصن المسلم ٩٠ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نستقبل يومنا على الإسلام والتوحيد، متّبعين دين نبينا محمد ﷺ ومِلّة إبراهيم عليه السلام."},"tahleel-ten":{"title":"التهليل عشر مرات","sources":[{"name":"مسند أحمد ٢٣٥٦٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"},{"name":"السلسلة الصحيحة ١١٤","url":"https://dorar.net/h/tMbEg8Tm?sims=1"},{"name":"حصن المسلم ٩٢ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","quantity":10,"mode":"context","detail":"","grades":null,"meaning":"نُقرّ بأن الله وحده المستحق للعبادة، وأن له الملك والحمد، وهو على كل شيء قدير."},"morning-praise":{"title":"الثناء على الله في الصباح","sources":[{"name":"السنن الكبرى للنسائي ١٠٣٣١، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"أَصْبَحْتُ أُثْنِي عَلَيْكَ حَمْدًا، وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ","quantity":3,"mode":"context","detail":"","grades":null,"meaning":"نبدأ الصباح بحمد الله والشهادة له بالوحدانية."},"sun-pure":{"title":"التسبيح","sources":[{"name":"السنن الكبرى للنسائي ١٠٥٨٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"سُبْحَانَ اللَّهِ","quantity":100,"mode":"context","detail":"ورد هذا التكرار قبل طلوع الشمس وقبل غروبها.","grades":null,"meaning":"تنزيه الله عن كل نقص."},"sun-praise":{"title":"التحميد","sources":[{"name":"السنن الكبرى للنسائي ١٠٥٨٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"الْحَمْدُ لِلَّهِ","quantity":100,"mode":"context","detail":"ورد هذا التكرار قبل طلوع الشمس وقبل غروبها.","grades":null,"meaning":"الثناء على الله وشكره على نعمه."},"sun-takbir":{"title":"التكبير","sources":[{"name":"السنن الكبرى للنسائي ١٠٥٨٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"اللَّهُ أَكْبَرُ","quantity":100,"mode":"context","detail":"ورد هذا التكرار قبل طلوع الشمس وقبل غروبها.","grades":null,"meaning":"التعظيم لله والإقرار بأنه أكبر من كل شيء."}},"morning":["ikhlas","sayyid","byyou-am","protect","afiyah","juwayriyah","life","tasbih","kursi","kingdom-am","unseen","contentment","hayy","fitra-am","tahleel-ten","morning-praise","sun-pure","sun-praise","sun-takbir"],"evening":["ikhlas","sayyid","byyou-pm","protect","afiyah","evening-refuge","tasbih","kursi","kingdom-pm","unseen","contentment","hayy","tahleel-ten","sun-pure","sun-praise","sun-takbir"],"groups":[["المغفرة والهداية",["sayyid","prayer","guidance","refuge"]],["الكرب والهمّ",["yunus","distress","worry"]],["العافية والشفاء",["afiyah","healing","visit"]],["خير الدنيا والآخرة",["good","life","ask"]]]};
-const ADH_TRACKS={"ikhlas":[0,921752],"sayyid":[921752,497432],"protect":[1419184,162872],"afiyah":[1582056,721112],"tasbih":[2303168,35912],"byyou-am":[2339080,190714],"byyou-pm":[2529794,215194],"juwayriyah":[2744988,179432],"evening-refuge":[2924420,87992],"good":[3012412,144392],"guidance":[3156804,138872],"life":[3295676,183992],"yunus":[3479668,140072],"distress":[3619740,93752],"worry":[3713492,204152],"healing":[3917644,67592],"visit":[3985236,55085],"prayer":[4040321,234632],"refuge":[4274953,104072],"ask":[4379025,84634],"kursi":[4463659,838232],"kingdom-am":[5301891,781594],"kingdom-pm":[6083485,833434],"unseen":[6916919,365432],"contentment":[7282351,171752],"hayy":[7454103,242552],"fitra-am":[7696655,466954],"tahleel-ten":[8163609,182072]};
+const ADH_DATA={"entries":{"ikhlas":{"title":"الإخلاص والمعوّذتان","sources":[{"name":"سنن أبي داود ٥٠٨٢","url":"https://sunnah.com/abudawud:5082"},{"name":"جامع الترمذي ٣٥٧٥","url":"https://sunnah.com/tirmidhi:3575"}],"text":[112,113,114],"quantity":3,"mode":"merit","detail":"قال النبي ﷺ عن قراءة السور الثلاث صباحًا ومساءً: «تَكْفِيكَ مِنْ كُلِّ شَيْءٍ». تُقرأ كل سورة ثلاث مرات.","grades":"حسّنه الألباني"},"sayyid":{"title":"سيّد الاستغفار","sources":[{"name":"مشكاة المصابيح ٢٣٣٥ (لفظ القراءة)","url":"https://ar.assabile.com/hadith/mishkat-al-masabih/2335"},{"name":"صحيح البخاري ٦٣٠٦ (أصل الذكر وفضله)","url":"https://sunnah.com/bukhari:6306"}],"text":"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعَتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","quantity":null,"mode":"merit","detail":"من قاله نهارًا موقنًا به فمات قبل أن يمسي فهو من أهل الجنة، ومن قاله ليلًا وهو موقن به فمات قبل أن يصبح فهو من أهل الجنة.","grades":null},"protect":{"title":"بسم الله الذي لا يضر","sources":[{"name":"سنن أبي داود ٥٠٨٨","url":"https://sunnah.com/abudawud:5088"}],"text":"بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","quantity":3,"mode":"merit","detail":"من قاله ثلاثًا إذا أصبح لم تصبه فجأة بلاء حتى يمسي، ومن قاله ثلاثًا إذا أمسى لم تصبه فجأة بلاء حتى يصبح، كما جاء في الحديث.","grades":"صحّحه الألباني"},"afiyah":{"title":"العفو والعافية","sources":[{"name":"صحيح الترغيب ٦٥٩ (لفظ القراءة)","url":"https://dorar.net/hadith/sharh/131323"},{"name":"سنن أبي داود ٥٠٧٤ (وقت الذكر)","url":"https://sunnah.com/abudawud:5074"}],"text":"اللَّهمَّ إنِّي أسألُكَ العفوَ والعافيةَ ، في الدُّنيا والآخرةِ ، اللَّهمَّ إنِّي أسألُكَ العفوَ والعافيةَ ، في دِيني و دُنيايَ ، وأهلي ومالي ، اللَّهمَّ استُرْ عَوراتي ، و آمِنْ رَوعاتِي ، اللَّهمَّ احفَظْني من بينِ يديَّ ، ومن خلفي ، وعن يميني ، وعن شمالي ، ومن فَوقِي ، وأعوذُ بعظمتِكَ أن أُغْتَالَ مِن تحتي","quantity":null,"mode":"context","detail":"كان النبي ﷺ لا يدع هذا الدعاء صباحًا ومساءً. فيه سؤال العافية والستر والأمان والحفظ.","grades":null},"tasbih":{"title":"سبحان الله وبحمده","sources":[{"name":"صحيح مسلم ٢٦٩٢","url":"https://sunnah.com/muslim:2692"}],"text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","quantity":100,"mode":"merit","detail":"من قاله مئة مرة صباحًا ومساءً لم يأتِ أحد يوم القيامة بأفضل مما جاء به، إلا من قال مثله أو زاد عليه.","grades":null},"byyou-am":{"title":"اللهم بك أصبحنا","sources":[{"name":"سنن أبي داود ٥٠٦٨","url":"https://sunnah.com/abudawud:5068"}],"text":"اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله إذا أصبح. هذه صيغة رواية أبي داود.","grades":"صحّحه الألباني"},"byyou-pm":{"title":"اللهم بك أمسينا","sources":[{"name":"سنن ابن ماجه ٣٨٦٨","url":"https://sunnah.com/ibnmajah:3868"}],"text":"اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَى وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ","quantity":null,"mode":"context","detail":"علّم النبي ﷺ أصحابه هذا الذكر عند المساء، وهذا لفظ رواية ابن ماجه.","grades":"صحّحه محققو دار السلام"},"juwayriyah":{"title":"تسبيح بعد الصبح","sources":[{"name":"صحيح مسلم ٢٧٢٦","url":"https://sunnah.com/muslim:2726a"}],"text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ","quantity":3,"mode":"merit","detail":"قال النبي ﷺ لجويرية بعد الصبح إنه قال هذه الكلمات ثلاث مرات، ولو وُزنت بما قالت منذ أول النهار لوزنتهنّ.","grades":null},"evening-refuge":{"title":"الاستعاذة بكلمات الله","sources":[{"name":"صحيح مسلم ٢٧٠٩","url":"https://sunnah.com/muslim:2709a"},{"name":"صحيح الترغيب: لفظ التكرار ثلاثًا","url":"https://dorar.net/hadith/sharh/113908"}],"text":"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","quantity":3,"mode":"merit","detail":"وردت الاستعاذة عند المساء في صحيح مسلم دون ذكر العدد، وجاء في الرواية التي صحّحها الألباني تكرارها ثلاث مرات.","grades":null},"good":{"title":"حسنة الدنيا والآخرة","sources":[{"name":"صحيح مسلم ٢٦٩٠، الرواية الثانية (لفظ القراءة)","url":"https://sunnah.com/muslim:2690b"},{"name":"صحيح البخاري ٦٣٨٩ (كان يكثر منه)","url":"https://sunnah.com/bukhari:6389"}],"text":"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","quantity":null,"mode":"context","detail":"قال أنس رضي الله عنه إن هذا كان أكثر دعاء النبي ﷺ. وهو يجمع سؤال خير الدنيا والآخرة والنجاة من النار.","grades":null},"guidance":{"title":"المغفرة في السجود","sources":[{"name":"صحيح مسلم ٤٨٣","url":"https://sunnah.com/muslim:483"}],"text":"اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلاَنِيَتَهُ وَسِرَّهُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله في سجوده، وفيه طلب مغفرة كل الذنوب.","grades":null},"life":{"title":"علم نافع ورزق طيب","sources":[{"name":"سنن ابن ماجه ٩٢٥","url":"https://sunnah.com/ibnmajah:925"}],"text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله حين يسلّم من صلاة الصبح. فيه سؤال العلم النافع والرزق الطيب والعمل المتقبّل.","grades":"صحّحه محققو دار السلام"},"yunus":{"title":"دعوة ذي النون","sources":[{"name":"جامع الترمذي ٣٥٠٥","url":"https://sunnah.com/tirmidhi:3505"}],"text":"لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","quantity":null,"mode":"merit","detail":"ذكر النبي ﷺ دعاء يونس عليه السلام في بطن الحوت، وبيّن أنه ما دعا به مسلم في شيء إلا استجاب الله له.","grades":"صحّحه محققو دار السلام"},"distress":{"title":"دعاء الكرب","sources":[{"name":"سنن أبي داود ١٥٢٥","url":"https://sunnah.com/abudawud:1525"}],"text":"اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئًا","quantity":null,"mode":"context","detail":"علّم النبي ﷺ أسماء بنت عُميس رضي الله عنها هذه الكلمات لتقولها عند الكرب.","grades":"صحّحه الألباني"},"worry":{"title":"الهمّ والحزن والدَّين","sources":[{"name":"صحيح البخاري ٦٣٦٣","url":"https://sunnah.com/bukhari:6363"}],"text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يدعو به. فيه الاستعاذة من الهم والحزن والعجز والكسل والجبن والبخل وثِقل الدَّين وغلبة الناس.","grades":null},"healing":{"title":"عند عيادة المريض","sources":[{"name":"صحيح البخاري ٥٦٥٦","url":"https://sunnah.com/bukhari:5656"}],"text":"لاَ بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقولها عند عيادة المريض، يرجو أن يكون مرضه طهورًا له.","grades":null},"visit":{"title":"عند زيارة المريض","sources":[{"name":"سنن أبي داود ٣١٠٦","url":"https://sunnah.com/abudawud:3106"}],"text":"أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ","quantity":7,"mode":"merit","detail":"وردت العافية لمن يُدعى له بهذا سبع مرات عند زيارته، بشرط الحديث: «لَمْ يَحْضُرْ أَجَلُهُ».","grades":"صحّحه الألباني"},"prayer":{"title":"طلب المغفرة في الصلاة","sources":[{"name":"صحيح البخاري ٨٣٤","url":"https://sunnah.com/bukhari:834"}],"text":"اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ","quantity":null,"mode":"context","detail":"علّمه النبي ﷺ لأبي بكر رضي الله عنه لما سأله عن دعاء يدعو به في صلاته.","grades":null},"refuge":{"title":"دعاء الركوع والسجود","sources":[{"name":"صحيح البخاري ٧٩٤","url":"https://sunnah.com/bukhari:794"}],"text":"سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله في ركوعه وسجوده. فيه التسبيح وحمد الله وطلب المغفرة.","grades":null},"ask":{"title":"دعاء المغفرة والرزق","sources":[{"name":"صحيح مسلم ٢٦٩٧","url":"https://sunnah.com/muslim:2697a"}],"text":"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي","quantity":null,"mode":"context","detail":"كان النبي ﷺ يعلّمه من أسلم. يجمع سؤال المغفرة والرحمة والهداية والرزق.","grades":null},"kursi":{"title":"آية الكرسي","sources":[{"name":"سورة البقرة، الآية ٢٥٥","url":"https://quran.com/2/255"},{"name":"حديث أُبَيّ بن كعب، تخريج ابن حبان","url":"https://dorar.net/h/UA2ZPwXk?sims=1"},{"name":"حصن المسلم ٧٥ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"quantity":null,"mode":"context","detail":"","grades":null,"meaning":"تجمع الآية معاني التوحيد، وكمال حياة الله وقيّوميّته، وسعة علمه وملكه وحفظه لكل شيء.","quranVerse":[2,255],"preface":"أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ"},"kingdom-am":{"title":"أصبحنا وأصبح الملك لله","sources":[{"name":"صحيح مسلم ٢٧٢٣","url":"https://sunnah.com/muslim:2723b"},{"name":"حصن المسلم ٧٧ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نقرّ بأن الملك والحمد لله وحده، ونسأله خير اليوم وما بعده، ونستعيذ به من شرّه ومن الكسل وسوء الكِبَر وعذاب النار والقبر."},"kingdom-pm":{"title":"أمسينا وأمسى الملك لله","sources":[{"name":"صحيح مسلم ٢٧٢٣","url":"https://sunnah.com/muslim:2723b"},{"name":"حصن المسلم ٧٧ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نقرّ بأن الملك والحمد لله وحده، ونسأله خير الليلة وما بعدها، ونستعيذ به من شرّها ومن الكسل وسوء الكِبَر وعذاب النار والقبر."},"unseen":{"title":"الاستعاذة من شر النفس والشيطان","sources":[{"name":"سنن أبي داود ٥٠٦٧","url":"https://sunnah.com/abudawud:5067"},{"name":"جامع الترمذي ٣٥٢٩ (وردت فيه الزيادة بلفظ قريب)","url":"https://sunnah.com/tirmidhi:3529"},{"name":"الكلم الطيب، تخريج اللفظ والزيادة","url":"https://dorar.net/h/XhTPrLoK?sims=1"},{"name":"حصن المسلم ٨٥ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نسأل الله، عالم الغيب والشهادة، أن يعصمنا من شر أنفسنا والشيطان، ومن أن نسيء إلى أنفسنا أو نتسبب في أذى مسلم."},"contentment":{"title":"رضيت بالله ربًّا","sources":[{"name":"نتائج الأفكار لابن حجر، ٢/٣٧١","url":"https://dorar.net/h/Q98ohMlN/osoul"},{"name":"مسند أحمد ١٨٩٦٧ (لفظ التكرار)","url":"https://dorar.net/h/5FZ7xmOP?osoul=1"},{"name":"حصن المسلم ٨٧ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً","quantity":3,"mode":"context","detail":"","grades":null,"meaning":"نُقرّ بالرِّضا بالله ربًّا، وبالإسلام دينًا، وبمحمد ﷺ نبيًّا."},"hayy":{"title":"يا حيّ يا قيّوم","sources":[{"name":"السنن الكبرى للنسائي ١٠٣٣٠، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"},{"name":"السلسلة الصحيحة، ٧/٥٥٧","url":"https://dorar.net/h/aZCbtkn8?sims=1"},{"name":"حصن المسلم ٨٨ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نطلب من الله برحمته أن يصلح أمورنا كلّها، وألّا يكلنا إلى أنفسنا ولو لحظة."},"fitra-am":{"title":"أصبحنا على فطرة الإسلام","sources":[{"name":"مسند أحمد ١٥٣٦٣، شرح حصن المسلم","url":"https://binwahaf.com/ar/audio-book-lesson/1130/"},{"name":"حصن المسلم ٩٠ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نستقبل يومنا على الإسلام والتوحيد، متّبعين دين نبينا محمد ﷺ ومِلّة إبراهيم عليه السلام."},"tahleel-ten":{"title":"التهليل عشر مرات","sources":[{"name":"مسند أحمد ٢٣٥٦٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"},{"name":"السلسلة الصحيحة ١١٤","url":"https://dorar.net/h/tMbEg8Tm?sims=1"},{"name":"حصن المسلم ٩٢ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","quantity":10,"mode":"context","detail":"","grades":null,"meaning":"نُقرّ بأن الله وحده المستحق للعبادة، وأن له الملك والحمد، وهو على كل شيء قدير."},"morning-praise":{"title":"الثناء على الله في الصباح","sources":[{"name":"السنن الكبرى للنسائي ١٠٣٣١، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"أَصْبَحْتُ أُثْنِي عَلَيْكَ حَمْدًا، وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ","quantity":3,"mode":"context","detail":"","grades":null,"meaning":"نبدأ الصباح بحمد الله والشهادة له بالوحدانية."},"sun-pure":{"title":"التسبيح","sources":[{"name":"السنن الكبرى للنسائي ١٠٥٨٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"سُبْحَانَ اللَّهِ","quantity":100,"mode":"context","detail":"ورد هذا التكرار قبل طلوع الشمس وقبل غروبها.","grades":null,"meaning":"تنزيه الله عن كل نقص."},"sun-praise":{"title":"التحميد","sources":[{"name":"السنن الكبرى للنسائي ١٠٥٨٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"الْحَمْدُ لِلَّهِ","quantity":100,"mode":"context","detail":"ورد هذا التكرار قبل طلوع الشمس وقبل غروبها.","grades":null,"meaning":"الثناء على الله وشكره على نعمه."},"sun-takbir":{"title":"التكبير","sources":[{"name":"السنن الكبرى للنسائي ١٠٥٨٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"اللَّهُ أَكْبَرُ","quantity":100,"mode":"context","detail":"ورد هذا التكرار قبل طلوع الشمس وقبل غروبها.","grades":null,"meaning":"التعظيم لله والإقرار بأنه أكبر من كل شيء."},"gratitude-am":{"title":"شكر النعم","meaning":"ننسب النعم كلّها إلى الله وحده، ونحمده ونشكره عليها.","sources":[{"name":"سنن أبي داود ٥٠٧٣","url":"https://sunnah.com/abudawud:5073"},{"name":"حسّن ابن باز إسناده","url":"https://dorar.net/h/l6vOujM8"},{"name":"حصن المسلم 81 (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"quantity":null,"mode":"context","detail":"حسّن ابن باز إسناده، وضعّفه الألباني. أُدرج لدعاء الشكر، دون إلزام بعدد.","grades":null,"text":"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ"},"gratitude-pm":{"title":"شكر النعم","meaning":"ننسب النعم كلّها إلى الله وحده، ونحمده ونشكره عليها.","sources":[{"name":"سنن أبي داود ٥٠٧٣","url":"https://sunnah.com/abudawud:5073"},{"name":"حسّن ابن باز إسناده","url":"https://dorar.net/h/l6vOujM8"},{"name":"حصن المسلم 81 (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"quantity":null,"mode":"context","detail":"حسّن ابن باز إسناده، وضعّفه الألباني. أُدرج لدعاء الشكر، دون إلزام بعدد.","grades":null,"text":"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ"},"body-wellbeing":{"title":"العافية في البدن والسمع والبصر","meaning":"نسأل الله العافية في البدن والسمع والبصر، ونستعيذ به من الكفر والفقر وعذاب القبر.","sources":[{"name":"سنن أبي داود ٥٠٩٠","url":"https://sunnah.com/abudawud:5090"},{"name":"الدرر السنية، اختلاف أهل الحديث في الإسناد","url":"https://dorar.net/azkar/adhkar/343"},{"name":"حصن المسلم 82 (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"quantity":null,"mode":"context","detail":"حسّن الألباني إسناده، وتكلّم فيه بعض أهل الحديث. لذلك تركنا العدّاد مفتوحًا ولم نثبت عددًا مقيّدًا هنا.","grades":null,"text":"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ"},"daily-tahleel":{"title":"التهليل مئة مرة خلال اليوم","meaning":"إقرار بتوحيد الله وإفراده بالعبادة، وأن له الملك والحمد وهو على كل شيء قدير.","sources":[{"name":"صحيح مسلم ٢٦٩١","url":"https://sunnah.com/muslim:2691"},{"name":"حصن المسلم 93 (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"quantity":100,"mode":"context","detail":"","grades":null,"text":"لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","scope":"ورد لليوم كله، غير مقيّد بوقت الصباح."},"daily-istighfar":{"title":"الاستغفار والتوبة","meaning":"طلب المغفرة من الله والرجوع إليه بالتوبة.","sources":[{"name":"صحيح مسلم ٢٧٠٢ (مئة مرة في اليوم)","url":"https://sunnah.com/muslim:2702b"},{"name":"سنن ابن ماجه ٣٨١٥ (اللفظ والعدد)","url":"https://sunnah.com/ibnmajah:3815"},{"name":"حصن المسلم 96 (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"quantity":100,"mode":"context","detail":"","grades":null,"text":"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","scope":"ورد لليوم كله، غير مقيّد بوقت الصباح."},"salawat-general":{"title":"الصلاة والسلام على النبي ﷺ","meaning":"نسأل الله أن يصلّي على نبيه محمد ﷺ ويسلّم عليه.","sources":[{"name":"سورة الأحزاب، الآية ٥٦","url":"https://quran.com/33/56"},{"name":"صحيح مسلم ٤٠٨ (فضل الصلاة على النبي)","url":"https://sunnah.com/muslim:408"},{"name":"حصن المسلم 98 (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"quantity":null,"mode":"context","detail":"","grades":null,"text":"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ","scope":"ذكر عام، من غير تخصيص وقت أو عدد هنا."},"tawbah-final":{"title":"حسبي الله عليه توكّلت","meaning":"تختم الآية بالأمر بالتوكّل على الله وحده؛ فهو الكافي وربّ العرش العظيم.","sources":[{"name":"سورة التوبة، الآية ١٢٩","url":"https://quran.com/9/129"}],"quantity":null,"mode":"context","detail":"","grades":null,"quranRange":[9,129,129],"scope":"آية للقراءة، من غير تخصيصها بوقت أو بعدد هنا."},"tasbih-variant":{"title":"سبحان الله العظيم وبحمده","meaning":"تنزيه الله العظيم عن كل نقص مع حمده.","sources":[{"name":"سنن أبي داود ٥٠٩١","url":"https://sunnah.com/abudawud:5091"},{"name":"الدرر السنية، أذكار الصباح والمساء","url":"https://dorar.net/azkar/adhkar/343"}],"quantity":100,"mode":"context","detail":"","grades":null,"text":"سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ","scope":"صيغة أخرى للتسبيح؛ مش مطلوب تجمع بين الصيغتين."},"baqarah-ending":{"title":"آخر آيتين من سورة البقرة","meaning":"في الآيتين إيمانٌ بالله ورسله وكتبه، وسؤالُ العفو والمغفرة والرحمة والنصر.","sources":[{"name":"صحيح البخاري ٥٠٠٩","url":"https://sunnah.com/bukhari:5009"},{"name":"سورة البقرة، الآيتان ٢٨٥ و٢٨٦","url":"https://quran.com/2/285-286"},{"name":"حصن المسلم 101 (OpenDua)","url":"https://opendua.org/dua/before-sleeping-3"}],"quantity":null,"mode":"context","detail":"","grades":null,"quranRange":[2,285,286],"scope":"من أذكار الليل."}},"morning":["ikhlas","sayyid","byyou-am","protect","afiyah","juwayriyah","life","tasbih","kursi","kingdom-am","unseen","contentment","hayy","fitra-am","tahleel-ten","morning-praise","sun-pure","sun-praise","sun-takbir","gratitude-am","body-wellbeing","tasbih-variant","daily-tahleel","daily-istighfar","tawbah-final","salawat-general"],"evening":["ikhlas","sayyid","byyou-pm","protect","afiyah","evening-refuge","tasbih","kursi","kingdom-pm","unseen","contentment","hayy","tahleel-ten","sun-pure","sun-praise","sun-takbir","gratitude-pm","body-wellbeing","tasbih-variant","baqarah-ending","tawbah-final","salawat-general"],"groups":[["المغفرة والهداية",["sayyid","prayer","guidance","refuge"]],["الكرب والهمّ",["yunus","distress","worry"]],["العافية والشفاء",["afiyah","healing","visit"]],["خير الدنيا والآخرة",["good","life","ask"]]]};
+const ADH_TRACKS={"ikhlas":[0,921752],"sayyid":[921752,497432],"protect":[1419184,162872],"afiyah":[1582056,721112],"tasbih":[2303168,35912],"byyou-am":[2339080,190714],"byyou-pm":[2529794,215194],"juwayriyah":[2744988,179432],"evening-refuge":[2924420,87992],"good":[3012412,144392],"guidance":[3156804,138872],"life":[3295676,183992],"yunus":[3479668,140072],"distress":[3619740,93752],"worry":[3713492,204152],"healing":[3917644,67592],"visit":[3985236,55085],"prayer":[4040321,234632],"refuge":[4274953,104072],"ask":[4379025,84634],"kursi":[4463659,838232],"kingdom-am":[5301891,781594],"kingdom-pm":[6083485,833434],"unseen":[6916919,365432],"contentment":[7282351,171752],"hayy":[7454103,242552],"fitra-am":[7696655,466954],"tahleel-ten":[8163609,182072],"gratitude-am":[8345681,226474],"gratitude-pm":[8572155,198394],"body-wellbeing":[8770549,532232],"daily-tahleel":[9302781,182072],"daily-istighfar":[9484853,65192],"salawat-general":[9550045,92792],"baqarah-ending":[9642837,1189592]};
 /* Offline remembrances. Counts are optional reading aids, not audio loops. */
 const ADH_MEANINGS={
   'ikhlas':'سورة الإخلاص تُبيّن توحيد الله، وفي الفلق والناس استعاذة بالله من الشرور والوسوسة.',
@@ -1187,12 +1220,12 @@ function adhCounter(key,title,scope,max=null){
   </div>`;
 }
 function adhPack(){
-  return adhAsset||(adhAsset=fetch('adhkar-audio-v2.bin').then(r=>{if(!r.ok)throw Error('adhkar audio');return r.arrayBuffer()}).catch(error=>{adhAsset=null;throw error}));
+  return adhAsset||(adhAsset=fetch('adhkar-audio-v3.bin').then(r=>{if(!r.ok)throw Error('adhkar audio');return r.arrayBuffer()}).catch(error=>{adhAsset=null;throw error}));
 }
 function adhCard(id){
   const item=ADH_DATA.entries[id];
   const meaning=item.meaning||ADH_MEANINGS[id];
-  const displayed=item.quranVerse?`${item.preface}<br>${DATA.verses[item.quranVerse[0]-1][item.quranVerse[1]-1]}`:item.text;
+  const displayed=item.quranRange?DATA.verses[item.quranRange[0]-1].slice(item.quranRange[1]-1,item.quranRange[2]).join('<br>'):item.quranVerse?`${item.preface}<br>${DATA.verses[item.quranVerse[0]-1][item.quranVerse[1]-1]}`:item.text;
   const daily=adhMode!=='duas';
   const isQuran=Array.isArray(item.text);
   const verse=(a,j)=>`${a} <span class="an" aria-hidden="true">﴿${ard(j+1)}﴾</span>`;
@@ -1209,6 +1242,7 @@ function adhCard(id){
   };
   return `<article class="card adh-card" aria-labelledby="adh-title-${id}" data-adh-card="${id}">
     <div class="adh-heading"><${daily?'h3':'h4'} id="adh-title-${id}">${item.title}</${daily?'h3':'h4'}>${item.quantity&&!isQuran?`<span class="adh-count">× <bdi>${ard(item.quantity)}</bdi></span>`:''}</div>
+    ${item.scope?`<p class="adh-status adh-scope-note">${item.scope}</p>`:''}
     <div class="adh-actions">${ADH_TRACKS[id]?`<button type="button" data-adh-play="${id}" aria-labelledby="adh-play-label-${id} adh-title-${id}"><span id="adh-play-label-${id}">▶ استمع</span></button>`:''}</div>
     <p class="adh-status" role="status" data-adh-status></p>
     ${isQuran?item.text.map(qtext).join(''):`<p class="adh-text${daily?'':' adh-text-dua'}">${displayed}</p>${daily||item.quantity?adhCounter(id,item.title,'dua',item.quantity):''}`}
@@ -1315,7 +1349,7 @@ async function render(){
   document.querySelectorAll('.tabbar button').forEach(b=>{const selected=b.dataset.tab===route.tab||(route.tab==='reader'&&b.dataset.tab==='home');b.classList.toggle('on',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   trackScroll();showBar();refreshMarks();
 }
-function go(t){if(cur.tab===t&&!cur.reciter)return;if(cur.tab==='adhkar'&&t!=='adhkar')adhStop();restoringReader=false;cur={tab:t,surah:null,reciter:null,sub:cur.sub};navRecord();window.scrollTo({top:0,behavior:'instant'});render();}
+function go(t){if(cur.tab===t&&!cur.reciter)return;flushReaderPosition();if(cur.tab==='adhkar'&&t!=='adhkar')adhStop();restoringReader=false;cur={tab:t,surah:null,reciter:null,sub:cur.sub};navRecord();window.scrollTo({top:0,behavior:'instant'});render();}
 const TAFSIR_FILE='tafsir-muyassar-v1.0.1.json';
 const TAFSIR_BASE='https://quranenc.com/ar/browse/arabic_moyassar';
 let tafsirData,tafsirEpoch=0,tafsirReturnFocus=null;
@@ -1327,6 +1361,7 @@ function loadTafsir(){
 }
 async function openTafsir(s,a,record=true){
   if(!validSurah(s)||!Number.isInteger(a)||a<1||a>DATA.verses[s-1].length)return;
+  if(record)flushReaderPosition();
   const epoch=++tafsirEpoch,dialog=$('#tafsir-sheet'),note=$('#tafsir-status');
   $('#tafsir-ref').textContent=surahName(s)+' · الآية '+ard(a);
   $('#tafsir-ayah').textContent=DATA.verses[s-1][a-1];
@@ -1443,59 +1478,12 @@ function viewHaramArchive(){
     <p class="credits">الفهرس ينقل التسجيلات المنشورة عند ${sourceLink('https://tilawatalharamain.com/taraweeh','تلاوات الحرمين')}. ما بنفترضش إنه يوثّق كل صلاة أو كل تلاوة حصلت في المسجد. روابط الأرشيف والمصاحف تحتاج نت.</p></section>`;
 }
 
-const readerPageCache=new Map();
-function readerPages(s){
-  if(readerPageCache.has(s))return readerPageCache.get(s);
-  const pages=[],verses=DATA.verses[s-1];let start=0,weight=0;
-  verses.forEach((verse,i)=>{
-    const len=verse.replace(/\p{Mark}/gu,'').length+9;
-    if(i>start&&weight+len>430){pages.push([start,i]);start=i;weight=0;}
-    weight+=len;
-  });
-  pages.push([start,verses.length]);readerPageCache.set(s,pages);return pages;
-}
-function pageForAyah(s,a){return Math.max(0,readerPages(s).findIndex(([start,end])=>a>start&&a<=end));}
-function pageControls(page,pages){
-  if(pages.length<=1)return '';
-  return `<nav class="reader-pages pages-bottom" aria-label="التنقل بين صفحات القراءة">
-    <button type="button" data-turn="-1" ${page===0?'disabled':''} aria-label="الصفحة السابقة">السابقة</button>
-    <span id="reader-page-label" role="status" tabindex="-1">${ard(page+1)} من ${ard(pages.length)}</span>
-    <button type="button" data-turn="1" ${page===pages.length-1?'disabled':''} aria-label="الصفحة التالية">التالية</button>
-  </nav>`;
-}
-function turnPage(delta,{focus=false}={}){
-  if(cur.tab!=='reader'||$('#tafsir-sheet').open)return;
-  const pages=readerPages(cur.surah),p=(cur.page||0)+delta;
-  if(p<0||p>=pages.length)return;
-  const s=cur.surah;
-  void openSurah(s,pages[p][0]+1,{pageTurn:true,focus});
-}
-let pageSwipe=null;
-$('#view').addEventListener('pointerdown',e=>{
-  if(!e.isPrimary){pageSwipe=null;return;}
-  if(e.pointerType!=='touch'||cur.tab!=='reader'||!e.target.closest('.reader-sheet .quran'))return;
-  pageSwipe={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),reader:cur};
-});
-window.addEventListener('pointermove',e=>{
-  if(pageSwipe?.id===e.pointerId&&Math.abs(e.clientY-pageSwipe.y)>24&&Math.abs(e.clientY-pageSwipe.y)>Math.abs(e.clientX-pageSwipe.x))pageSwipe=null;
-},{passive:true});
-window.addEventListener('pointercancel',()=>{pageSwipe=null;});
-window.addEventListener('pointerup',e=>{
-  if(pageSwipe?.id!==e.pointerId)return;
-  const g=pageSwipe;pageSwipe=null;
-  const dx=e.clientX-g.x,dy=e.clientY-g.y;
-  if(g.reader===cur&&!$('#tafsir-sheet').open&&performance.now()-g.t<850&&Math.abs(dx)>=53&&Math.abs(dx)>1.5*Math.abs(dy))turnPage(dx>0?1:-1);
-});
-$('#view').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-turn]');if(b&&!b.disabled)turnPage(+b.dataset.turn,{focus:e.detail===0});
-});
-
 document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 try { history.scrollRestoration='manual'; } catch(e){}
 const NAV_TABS=['home','reader','listen','adhkar','dls','prefs'];
 const NAV_WEB_ARCHIVE=() => typeof HARAM_ARCHIVE!=='undefined';
 function routeHash(v){
-  if(v.tab==='reader')return '#reader/'+v.surah+(v.page?'/'+v.page:'')+(v.tafsir?'/tafsir/'+v.tafsir:'');
+  if(v.tab==='reader')return '#reader/'+v.surah+(v.tafsir?'/tafsir/'+v.tafsir:'');
   if(v.tab==='listen'&&v.reciter)return '#reciter/'+v.reciter+'/'+v.sub;
   if(v.tab==='listen')return '#listen/'+v.sub+(v.year?'/'+v.year:'');
   if(v.tab==='adhkar')return '#adhkar/'+v.adhMode;
@@ -1508,11 +1496,11 @@ function parseHash(){
 }
 function normalizeNav(raw){
   let tab=NAV_TABS.includes(raw.tab)?raw.tab:'home';
-  const surah=tab==='reader'&&validSurah(Number(raw.surah))?Number(raw.surah):0, page=Number(raw.page)||0;
+  const surah=tab==='reader'&&validSurah(Number(raw.surah))?Number(raw.surah):0;
   if(tab==='reader'&&!surah)tab='home';
-  const pages=surah?readerPages(surah):null;
+  const legacyAyah=surah?(validLast({s:surah,a:raw.legacyAyah})?.a||legacyPageAyah(surah,Number(raw.page))):0;
   const tafsir=surah&&Number.isInteger(raw.tafsir)&&raw.tafsir>0&&raw.tafsir<=DATA.verses[surah-1].length?raw.tafsir:0;
-  return {tab,surah:surah||null,page:pages&&Number.isInteger(page)?Math.max(0,Math.min(page,pages.length-1)):0,tafsir,
+  return {tab,surah:surah||null,legacyAyah,tafsir,
     reciter:tab==='listen'&&validReciter(raw.reciter)?raw.reciter:null,sub:validSub(raw.sub||cur.sub),
     adhMode:Object.hasOwn(ADH_MODES,raw.adhMode)?raw.adhMode:'morning',
     year:tab==='listen'&&raw.sub==='ramadan'&&NAV_WEB_ARCHIVE()&&Object.hasOwn(HARAM_ARCHIVE,raw.year)?+raw.year:null,
@@ -1534,9 +1522,10 @@ function navRecord(tafsir=0){
 let navEpoch=0;
 async function navRestore(raw){
   const turn=++navEpoch, v=normalizeNav(raw), d=$('#tafsir-sheet');
+  flushReaderPosition();
   if(cur.tab==='adhkar'&&(v.tab!=='adhkar'||adhMode!==v.adhMode))adhStop();
   restoringReader=v.tab==='reader';
-  cur={tab:v.tab,surah:v.surah,page:v.page,reciter:v.reciter,sub:v.sub};adhMode=v.adhMode;
+  const route={tab:v.tab,surah:v.surah,reciter:v.reciter,sub:v.sub};cur=route;adhMode=v.adhMode;
   if(v.year&&NAV_WEB_ARCHIVE())haramYear=v.year;
   if(d.open&&!v.tafsir)d.close();
   await render();
@@ -1544,16 +1533,14 @@ async function navRestore(raw){
   const search=v.tab==='home'?$('#srch'):v.tab==='listen'&&!v.reciter?$('#view input[type=search]'):null;
   if(search&&v.search){search.value=v.search;search.dispatchEvent(new Event('input',{bubbles:true}));}
   if(v.tab==='reader'){
-    const a=readerPages(v.surah)[v.page][0]+1;
-    state.last={s:v.surah,a};store.set('last',state.last);
-  }
-  window.scrollTo({top:v.scroll,behavior:'instant'});
+    const pos=v.legacyAyah?{a:v.legacyAyah}:savedReader(v.surah);
+    if(!await restoreReader(route,pos)||turn!==navEpoch)return;
+  }else window.scrollTo({top:v.scroll,behavior:'instant'});
   if(v.tafsir)void openTafsir(v.surah,v.tafsir,false);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(turn===navEpoch)restoringReader=false;}));
 }
 function initNavigation(){
   const incoming=history.state?.mushafiNav||parseHash();
-  const v=normalizeNav(incoming);saveNav(v,true);
+  const v=normalizeNav(incoming);saveNav({...v,legacyAyah:0},true);
   window.addEventListener('popstate',e=>{const state=e.state?.mushafiNav||parseHash();void navRestore(state);});
   void navRestore(v);
 }
