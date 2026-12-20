@@ -23,3 +23,17 @@ visit: https://audio.opendua.org/hisn/v0.0.3/OD-148.mp3
 prayer: https://audio.opendua.org/hisn/v0.0.3/OD-057.mp3
 refuge: https://audio.opendua.org/hisn/v0.0.3/OD-042.mp3
 ask: https://audio.opendua.org/hisn/v0.0.3/OD-262-2.mp3
+
+New source and recordings used by the morning and evening expansion:
+OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.
+Data licence: https://opendua.org/licence/data
+Audio licence: https://opendua.org/licence/audio
+Changes: selection and Arabic explanatory summaries; MP3 files are redistributed byte-for-byte in the bundled archive. The verse of the Throne is rendered from the app's existing verified Tanzil text.
+kursi: https://audio.opendua.org/hisn/v0.0.3/OD-075.mp3
+kingdom-am: https://audio.opendua.org/hisn/v0.0.3/OD-077-1.mp3
+kingdom-pm: https://audio.opendua.org/hisn/v0.0.3/OD-077-2.mp3
+unseen: https://audio.opendua.org/hisn/v0.0.3/OD-085.mp3
+contentment: https://audio.opendua.org/hisn/v0.0.3/OD-087.mp3
+hayy: https://audio.opendua.org/hisn/v0.0.3/OD-088.mp3
+fitra-am: https://audio.opendua.org/hisn/v0.0.3/OD-090-1.mp3
+tahleel-ten: https://audio.opendua.org/hisn/v0.0.3/OD-092.mp3

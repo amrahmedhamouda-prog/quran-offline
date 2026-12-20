@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="quran-app-shell" content="1">
-<meta name="quran-app-release" content="12">
+<meta name="quran-app-release" content="13">
 <!--
   Tanzil Quran Text
   Copyright (C) 2007-2021 Tanzil Project
@@ -366,6 +366,44 @@ body:has(#tafsir-sheet[open]){overflow:hidden}
 .adh-status:empty{display:none}
 .adh-section-title{margin:21px 0 8px;color:var(--accent);font-size:15px}
 
+/* Mushafi mobile controls; no changes to religious text styles or sources. */
+body.has-audio main{padding-bottom:calc(var(--nav-height) + var(--mushafi-player-height,126px) + env(safe-area-inset-bottom) + 32px)}
+body.has-audio .toast{bottom:calc(var(--nav-height) + var(--mushafi-player-height,126px) + env(safe-area-inset-bottom) + 22px)}
+.audiobar .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:4px;row-gap:0;padding:5px 8px 4px}
+.audiobar .ti{min-width:0}.audiobar .ti span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.audiobar .tm{margin-inline-start:auto;align-self:center}
+.audiobar button:focus-visible,#ab-seek:focus-visible{outline:2px solid var(--audio-progress);outline-offset:-2px;border-radius:8px}
+.audiobar #ab-status{grid-column:1/-1;margin:0 4px 4px}
+.audiobar .ab-seek-row{display:flex;gap:8px;align-items:center;grid-column:1/-1;padding-inline:4px}
+#ab-seek{min-width:0;flex:1;width:100%;height:44px;min-height:44px;margin:0;accent-color:var(--audio-progress);direction:ltr;cursor:pointer}
+#ab-seek:disabled{opacity:.65;cursor:default}
+.reader-tools .reader-size-control{display:flex;align-items:center;gap:7px}
+.reader-tools .size-control-label{font-size:12px;color:var(--ink);font-weight:750;white-space:nowrap}
+.reader-tools .fsctl{gap:6px;padding:2px 0}
+.reader-tip{color:var(--ink);font-weight:650;background:var(--quiet);border-radius:10px;padding:8px 10px}
+.ayah-no{min-width:44px;min-height:44px;padding-inline:3px}
+#tafsir-sheet{max-height:82vh;max-height:min(82dvh,calc(100dvh - 18px - env(safe-area-inset-top)));padding:0}
+#tafsir-reading{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.tafsir-head{flex:0 0 auto}.tafsir-grip{flex:0 0 26px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.tafsir-grip i{display:block;width:38px;height:4px;border-radius:12px;background:var(--muted)}
+.reader-pages.pages-bottom{margin-block:14px 0;padding-block-start:10px}
+.adh-counter[data-counter-scope] [data-adh-count]:not(:disabled){background:var(--accent);color:var(--on-accent);border-color:var(--accent);min-height:48px;padding-inline:12px}
+.adh-count-plus{display:inline-grid;place-items:center;font-size:18px;margin-inline-end:5px}
+.adh-actions button[data-adh-play]{min-height:50px;padding-inline:15px;font-size:14px}
+.adh-overall{padding:10px 13px;margin-block:0 13px;font-size:14px;display:grid;gap:6px;color:var(--ink);font-weight:730}
+.adh-overall progress{width:100%;height:9px;accent-color:var(--accent)}
+.adh-overall-small{font-size:12px;color:var(--muted);font-weight:400}
+.adh-references summary{font-size:13px;color:var(--accent);font-weight:750}
+.adh-references:not([open]) .adh-close-label,.adh-references[open] .adh-open-label{display:none}
+#pref-reciters summary{cursor:pointer;min-height:44px;line-height:1.6;padding-block:8px;font-weight:750;color:var(--ink)}
+#pref-reciters-current{display:block;margin-inline-start:17px;color:var(--muted);font-size:12px;font-weight:400}
+#pref-reciters .rcpick{gap:7px}
+#empty-listen{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;min-height:46px;padding:6px 16px;border-radius:12px;border:1px solid var(--accent);color:var(--on-accent);background:var(--accent);font:inherit;font-weight:750;cursor:pointer}
+body .search-wrap.has-clear .search{padding-inline-end:49px}
+#srch::-webkit-search-cancel-button{appearance:none}
+.search-clear{position:absolute;inset-inline-end:2px;inset-block-start:2px;min-width:44px;min-height:44px;border:0;border-radius:12px;font:inherit;font-size:24px;background:transparent;color:var(--ink);cursor:pointer}
+@media (max-width:350px){.reader-tools .size-control-label{font-size:11px}.reader-tools .fsctl{gap:3px}.audiobar .in{margin-inline:6px}.audiobar .ti b{font-size:12px}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="./mushafi-icon-192.png">
@@ -701,12 +739,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 <div class="audiobar" id="abar" style="display:none"><div class="in">
 <button id="ab-play" aria-label="تشغيل">▶</button>
-<div class="ti"><b id="ab-title"></b><span id="ab-sub"></span><div class="prog"><i id="ab-prog"></i></div><p id="ab-status" role="status" aria-live="polite" hidden></p></div>
-<span class="tm" id="ab-time"></span>
-<button id="ab-dl" title="تنزيل">⬇</button>
+<div class="ti"><b id="ab-title"></b><span id="ab-sub"></span></div>
+<button id="ab-dl" aria-label="تنزيل" title="تنزيل">⬇</button>
+<button id="ab-close" type="button" aria-label="إغلاق المشغّل" title="إغلاق المشغّل">×</button>
+<div class="ab-seek-row"><input type="range" id="ab-seek" min="0" max="1000" step="1" value="0" aria-label="موضع التلاوة" disabled><span class="tm" id="ab-time" aria-hidden="true"></span></div>
+<p id="ab-status" role="status" aria-live="polite" hidden></p>
 </div></div>
 <div class="toast" id="toast"></div>
 <dialog id="tafsir-sheet" aria-labelledby="tafsir-ref" lang="ar" dir="rtl">
+  <div class="tafsir-grip" id="tafsir-grip" aria-hidden="true"><i></i></div>
   <header class="tafsir-head">
     <div><span class="tafsir-kicker">التفسير الميسر</span><h2 id="tafsir-ref"></h2></div>
     <form method="dialog"><button type="submit" id="tafsir-close" autofocus>إغلاق</button></form>
@@ -843,7 +884,7 @@ async function playSurah(rid,s,{auto=false}={}){
   if(blob)localAudioURL=URL.createObjectURL(blob);
   playing={rid,s,local:!!blob,auto};
   playbackStatus();
-  $('#ab-time').textContent='';$('#ab-prog').style.width='0%';
+  $('#ab-time').textContent='';$('#ab-seek').value=0;$('#ab-seek').disabled=true;
   audio.src=localAudioURL||audioURL(rid,s);
   beginPlayback(playing,intent);
   showBar();refreshMarks();
@@ -854,7 +895,31 @@ audio.addEventListener('playing',()=>{
   playbackStatus(playing.auto?'بدأت تلقائيًا بعد السورة السابقة.':'');
   showBar();
 });
-audio.addEventListener('timeupdate',()=>{if(!playing)return;$('#ab-time').textContent=fmtT(audio.currentTime)+' / '+fmtT(audio.duration);$('#ab-prog').style.width=(audio.currentTime/(audio.duration||1)*100)+'%'});
+function syncSeek(){
+  const seek=$('#ab-seek'), duration=audio.duration;
+  const ready=!!playing&&Number.isFinite(duration)&&duration>0;
+  seek.disabled=!ready;
+  seek.value=ready?Math.round(audio.currentTime/duration*1000):0;
+  seek.setAttribute('aria-valuetext',ready?fmtT(audio.currentTime)+' من '+fmtT(duration):'الموضع غير متاح');
+  $('#ab-time').textContent=ready?fmtT(audio.currentTime)+' / '+fmtT(duration):'';
+}
+audio.addEventListener('timeupdate',syncSeek);audio.addEventListener('loadedmetadata',syncSeek);audio.addEventListener('durationchange',syncSeek);
+$('#ab-seek').addEventListener('input',e=>{if(playing&&Number.isFinite(audio.duration)&&audio.duration>0){audio.currentTime=(+e.target.value/1000)*audio.duration;syncSeek();}});
+function syncTrackButtons(){
+  document.querySelectorAll('[data-play-track]').forEach(btn=>{
+    const [rid,s]=btn.dataset.playTrack.split('/');
+    const active=playing?.rid===rid&&playing.s===+s&&!audio.paused&&!audio.ended;
+    btn.textContent=active?'⏸':'▶';btn.setAttribute('aria-label',(active?'إيقاف مؤقت ':'تشغيل ')+surahName(+s));
+  });
+}
+function closePlayer(){
+  ++playIntent;playing=null;audio.pause();audio.removeAttribute('src');audio.load();clearAudioURL();playbackStatus();syncSeek();showBar();
+}
+$('#ab-close').addEventListener('click',closePlayer);
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{
+  const h=$('#abar').getBoundingClientRect().height;
+  if(h)document.body.style.setProperty('--mushafi-player-height',Math.ceil(h)+'px');
+}).observe($('#abar'));
 audio.addEventListener('ended',()=>{
   if(!playing||!audio.ended)return;
   const {rid,s}=playing;
@@ -865,6 +930,7 @@ audio.addEventListener('ended',()=>{
 });
 audio.addEventListener('error',()=>{if(playing&&audio.error){reportPlaybackError(playing);showBar()}});
 function showBar(){
+  syncTrackButtons();
   document.body.classList.toggle('has-audio',!!playing);
   if(!playing){$('#abar').style.display='none';return}
   const r=R(playing.rid),s=DATA.surahs[playing.s-1];
@@ -918,7 +984,7 @@ function creditsHTML(){return`<div class="credits">نص القرآن: <a href="h
 
 let offlineStatus='جاري تجهيز القراءة بدون نت…';
 const pageTitle=(title,detail)=>`<div class="screen-title"><h2>${title}</h2><p>${detail}</p></div>`;
-const searchWrap=field=>`<label class="search-wrap"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 4 4"/></svg>${field}</label>`;
+const searchWrap=(field,clear=false)=>`<div class="search-wrap${clear?' has-clear':''}"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 4 4"/></svg>${field}${clear?'<button type="button" class="search-clear" id="surah-clear" onclick="clearSurahSearch()" aria-label="مسح البحث" hidden>×</button>':''}</div>`;
 function showOfflineStatus(message){
   offlineStatus=message;
   $('#offline-chip').hidden=!message.startsWith('القراءة جاهزة');
@@ -936,12 +1002,13 @@ function viewHome(){
   let h=`<section class="index-hero" aria-label="القراءة"><span class="screen-kicker">القرآن الكريم</span><h2>المصحف</h2><p>اقرأ من البداية أو كمّل من آخر موضع.</p>`;
   const next=last?`<b>كمّل سورة ${DATA.surahs[last.s-1].name}</b><span>من الآية ${ard(last.a)}</span>`:'<b>ابدأ بسورة الفاتحة</b>';
   h+=`<button type="button" class="continue" onclick="openSurah(${last?last.s:1},${last?last.a:1})"><span class="ic"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a8 8 0 0 0-9-2v14a8 8 0 0 1 9 2 8 8 0 0 1 9-2V5a8 8 0 0 0-9 2Zm0 0v14"/></svg></span><span>${next}</span></button></section>`;
-  h+=`<div class="section-line"><h2>فهرس السور</h2><span>${ard(DATA.surahs.length)} سورة</span></div>`+searchWrap(`<input class="search" id="srch" type="search" aria-label="ابحث عن سورة" placeholder="ابحث عن سورة…" oninput="filterSurahs(this.value)">`)+`<p class="empty card" id="surah-empty" role="status" hidden>مفيش سورة مطابقة للبحث.</p><div class="card" id="slist">`;
+  h+=`<div class="section-line"><h2>فهرس السور</h2><span id="surah-result-count" role="status">${ard(DATA.surahs.length)} سورة</span></div>`+searchWrap(`<input class="search" id="srch" type="search" aria-label="ابحث عن سورة" placeholder="ابحث عن سورة…" oninput="filterSurahs(this.value)">`,true)+`<p class="empty card" id="surah-empty" role="status" hidden>مفيش سورة مطابقة للبحث.</p><div class="card" id="slist">`;
   h+=DATA.surahs.map(s=>`<button type="button" class="srow" data-n="${norm(s.name)} ${s.n} ${ard(s.n)} ${norm(s.en)}" onclick="openSurah(${s.n})"><span class="snum">${ard(s.n)}</span><span><span class="snm">سورة ${s.name}</span><span class="smt">${s.type} · ${ard(s.ayahs)} آية</span></span><span class="dl" id="dlh-${s.n}"></span><span class="row-arrow"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></span></button>`).join('');
   h+='</div>'+setup+creditsHTML();
   return h;
 }
-function filterSurahs(q){q=norm(q.trim());let count=0;document.querySelectorAll('#slist .srow').forEach(r=>{r.hidden=!!q&&!r.dataset.n.includes(q);if(!r.hidden)count++});$('#slist').hidden=!count;$('#surah-empty').hidden=!!count}
+function filterSurahs(q){q=norm(q.trim());let count=0;document.querySelectorAll('#slist .srow').forEach(r=>{r.hidden=!!q&&!r.dataset.n.includes(q);if(!r.hidden)count++});$('#slist').hidden=!count;$('#surah-empty').hidden=!!count;$('#surah-result-count').textContent=ard(count)+' سورة';$('#surah-clear').hidden=!$('#srch').value;}
+function clearSurahSearch(){const input=$('#srch');input.value='';filterSurahs('');input.focus();}
 
 function subTabsHTML(){
   const tabs=[['murattal','مرتل'],['mujawwad','مجوّد'],['trend','تلاوات مشهورة'],['ramadan','رمضان في الحرم']];
@@ -949,7 +1016,7 @@ function subTabsHTML(){
 }
 function trackRow(rid,s){
   const r=R(rid), label=surahName(s);
-  return `<div class="plrow"><div class="snum">${ard(s)}</div><div><b>${label}</b><span>${r.series?'تسجيل من الحرم المكي':r.style}</span></div><div class="acts"><button type="button" aria-label="تشغيل ${label}" onclick="playSurah('${rid}',${s})">▶</button><button type="button" data-track="${rid}/${s}" id="pldl-${rid}-${s}" aria-label="تنزيل ${label}" onclick="downloadSurah('${rid}',${s})">⬇</button></div></div>`;
+  return `<div class="plrow"><div class="snum">${ard(s)}</div><div><b>${label}</b><span>${r.series?'تسجيل من الحرم المكي':r.style}</span></div><div class="acts"><button type="button" data-play-track="${rid}/${s}" aria-label="تشغيل ${label}" onclick="playSurah('${rid}',${s})">▶</button><button type="button" data-track="${rid}/${s}" id="pldl-${rid}-${s}" aria-label="تنزيل ${label}" onclick="downloadSurah('${rid}',${s})">⬇</button></div></div>`;
 }
 function sourceLink(url,label){return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`}
 function viewSelections(ramadan){
@@ -960,7 +1027,7 @@ function viewSelections(ramadan){
   const detail=ramadan?'رمضان ١٤٤٦ هـ / ٢٠٢٥ م. تسجيلات من المسجد الحرام في مكة، مرتّبة بأسماء الأئمة السبعة المشاركين. كل تسجيل هنا منسوب لقارئ واحد.':'مختارات للاستماع، وليست ترتيبًا لحظيًا للرواج. افتح اسم القارئ وشغّل التلاوة أو نزّلها لسماعها من غير نت.';
   let h=`<section aria-label="${title}"><div class="selection-intro card"><p class="selection-kicker">${ard(count)} قرّاء · ${ard(tracks)} تلاوة</p><h2>${title}</h2><p class="note">${detail}</p><p class="credits selection-more">${ramadan?sourceLink(WAY_RAMADAN,'الختمة الكاملة للحرم المكي'):sourceLink(WAY_RECITERS,'دليل القرّاء الكامل على الطريق إلى القرآن')}</p></div>`;
   h+=`${searchWrap(`<input class="search" type="search" aria-label="ابحث باسم القارئ" placeholder="ابحث باسم القارئ…" oninput="filterReciters(this.value)">`)}<p class="note" id="reciter-empty" role="status" hidden>مفيش قارئ مطابق للبحث.</p>`;
-  h+=Object.entries(selections).map(([rid,pairs],i)=>`<details class="card reciter-group" data-reciter-name="${R(rid).name}" ${i===0?'open':''}><summary><b>${R(rid).name}</b><span>${ard(pairs.length)} تلاوات</span></summary><div class="selection-tracks">${pairs.map(([track,s])=>trackRow(track,s)).join('')}</div>${!ramadan&&rid==='dosari'?`<p class="credits">${sourceLink(WAY_YASSER,'صفحة ياسر الدوسري على الطريق إلى القرآن')}</p>`:''}</details>`).join('');
+  h+=Object.entries(selections).map(([rid,pairs],i)=>`<details class="card reciter-group" data-reciter-name="${R(rid).name}" ${i===0?'open':''}><summary><b>${R(rid).name}</b></summary><div class="selection-tracks">${pairs.map(([track,s])=>trackRow(track,s)).join('')}</div>${!ramadan&&rid==='dosari'?`<p class="credits">${sourceLink(WAY_YASSER,'صفحة ياسر الدوسري على الطريق إلى القرآن')}</p>`:''}</details>`).join('');
   const sources=ramadan?`الصوت: ${sourceLink(RAMADAN_SOURCE,'QuranicAudio (Haramain Recordings)')}. أسماء الأئمة بحسب السورة: ${sourceLink(RAMADAN_CREDITS,'مداد')}. الختمة الكاملة: ${sourceLink(WAY_RAMADAN,'الطريق إلى القرآن')}.`:`الصوت: ${sourceLink('https://www.mp3quran.net','MP3Quran.net')}. ${sourceLink(WAY_RECITERS,'تصفّح دليل القرّاء على الطريق إلى القرآن')}.`;
   return h+`<p class="credits">${sources}</p></section>`;
 }
@@ -979,30 +1046,30 @@ function viewListen(){
   const style=cur.sub==='murattal'?'مرتل':'مجود';
   const list=RECITERS.filter(r=>r.style===style);
   h+=`<div class="note list-note">${ard(list.length)} قرّاء. اختار القارئ عشان تشوف السور المتاحة للتشغيل والتنزيل.</div>${searchWrap(`<input class="search" type="search" aria-label="ابحث باسم القارئ" placeholder="ابحث باسم القارئ…" oninput="filterReciters(this.value)">`)}<p class="note" id="reciter-empty" role="status" hidden>مفيش قارئ مطابق للبحث.</p><div class="card" style="padding:4px 10px">`;
-  h+=list.map(r=>`<button type="button" class="rcrow rcbutton" data-reciter-name="${r.name}" onclick="openReciter('${r.id}')"><span class="ic" aria-hidden="true"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9V6a3 3 0 0 1 6 0v3a3 3 0 0 1-6 0Zm-3 0a6 6 0 0 0 12 0m-6 6v5m-3 0h6"/></svg></span><div><b>${r.name}</b><span>${r.note||''}</span></div><span class="go">السور ‹</span></button>`).join('');
+  h+=list.map(r=>`<button type="button" class="rcrow rcbutton" data-reciter-name="${r.name}" onclick="openReciter('${r.id}')"><span class="ic" aria-hidden="true"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9V6a3 3 0 0 1 6 0v3a3 3 0 0 1-6 0Zm-3 0a6 6 0 0 0 12 0m-6 6v5m-3 0h6"/></svg></span><div><b>${r.name}</b></div><span class="go">السور ‹</span></button>`).join('');
   return h+`</div><p class="credits">${sourceLink(WAY_RECITERS,'تصفّح دليل القرّاء على الطريق إلى القرآن')}</p>`;
 }
-function goSub(s){cur.sub=s;store.set('sub',s);cur.reciter=null;render()}
-function openReciter(rid){cur.reciter=rid;render()}
+function goSub(s){s=validSub(s);if(cur.sub===s&&!cur.reciter)return;cur={...cur,sub:s,reciter:null};store.set('sub',s);navRecord();window.scrollTo(0,0);render();}
+function openReciter(rid){if(!validReciter(rid))return;cur={...cur,reciter:rid};navRecord();window.scrollTo(0,0);render();}
 async function viewReciter(rid){
   const r=R(rid);
   let h=`<button class="back" onclick="closeReciter()">‹ رجوع لقائمة القرّاء</button>
-  <div class="reader-head"><h2>${r.name}</h2><p>${r.style}${r.note?' • '+r.note:''}</p></div>
+  <div class="reader-head"><h2>${r.name}</h2><p>${r.style}</p></div>
   <div class="card" style="padding:4px 10px">`;
   h+=DATA.surahs.filter(s=>hasRecording(rid,s.n)).map(s=>trackRow(rid,s.n)).join('');
   return h+'</div>';
 }
-function closeReciter(){cur.reciter=null;render()}
+function closeReciter(){internalBack(()=>{cur={...cur,reciter:null};navRecord();render();});}
 async function viewDls(){
   const keys=await idbKeys();
   const title=pageTitle('التنزيلات','تلاواتك المحفوظة على الجهاز.');
-  if(!keys.length)return title+`<div class="card empty">لسه ما نزّلتش سور.<br>من تاب الاستماع اختار قارئ وسورة واضغط ⬇ — وبعدها تسمعها من غير نت.</div>`;
+  if(!keys.length)return title+`<div class="card empty">لسه ما نزّلتش سور.<br>من تاب الاستماع اختار قارئ وسورة واضغط ⬇ — وبعدها تسمعها من غير نت.<br><button type="button" id="empty-listen" onclick="go('listen')">روح للاستماع</button></div>`;
   let h=title+`<p class="note list-note">السور اللي نزلتها تشتغل من غير إنترنت. في المرتّل والمجوّد، السورة اللي بعدها بتشتغل تلقائيًا لو متنزّلة بنفس التلاوة. تسجيلات الحرم بتشتغل كل واحدة لوحدها.</p><div class="card" style="padding:4px 10px">`;
   for(const k of keys.sort()){const[rid,s]=k.split('/');const r=R(rid);const b=await idbGet(k);const sz=b?(b.size/1048576).toFixed(1):'؟';
-    h+=`<div class="dlrow"><div><b>سورة ${DATA.surahs[s-1].name}</b><span>${r?r.name:rid} • ${r?r.style:''} • ${sz} م.ب</span></div><div class="acts"><button onclick="playSurah('${rid}',${s})">▶</button><button onclick="delDL('${rid}',${s})">مسح</button></div></div>`}
+    h+=`<div class="dlrow"><div><b>سورة ${DATA.surahs[s-1].name}</b><span>${r?r.name:rid} • ${r?r.style:''} • ${sz} م.ب</span></div><div class="acts"><button type="button" data-play-track="${rid}/${s}" aria-label="تشغيل ${surahName(+s)}" onclick="playSurah('${rid}',${s})">▶</button><button onclick="delDL('${rid}',${s})">مسح</button></div></div>`}
   return h+'</div>';
 }
-function delDL(rid,s){idbDel(dlKey(rid,s)).then(()=>{if(playing&&playing.rid===rid&&playing.s===s){++playIntent;playing=null;audio.pause();audio.removeAttribute('src');audio.load();clearAudioURL();playbackStatus();$('#abar').style.display='none'}toast('اتمسحت');render()})}
+function delDL(rid,s){idbDel(dlKey(rid,s)).then(()=>{if(playing&&playing.rid===rid&&playing.s===s)closePlayer();toast('اتمسحت');render()})}
 function viewPrefs(){
   let h=pageTitle('الإعدادات','اختار المظهر والخط وحجم القراءة.')+`<section class="card settings-card"><h2 class="theme-title" id="theme-title">مظهر التطبيق</h2><p class="settings-caption">الألوان بتتغيّر فورًا.</p>
   <div class="theme-choices" role="group" aria-labelledby="theme-title">${Object.entries(THEMES).map(([key,[label,bg,ink]])=>`<button type="button" data-theme-choice="${key}" aria-pressed="${key===state.theme}" onclick="selectTheme('${key}')"><span class="theme-dot" aria-hidden="true" style="--swatch-bg:${bg};--swatch-ink:${ink}"></span>${label}</button>`).join('')}</div></section>`;
@@ -1014,32 +1081,31 @@ function viewPrefs(){
   h+=`<section class="card settings-card"><h2 class="theme-title">عدّادات الأذكار</h2>
     <label class="adh-haptic-setting"><input id="adh-haptic-setting" type="checkbox" ${state.adhHaptic&&supportsHaptic?'checked':''} ${supportsHaptic?'':'disabled'}> اهتزاز خفيف مع العدّ</label>
     ${supportsHaptic?'':'<p class="settings-caption">المتصفح الحالي ما بيدعمش الاهتزاز.</p>'}</section>`;
-  h+=`<div class="note">تقدر تضيف التطبيق للشاشة الرئيسية من قائمة المتصفح. افتحه بنفس المتصفح عشان تنزيلاتك وموضع قراءتك يفضلوا محفوظين.</div>`+`<section class="card settings-card" id="app-sources"><h2 class="theme-title">المصادر والتراخيص</h2>${creditsHTML()}<p class="credits">تسجيلات الأذكار والأدعية: ${ADH_AUDIO_CREDIT}</p><p class="credits">التفسير: ${sourceLink(TAFSIR_BASE,'التفسير الميسر، موسوعة القرآن الكريم')}، إصدار <bdi dir="ltr">1.0.1</bdi>، صادر عن مجمع الملك فهد لطباعة المصحف الشريف. ${sourceLink('https://quranenc.com/ar/home/about/conditions','شروط إعادة النشر')}.</p></section>`;
+  h+=`<details class="card settings-card" id="pref-reciters"><summary>قارئ المصحف الافتراضي <span id="pref-reciters-current">${R(state.reciter).name}</span></summary><div>`+
+    RECITERS.map(r=>`<label class="rcpick"><input type="radio" name="rc" ${r.id===state.reciter?'checked':''} onchange="setReciter('${r.id}')"><b>${r.name}</b><span class="badge">${r.style}</span></label>`).join('')+`</div></details>`;
+  h+=`<div class="note">تقدر تضيف التطبيق للشاشة الرئيسية من قائمة المتصفح. افتحه بنفس المتصفح عشان تنزيلاتك وموضع قراءتك يفضلوا محفوظين.</div>`+`<section class="card settings-card" id="app-sources"><h2 class="theme-title">المصادر والتراخيص</h2>${creditsHTML()}<p class="credits">تسجيلات الأذكار والأدعية: ${ADH_AUDIO_CREDIT}</p><p>${ADH_DATA_CREDIT}</p><p class="credits">التفسير: ${sourceLink(TAFSIR_BASE,'التفسير الميسر، موسوعة القرآن الكريم')}، إصدار <bdi dir="ltr">1.0.1</bdi>، صادر عن مجمع الملك فهد لطباعة المصحف الشريف. ${sourceLink('https://quranenc.com/ar/home/about/conditions','شروط إعادة النشر')}.</p></section>`;
   h+=`<details class="credits font-licenses"><summary>رخص الخطوط الإضافية</summary>${$('#additional-font-licenses').innerHTML}</details>`;
-  h+=`<h3 class="sec">قارئ المصحف الافتراضي</h3><div class="card" style="padding:4px 10px">`;
-  h+=RECITERS.map(r=>`<div class="rcpick" onclick="setReciter('${r.id}')"><input type="radio" name="rc" ${r.id===state.reciter?'checked':''}><b>${r.name}</b><div class="badge">${r.style}</div></div>`).join('')+`</div>`;
   return h;
 }
-function setReciter(id){state.reciter=id;store.set('reciter',id);render()}
+function setReciter(id){if(!validReciter(id))return;state.reciter=id;store.set('reciter',id);const label=$('#pref-reciters-current');if(label)label.textContent=R(id).name;}
 function sizeControls(){return `<div class="fsctl" role="group" aria-label="حجم خط المصحف"><button type="button" aria-label="تصغير خط المصحف" onclick="chFont(-2)">−</button><b id="quran-size-value" aria-live="polite">${ard(state.font)}</b><button type="button" aria-label="تكبير خط المصحف" onclick="chFont(2)">+</button></div>`}
 function chFont(d){state.font=Math.min(40,Math.max(18,state.font+d));store.set('font',state.font);document.documentElement.style.setProperty('--quran-size',state.font+'px');$('#quran-size-value').textContent=ard(state.font)}
 function viewReader(s){
   const meta=DATA.surahs[s-1],pages=readerPages(s),page=cur.page||0,[start,end]=pages[page];
   const vs=DATA.verses[s-1].slice(start,end);
-  let h=`<div class="reader-tools"><button type="button" class="back" onclick="go('home')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg> الفهرس</button>${sizeControls()}</div>
+  let h=`<div class="reader-tools"><button type="button" class="back" onclick="go('home')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg> الفهرس</button><div class="reader-size-control"><span class="size-control-label">حجم الخط</span>${sizeControls()}</div></div>
   <article class="reader-sheet" aria-label="سورة ${meta.name}"><div class="reader-head"><h2>سورة ${meta.name}</h2><p>${meta.type} • ${ard(meta.ayahs)} آية • التلاوة: ${R(state.reciter).name}</p></div>`;
-  h+=pageControls(page,pages,true);
   h+=`<p class="reader-tip">للتفسير، اضغط مطوّلًا على الآية أو اضغط رقمها.${pages.length>1?' اسحب يمين أو شمال لتقليب الصفحات.':''}</p>`;
   if(s!==9&&page===0)h+=`<div class="basmalah">${meta.b||DATA.basmalah}</div>`;
   h+='<div class="quran">'+vs.map((v,i)=>{const a=start+i+1;return `<span class="aya" data-ayah="${a}" id="a-${a}">${v} <button type="button" class="ayah-no" data-tafsir-ayah="${a}" aria-label="تفسير الآية ${ard(a)}">﴿${ard(a)}﴾</button></span>`}).join(' ')+'</div>';
-  h+=pageControls(page,pages,false)+'</article>';
+  h+=pageControls(page,pages)+'</article>';
   return h;
 }
 let restoringReader=false;
 async function openSurah(s,a,{pageTurn=false,focus=false}={}){
   a=validLast({s,a})?.a||1;
   const page=pageForAyah(s,a),reader={tab:'reader',surah:s,page,reciter:null,sub:cur.sub};
-  cur=reader;state.last={s,a};store.set('last',state.last);
+  cur=reader;navRecord();state.last={s,a};store.set('last',state.last);
   restoringReader=true;
   await render();
   const first=readerPages(s)[page][0]+1;
@@ -1048,7 +1114,7 @@ async function openSurah(s,a,{pageTurn=false,focus=false}={}){
   const el=!pageTurn&&a>first?document.getElementById('a-'+a):null;
   const top=el?Math.max(0,window.scrollY+el.getBoundingClientRect().top-120):0;
   window.scrollTo({top,behavior:'instant'});
-  if(focus)$('.pages-top span')?.focus({preventScroll:true});
+  if(focus)$('#reader-page-label')?.focus({preventScroll:true});
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cur===reader)restoringReader=false}));
 }
 let scrollH=null;
@@ -1073,8 +1139,8 @@ async function refreshMarks(){
   });
   if(playing)paintDlBtn(playing.rid,playing.s,$('#ab-dl'));
 }
-const ADH_DATA={"entries":{"ikhlas":{"title":"الإخلاص والمعوّذتان","sources":[{"name":"سنن أبي داود ٥٠٨٢","url":"https://sunnah.com/abudawud:5082"},{"name":"جامع الترمذي ٣٥٧٥","url":"https://sunnah.com/tirmidhi:3575"}],"text":[112,113,114],"quantity":3,"mode":"merit","detail":"قال النبي ﷺ عن قراءة السور الثلاث صباحًا ومساءً: «تَكْفِيكَ مِنْ كُلِّ شَيْءٍ». تُقرأ كل سورة ثلاث مرات.","grades":"حسّنه الألباني"},"sayyid":{"title":"سيّد الاستغفار","sources":[{"name":"مشكاة المصابيح ٢٣٣٥ (لفظ القراءة)","url":"https://ar.assabile.com/hadith/mishkat-al-masabih/2335"},{"name":"صحيح البخاري ٦٣٠٦ (أصل الذكر وفضله)","url":"https://sunnah.com/bukhari:6306"}],"text":"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعَتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","quantity":null,"mode":"merit","detail":"من قاله نهارًا موقنًا به فمات قبل أن يمسي فهو من أهل الجنة، ومن قاله ليلًا وهو موقن به فمات قبل أن يصبح فهو من أهل الجنة.","grades":null},"protect":{"title":"بسم الله الذي لا يضر","sources":[{"name":"سنن أبي داود ٥٠٨٨","url":"https://sunnah.com/abudawud:5088"}],"text":"بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","quantity":3,"mode":"merit","detail":"من قاله ثلاثًا إذا أصبح لم تصبه فجأة بلاء حتى يمسي، ومن قاله ثلاثًا إذا أمسى لم تصبه فجأة بلاء حتى يصبح، كما جاء في الحديث.","grades":"صحّحه الألباني"},"afiyah":{"title":"العفو والعافية","sources":[{"name":"صحيح الترغيب ٦٥٩ (لفظ القراءة)","url":"https://dorar.net/hadith/sharh/131323"},{"name":"سنن أبي داود ٥٠٧٤ (وقت الذكر)","url":"https://sunnah.com/abudawud:5074"}],"text":"اللَّهمَّ إنِّي أسألُكَ العفوَ والعافيةَ ، في الدُّنيا والآخرةِ ، اللَّهمَّ إنِّي أسألُكَ العفوَ والعافيةَ ، في دِيني و دُنيايَ ، وأهلي ومالي ، اللَّهمَّ استُرْ عَوراتي ، و آمِنْ رَوعاتِي ، اللَّهمَّ احفَظْني من بينِ يديَّ ، ومن خلفي ، وعن يميني ، وعن شمالي ، ومن فَوقِي ، وأعوذُ بعظمتِكَ أن أُغْتَالَ مِن تحتي","quantity":null,"mode":"context","detail":"كان النبي ﷺ لا يدع هذا الدعاء صباحًا ومساءً. فيه سؤال العافية والستر والأمان والحفظ.","grades":null},"tasbih":{"title":"سبحان الله وبحمده","sources":[{"name":"صحيح مسلم ٢٦٩٢","url":"https://sunnah.com/muslim:2692"}],"text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","quantity":100,"mode":"merit","detail":"من قاله مئة مرة صباحًا ومساءً لم يأتِ أحد يوم القيامة بأفضل مما جاء به، إلا من قال مثله أو زاد عليه.","grades":null},"byyou-am":{"title":"اللهم بك أصبحنا","sources":[{"name":"سنن أبي داود ٥٠٦٨","url":"https://sunnah.com/abudawud:5068"}],"text":"اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله إذا أصبح. هذه صيغة رواية أبي داود.","grades":"صحّحه الألباني"},"byyou-pm":{"title":"اللهم بك أمسينا","sources":[{"name":"سنن ابن ماجه ٣٨٦٨","url":"https://sunnah.com/ibnmajah:3868"}],"text":"اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَى وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ","quantity":null,"mode":"context","detail":"علّم النبي ﷺ أصحابه هذا الذكر عند المساء، وهذا لفظ رواية ابن ماجه.","grades":"صحّحه محققو دار السلام"},"juwayriyah":{"title":"تسبيح بعد الصبح","sources":[{"name":"صحيح مسلم ٢٧٢٦","url":"https://sunnah.com/muslim:2726a"}],"text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ","quantity":3,"mode":"merit","detail":"قال النبي ﷺ لجويرية بعد الصبح إنه قال هذه الكلمات ثلاث مرات، ولو وُزنت بما قالت منذ أول النهار لوزنتهنّ.","grades":null},"evening-refuge":{"title":"الاستعاذة بكلمات الله","sources":[{"name":"صحيح مسلم ٢٧٠٩","url":"https://sunnah.com/muslim:2709a"}],"text":"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","quantity":null,"mode":"merit","detail":"علّمه النبي ﷺ لمن ذكر لدغة العقرب، وبيّن له أنه لو قاله عند المساء لم تضرّه. رواية مسلم المذكورة هنا لم تحدد عددًا.","grades":null},"good":{"title":"حسنة الدنيا والآخرة","sources":[{"name":"صحيح مسلم ٢٦٩٠، الرواية الثانية (لفظ القراءة)","url":"https://sunnah.com/muslim:2690b"},{"name":"صحيح البخاري ٦٣٨٩ (كان يكثر منه)","url":"https://sunnah.com/bukhari:6389"}],"text":"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","quantity":null,"mode":"context","detail":"قال أنس رضي الله عنه إن هذا كان أكثر دعاء النبي ﷺ. وهو يجمع سؤال خير الدنيا والآخرة والنجاة من النار.","grades":null},"guidance":{"title":"المغفرة في السجود","sources":[{"name":"صحيح مسلم ٤٨٣","url":"https://sunnah.com/muslim:483"}],"text":"اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلاَنِيَتَهُ وَسِرَّهُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله في سجوده، وفيه طلب مغفرة كل الذنوب.","grades":null},"life":{"title":"علم نافع ورزق طيب","sources":[{"name":"سنن ابن ماجه ٩٢٥","url":"https://sunnah.com/ibnmajah:925"}],"text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله حين يسلّم من صلاة الصبح. فيه سؤال العلم النافع والرزق الطيب والعمل المتقبّل.","grades":"صحّحه محققو دار السلام"},"yunus":{"title":"دعوة ذي النون","sources":[{"name":"جامع الترمذي ٣٥٠٥","url":"https://sunnah.com/tirmidhi:3505"}],"text":"لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","quantity":null,"mode":"merit","detail":"ذكر النبي ﷺ دعاء يونس عليه السلام في بطن الحوت، وبيّن أنه ما دعا به مسلم في شيء إلا استجاب الله له.","grades":"صحّحه محققو دار السلام"},"distress":{"title":"دعاء الكرب","sources":[{"name":"سنن أبي داود ١٥٢٥","url":"https://sunnah.com/abudawud:1525"}],"text":"اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئًا","quantity":null,"mode":"context","detail":"علّم النبي ﷺ أسماء بنت عُميس رضي الله عنها هذه الكلمات لتقولها عند الكرب.","grades":"صحّحه الألباني"},"worry":{"title":"الهمّ والحزن والدَّين","sources":[{"name":"صحيح البخاري ٦٣٦٣","url":"https://sunnah.com/bukhari:6363"}],"text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يدعو به. فيه الاستعاذة من الهم والحزن والعجز والكسل والجبن والبخل وثِقل الدَّين وغلبة الناس.","grades":null},"healing":{"title":"عند عيادة المريض","sources":[{"name":"صحيح البخاري ٥٦٥٦","url":"https://sunnah.com/bukhari:5656"}],"text":"لاَ بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقولها عند عيادة المريض، يرجو أن يكون مرضه طهورًا له.","grades":null},"visit":{"title":"عند زيارة المريض","sources":[{"name":"سنن أبي داود ٣١٠٦","url":"https://sunnah.com/abudawud:3106"}],"text":"أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ","quantity":7,"mode":"merit","detail":"وردت العافية لمن يُدعى له بهذا سبع مرات عند زيارته، بشرط الحديث: «لَمْ يَحْضُرْ أَجَلُهُ».","grades":"صحّحه الألباني"},"prayer":{"title":"طلب المغفرة في الصلاة","sources":[{"name":"صحيح البخاري ٨٣٤","url":"https://sunnah.com/bukhari:834"}],"text":"اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ","quantity":null,"mode":"context","detail":"علّمه النبي ﷺ لأبي بكر رضي الله عنه لما سأله عن دعاء يدعو به في صلاته.","grades":null},"refuge":{"title":"دعاء الركوع والسجود","sources":[{"name":"صحيح البخاري ٧٩٤","url":"https://sunnah.com/bukhari:794"}],"text":"سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله في ركوعه وسجوده. فيه التسبيح وحمد الله وطلب المغفرة.","grades":null},"ask":{"title":"دعاء المغفرة والرزق","sources":[{"name":"صحيح مسلم ٢٦٩٧","url":"https://sunnah.com/muslim:2697a"}],"text":"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي","quantity":null,"mode":"context","detail":"كان النبي ﷺ يعلّمه من أسلم. يجمع سؤال المغفرة والرحمة والهداية والرزق.","grades":null}},"morning":["ikhlas","sayyid","byyou-am","protect","afiyah","juwayriyah","life","tasbih"],"evening":["ikhlas","sayyid","byyou-pm","protect","afiyah","evening-refuge","tasbih"],"groups":[["المغفرة والهداية",["sayyid","prayer","guidance","refuge"]],["الكرب والهمّ",["yunus","distress","worry"]],["العافية والشفاء",["afiyah","healing","visit"]],["خير الدنيا والآخرة",["good","life","ask"]]]};
-const ADH_TRACKS={"ikhlas":[0,921752],"sayyid":[921752,497432],"protect":[1419184,162872],"afiyah":[1582056,721112],"tasbih":[2303168,35912],"byyou-am":[2339080,190714],"byyou-pm":[2529794,215194],"juwayriyah":[2744988,179432],"evening-refuge":[2924420,87992],"good":[3012412,144392],"guidance":[3156804,138872],"life":[3295676,183992],"yunus":[3479668,140072],"distress":[3619740,93752],"worry":[3713492,204152],"healing":[3917644,67592],"visit":[3985236,55085],"prayer":[4040321,234632],"refuge":[4274953,104072],"ask":[4379025,84634]};
+const ADH_DATA={"entries":{"ikhlas":{"title":"الإخلاص والمعوّذتان","sources":[{"name":"سنن أبي داود ٥٠٨٢","url":"https://sunnah.com/abudawud:5082"},{"name":"جامع الترمذي ٣٥٧٥","url":"https://sunnah.com/tirmidhi:3575"}],"text":[112,113,114],"quantity":3,"mode":"merit","detail":"قال النبي ﷺ عن قراءة السور الثلاث صباحًا ومساءً: «تَكْفِيكَ مِنْ كُلِّ شَيْءٍ». تُقرأ كل سورة ثلاث مرات.","grades":"حسّنه الألباني"},"sayyid":{"title":"سيّد الاستغفار","sources":[{"name":"مشكاة المصابيح ٢٣٣٥ (لفظ القراءة)","url":"https://ar.assabile.com/hadith/mishkat-al-masabih/2335"},{"name":"صحيح البخاري ٦٣٠٦ (أصل الذكر وفضله)","url":"https://sunnah.com/bukhari:6306"}],"text":"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعَتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","quantity":null,"mode":"merit","detail":"من قاله نهارًا موقنًا به فمات قبل أن يمسي فهو من أهل الجنة، ومن قاله ليلًا وهو موقن به فمات قبل أن يصبح فهو من أهل الجنة.","grades":null},"protect":{"title":"بسم الله الذي لا يضر","sources":[{"name":"سنن أبي داود ٥٠٨٨","url":"https://sunnah.com/abudawud:5088"}],"text":"بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","quantity":3,"mode":"merit","detail":"من قاله ثلاثًا إذا أصبح لم تصبه فجأة بلاء حتى يمسي، ومن قاله ثلاثًا إذا أمسى لم تصبه فجأة بلاء حتى يصبح، كما جاء في الحديث.","grades":"صحّحه الألباني"},"afiyah":{"title":"العفو والعافية","sources":[{"name":"صحيح الترغيب ٦٥٩ (لفظ القراءة)","url":"https://dorar.net/hadith/sharh/131323"},{"name":"سنن أبي داود ٥٠٧٤ (وقت الذكر)","url":"https://sunnah.com/abudawud:5074"}],"text":"اللَّهمَّ إنِّي أسألُكَ العفوَ والعافيةَ ، في الدُّنيا والآخرةِ ، اللَّهمَّ إنِّي أسألُكَ العفوَ والعافيةَ ، في دِيني و دُنيايَ ، وأهلي ومالي ، اللَّهمَّ استُرْ عَوراتي ، و آمِنْ رَوعاتِي ، اللَّهمَّ احفَظْني من بينِ يديَّ ، ومن خلفي ، وعن يميني ، وعن شمالي ، ومن فَوقِي ، وأعوذُ بعظمتِكَ أن أُغْتَالَ مِن تحتي","quantity":null,"mode":"context","detail":"كان النبي ﷺ لا يدع هذا الدعاء صباحًا ومساءً. فيه سؤال العافية والستر والأمان والحفظ.","grades":null},"tasbih":{"title":"سبحان الله وبحمده","sources":[{"name":"صحيح مسلم ٢٦٩٢","url":"https://sunnah.com/muslim:2692"}],"text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","quantity":100,"mode":"merit","detail":"من قاله مئة مرة صباحًا ومساءً لم يأتِ أحد يوم القيامة بأفضل مما جاء به، إلا من قال مثله أو زاد عليه.","grades":null},"byyou-am":{"title":"اللهم بك أصبحنا","sources":[{"name":"سنن أبي داود ٥٠٦٨","url":"https://sunnah.com/abudawud:5068"}],"text":"اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله إذا أصبح. هذه صيغة رواية أبي داود.","grades":"صحّحه الألباني"},"byyou-pm":{"title":"اللهم بك أمسينا","sources":[{"name":"سنن ابن ماجه ٣٨٦٨","url":"https://sunnah.com/ibnmajah:3868"}],"text":"اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَى وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ","quantity":null,"mode":"context","detail":"علّم النبي ﷺ أصحابه هذا الذكر عند المساء، وهذا لفظ رواية ابن ماجه.","grades":"صحّحه محققو دار السلام"},"juwayriyah":{"title":"تسبيح بعد الصبح","sources":[{"name":"صحيح مسلم ٢٧٢٦","url":"https://sunnah.com/muslim:2726a"}],"text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ","quantity":3,"mode":"merit","detail":"قال النبي ﷺ لجويرية بعد الصبح إنه قال هذه الكلمات ثلاث مرات، ولو وُزنت بما قالت منذ أول النهار لوزنتهنّ.","grades":null},"evening-refuge":{"title":"الاستعاذة بكلمات الله","sources":[{"name":"صحيح مسلم ٢٧٠٩","url":"https://sunnah.com/muslim:2709a"},{"name":"صحيح الترغيب: لفظ التكرار ثلاثًا","url":"https://dorar.net/hadith/sharh/113908"}],"text":"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","quantity":3,"mode":"merit","detail":"وردت الاستعاذة عند المساء في صحيح مسلم دون ذكر العدد، وجاء في الرواية التي صحّحها الألباني تكرارها ثلاث مرات.","grades":null},"good":{"title":"حسنة الدنيا والآخرة","sources":[{"name":"صحيح مسلم ٢٦٩٠، الرواية الثانية (لفظ القراءة)","url":"https://sunnah.com/muslim:2690b"},{"name":"صحيح البخاري ٦٣٨٩ (كان يكثر منه)","url":"https://sunnah.com/bukhari:6389"}],"text":"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","quantity":null,"mode":"context","detail":"قال أنس رضي الله عنه إن هذا كان أكثر دعاء النبي ﷺ. وهو يجمع سؤال خير الدنيا والآخرة والنجاة من النار.","grades":null},"guidance":{"title":"المغفرة في السجود","sources":[{"name":"صحيح مسلم ٤٨٣","url":"https://sunnah.com/muslim:483"}],"text":"اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلاَنِيَتَهُ وَسِرَّهُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله في سجوده، وفيه طلب مغفرة كل الذنوب.","grades":null},"life":{"title":"علم نافع ورزق طيب","sources":[{"name":"سنن ابن ماجه ٩٢٥","url":"https://sunnah.com/ibnmajah:925"}],"text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله حين يسلّم من صلاة الصبح. فيه سؤال العلم النافع والرزق الطيب والعمل المتقبّل.","grades":"صحّحه محققو دار السلام"},"yunus":{"title":"دعوة ذي النون","sources":[{"name":"جامع الترمذي ٣٥٠٥","url":"https://sunnah.com/tirmidhi:3505"}],"text":"لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","quantity":null,"mode":"merit","detail":"ذكر النبي ﷺ دعاء يونس عليه السلام في بطن الحوت، وبيّن أنه ما دعا به مسلم في شيء إلا استجاب الله له.","grades":"صحّحه محققو دار السلام"},"distress":{"title":"دعاء الكرب","sources":[{"name":"سنن أبي داود ١٥٢٥","url":"https://sunnah.com/abudawud:1525"}],"text":"اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئًا","quantity":null,"mode":"context","detail":"علّم النبي ﷺ أسماء بنت عُميس رضي الله عنها هذه الكلمات لتقولها عند الكرب.","grades":"صحّحه الألباني"},"worry":{"title":"الهمّ والحزن والدَّين","sources":[{"name":"صحيح البخاري ٦٣٦٣","url":"https://sunnah.com/bukhari:6363"}],"text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يدعو به. فيه الاستعاذة من الهم والحزن والعجز والكسل والجبن والبخل وثِقل الدَّين وغلبة الناس.","grades":null},"healing":{"title":"عند عيادة المريض","sources":[{"name":"صحيح البخاري ٥٦٥٦","url":"https://sunnah.com/bukhari:5656"}],"text":"لاَ بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقولها عند عيادة المريض، يرجو أن يكون مرضه طهورًا له.","grades":null},"visit":{"title":"عند زيارة المريض","sources":[{"name":"سنن أبي داود ٣١٠٦","url":"https://sunnah.com/abudawud:3106"}],"text":"أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ","quantity":7,"mode":"merit","detail":"وردت العافية لمن يُدعى له بهذا سبع مرات عند زيارته، بشرط الحديث: «لَمْ يَحْضُرْ أَجَلُهُ».","grades":"صحّحه الألباني"},"prayer":{"title":"طلب المغفرة في الصلاة","sources":[{"name":"صحيح البخاري ٨٣٤","url":"https://sunnah.com/bukhari:834"}],"text":"اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ","quantity":null,"mode":"context","detail":"علّمه النبي ﷺ لأبي بكر رضي الله عنه لما سأله عن دعاء يدعو به في صلاته.","grades":null},"refuge":{"title":"دعاء الركوع والسجود","sources":[{"name":"صحيح البخاري ٧٩٤","url":"https://sunnah.com/bukhari:794"}],"text":"سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي","quantity":null,"mode":"context","detail":"كان النبي ﷺ يقوله في ركوعه وسجوده. فيه التسبيح وحمد الله وطلب المغفرة.","grades":null},"ask":{"title":"دعاء المغفرة والرزق","sources":[{"name":"صحيح مسلم ٢٦٩٧","url":"https://sunnah.com/muslim:2697a"}],"text":"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي","quantity":null,"mode":"context","detail":"كان النبي ﷺ يعلّمه من أسلم. يجمع سؤال المغفرة والرحمة والهداية والرزق.","grades":null},"kursi":{"title":"آية الكرسي","sources":[{"name":"سورة البقرة، الآية ٢٥٥","url":"https://quran.com/2/255"},{"name":"حديث أُبَيّ بن كعب، تخريج ابن حبان","url":"https://dorar.net/h/UA2ZPwXk?sims=1"},{"name":"حصن المسلم ٧٥ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"quantity":null,"mode":"context","detail":"","grades":null,"meaning":"تجمع الآية معاني التوحيد، وكمال حياة الله وقيّوميّته، وسعة علمه وملكه وحفظه لكل شيء.","quranVerse":[2,255],"preface":"أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ"},"kingdom-am":{"title":"أصبحنا وأصبح الملك لله","sources":[{"name":"صحيح مسلم ٢٧٢٣","url":"https://sunnah.com/muslim:2723b"},{"name":"حصن المسلم ٧٧ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نقرّ بأن الملك والحمد لله وحده، ونسأله خير اليوم وما بعده، ونستعيذ به من شرّه ومن الكسل وسوء الكِبَر وعذاب النار والقبر."},"kingdom-pm":{"title":"أمسينا وأمسى الملك لله","sources":[{"name":"صحيح مسلم ٢٧٢٣","url":"https://sunnah.com/muslim:2723b"},{"name":"حصن المسلم ٧٧ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نقرّ بأن الملك والحمد لله وحده، ونسأله خير الليلة وما بعدها، ونستعيذ به من شرّها ومن الكسل وسوء الكِبَر وعذاب النار والقبر."},"unseen":{"title":"الاستعاذة من شر النفس والشيطان","sources":[{"name":"سنن أبي داود ٥٠٦٧","url":"https://sunnah.com/abudawud:5067"},{"name":"جامع الترمذي ٣٥٢٩ (وردت فيه الزيادة بلفظ قريب)","url":"https://sunnah.com/tirmidhi:3529"},{"name":"الكلم الطيب، تخريج اللفظ والزيادة","url":"https://dorar.net/h/XhTPrLoK?sims=1"},{"name":"حصن المسلم ٨٥ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نسأل الله، عالم الغيب والشهادة، أن يعصمنا من شر أنفسنا والشيطان، ومن أن نسيء إلى أنفسنا أو نتسبب في أذى مسلم."},"contentment":{"title":"رضيت بالله ربًّا","sources":[{"name":"نتائج الأفكار لابن حجر، ٢/٣٧١","url":"https://dorar.net/h/Q98ohMlN/osoul"},{"name":"مسند أحمد ١٨٩٦٧ (لفظ التكرار)","url":"https://dorar.net/h/5FZ7xmOP?osoul=1"},{"name":"حصن المسلم ٨٧ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً","quantity":3,"mode":"context","detail":"","grades":null,"meaning":"نُقرّ بالرِّضا بالله ربًّا، وبالإسلام دينًا، وبمحمد ﷺ نبيًّا."},"hayy":{"title":"يا حيّ يا قيّوم","sources":[{"name":"السنن الكبرى للنسائي ١٠٣٣٠، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"},{"name":"السلسلة الصحيحة، ٧/٥٥٧","url":"https://dorar.net/h/aZCbtkn8?sims=1"},{"name":"حصن المسلم ٨٨ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نطلب من الله برحمته أن يصلح أمورنا كلّها، وألّا يكلنا إلى أنفسنا ولو لحظة."},"fitra-am":{"title":"أصبحنا على فطرة الإسلام","sources":[{"name":"مسند أحمد ١٥٣٦٣، شرح حصن المسلم","url":"https://binwahaf.com/ar/audio-book-lesson/1130/"},{"name":"حصن المسلم ٩٠ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ","quantity":null,"mode":"context","detail":"","grades":null,"meaning":"نستقبل يومنا على الإسلام والتوحيد، متّبعين دين نبينا محمد ﷺ ومِلّة إبراهيم عليه السلام."},"tahleel-ten":{"title":"التهليل عشر مرات","sources":[{"name":"مسند أحمد ٢٣٥٦٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"},{"name":"السلسلة الصحيحة ١١٤","url":"https://dorar.net/h/tMbEg8Tm?sims=1"},{"name":"حصن المسلم ٩٢ (OpenDua)","url":"https://opendua.org/collections/morning-and-evening"}],"text":"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","quantity":10,"mode":"context","detail":"","grades":null,"meaning":"نُقرّ بأن الله وحده المستحق للعبادة، وأن له الملك والحمد، وهو على كل شيء قدير."},"morning-praise":{"title":"الثناء على الله في الصباح","sources":[{"name":"السنن الكبرى للنسائي ١٠٣٣١، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"أَصْبَحْتُ أُثْنِي عَلَيْكَ حَمْدًا، وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ","quantity":3,"mode":"context","detail":"","grades":null,"meaning":"نبدأ الصباح بحمد الله والشهادة له بالوحدانية."},"sun-pure":{"title":"التسبيح","sources":[{"name":"السنن الكبرى للنسائي ١٠٥٨٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"سُبْحَانَ اللَّهِ","quantity":100,"mode":"context","detail":"ورد هذا التكرار قبل طلوع الشمس وقبل غروبها.","grades":null,"meaning":"تنزيه الله عن كل نقص."},"sun-praise":{"title":"التحميد","sources":[{"name":"السنن الكبرى للنسائي ١٠٥٨٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"الْحَمْدُ لِلَّهِ","quantity":100,"mode":"context","detail":"ورد هذا التكرار قبل طلوع الشمس وقبل غروبها.","grades":null,"meaning":"الثناء على الله وشكره على نعمه."},"sun-takbir":{"title":"التكبير","sources":[{"name":"السنن الكبرى للنسائي ١٠٥٨٨، تخريج الدرر السنية","url":"https://dorar.net/azkar/adhkar/343"}],"text":"اللَّهُ أَكْبَرُ","quantity":100,"mode":"context","detail":"ورد هذا التكرار قبل طلوع الشمس وقبل غروبها.","grades":null,"meaning":"التعظيم لله والإقرار بأنه أكبر من كل شيء."}},"morning":["ikhlas","sayyid","byyou-am","protect","afiyah","juwayriyah","life","tasbih","kursi","kingdom-am","unseen","contentment","hayy","fitra-am","tahleel-ten","morning-praise","sun-pure","sun-praise","sun-takbir"],"evening":["ikhlas","sayyid","byyou-pm","protect","afiyah","evening-refuge","tasbih","kursi","kingdom-pm","unseen","contentment","hayy","tahleel-ten","sun-pure","sun-praise","sun-takbir"],"groups":[["المغفرة والهداية",["sayyid","prayer","guidance","refuge"]],["الكرب والهمّ",["yunus","distress","worry"]],["العافية والشفاء",["afiyah","healing","visit"]],["خير الدنيا والآخرة",["good","life","ask"]]]};
+const ADH_TRACKS={"ikhlas":[0,921752],"sayyid":[921752,497432],"protect":[1419184,162872],"afiyah":[1582056,721112],"tasbih":[2303168,35912],"byyou-am":[2339080,190714],"byyou-pm":[2529794,215194],"juwayriyah":[2744988,179432],"evening-refuge":[2924420,87992],"good":[3012412,144392],"guidance":[3156804,138872],"life":[3295676,183992],"yunus":[3479668,140072],"distress":[3619740,93752],"worry":[3713492,204152],"healing":[3917644,67592],"visit":[3985236,55085],"prayer":[4040321,234632],"refuge":[4274953,104072],"ask":[4379025,84634],"kursi":[4463659,838232],"kingdom-am":[5301891,781594],"kingdom-pm":[6083485,833434],"unseen":[6916919,365432],"contentment":[7282351,171752],"hayy":[7454103,242552],"fitra-am":[7696655,466954],"tahleel-ten":[8163609,182072]};
 /* Offline remembrances. Counts are optional reading aids, not audio loops. */
 const ADH_MEANINGS={
   'ikhlas':'سورة الإخلاص تُبيّن توحيد الله، وفي الفلق والناس استعاذة بالله من الشرور والوسوسة.',
@@ -1091,6 +1157,7 @@ const ADH_MEANINGS={
   'prayer':'اعتراف بظلم النفس، وسؤال الله وحده أن يغفر الذنوب ويرحم الداعي.'
 };
 const ADH_MODES={morning:'أذكار الصباح',evening:'أذكار المساء',duas:'أدعية النبي ﷺ'};
+const ADH_DATA_CREDIT="<span lang=\"en\" dir=\"ltr\">OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.</span> <a href=\"https://opendua.org/licence/data\" target=\"_blank\" rel=\"noopener noreferrer\">ترخيص البيانات</a>";
 const ADH_AUDIO_CREDIT=`<a href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Recitation by Muhammad Jumah for OpenDua</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">CC BY 4.0</a>`;
 const adhPlayer=new Audio();
 adhPlayer.preload='none';
@@ -1114,17 +1181,18 @@ function adhCounter(key,title,scope,max=null){
   const n=adhValue(key,max);
   const label=scope==='surah'?'السورة كاملة':'العدّاد';
   return `<div class="adh-counter" data-counter-scope="${scope}" data-counter-max="${max||''}">
-    <button type="button" data-adh-count="${key}" aria-labelledby="adh-scope-${key} adh-value-${key} adh-subject-${key}" ${max&&n===max?'disabled':''}><span id="adh-scope-${key}">${label}</span> · <bdi id="adh-value-${key}" data-adh-value>${adhCountLabel(n,max)}</bdi></button>
+    <button type="button" data-adh-count="${key}" aria-labelledby="adh-scope-${key} adh-value-${key} adh-subject-${key}" ${max&&n===max?'disabled':''}><span class="adh-count-plus" aria-hidden="true" ${max&&n===max?'hidden':''}>+</span><span id="adh-scope-${key}">${label}</span> · <bdi id="adh-value-${key}" data-adh-value>${adhCountLabel(n,max)}</bdi></button>
     <button type="button" data-adh-reset="${key}" aria-label="تصفير العدّاد: ${title}" ${n?'':'hidden'}>تصفير</button>
     <span class="adh-sr-only" id="adh-subject-${key}">${title}</span><span class="adh-sr-only" role="status" data-adh-progress></span>
   </div>`;
 }
 function adhPack(){
-  return adhAsset||(adhAsset=fetch('adhkar-audio-v1.bin').then(r=>{if(!r.ok)throw Error('adhkar audio');return r.arrayBuffer()}).catch(error=>{adhAsset=null;throw error}));
+  return adhAsset||(adhAsset=fetch('adhkar-audio-v2.bin').then(r=>{if(!r.ok)throw Error('adhkar audio');return r.arrayBuffer()}).catch(error=>{adhAsset=null;throw error}));
 }
 function adhCard(id){
   const item=ADH_DATA.entries[id];
-  const meaning=ADH_MEANINGS[id];
+  const meaning=item.meaning||ADH_MEANINGS[id];
+  const displayed=item.quranVerse?`${item.preface}<br>${DATA.verses[item.quranVerse[0]-1][item.quranVerse[1]-1]}`:item.text;
   const daily=adhMode!=='duas';
   const isQuran=Array.isArray(item.text);
   const verse=(a,j)=>`${a} <span class="an" aria-hidden="true">﴿${ard(j+1)}﴾</span>`;
@@ -1143,18 +1211,34 @@ function adhCard(id){
     <div class="adh-heading"><${daily?'h3':'h4'} id="adh-title-${id}">${item.title}</${daily?'h3':'h4'}>${item.quantity&&!isQuran?`<span class="adh-count">× <bdi>${ard(item.quantity)}</bdi></span>`:''}</div>
     <div class="adh-actions">${ADH_TRACKS[id]?`<button type="button" data-adh-play="${id}" aria-labelledby="adh-play-label-${id} adh-title-${id}"><span id="adh-play-label-${id}">▶ استمع</span></button>`:''}</div>
     <p class="adh-status" role="status" data-adh-status></p>
-    ${isQuran?item.text.map(qtext).join(''):`<p class="adh-text${daily?'':' adh-text-dua'}">${item.text}</p>${daily||item.quantity?adhCounter(id,item.title,'dua',item.quantity):''}`}
-    <div class="adh-context"><b>المعنى</b><p>${meaning||item.detail}</p>${meaning&&item.mode==='context'?`<p class="adh-status">${item.detail}</p>`:''}</div>
+    ${isQuran?item.text.map(qtext).join(''):`<p class="adh-text${daily?'':' adh-text-dua'}">${displayed}</p>${daily||item.quantity?adhCounter(id,item.title,'dua',item.quantity):''}`}
+    ${daily?'<details class="adh-references adh-extra"><summary><span class="adh-open-label">عرض المعنى والمراجع</span><span class="adh-close-label">إخفاء المعنى والمراجع</span></summary>':''}
+    <div class="adh-context"><b>المعنى</b><p>${meaning||item.detail}</p>${meaning&&item.detail&&item.mode==='context'?`<p class="adh-status">${item.detail}</p>`:''}</div>
     ${item.mode==='merit'?`<div class="adh-context adh-merit"><b>الفضل الوارد</b><p>${item.detail}</p></div>`:''}
     ${!ADH_TRACKS[id]?'<p class="adh-status">النص متاح للقراءة، ولا يوجد تسجيل مطابق لهذا اللفظ هنا بعد.</p>':''}
-    <details class="adh-references"><summary>المراجع</summary><div class="adh-source">${item.sources.map(s=>sourceLink(s.url,s.name)).join(' · ')}${item.grades?' · '+item.grades:''}</div></details>
+    ${daily?'':'<details class="adh-references"><summary>المراجع</summary>'}<div class="adh-source">${item.sources.map(s=>sourceLink(s.url,s.name)).join(' · ')}${item.grades?' · '+item.grades:''}</div></details>
   </article>`;
+}
+function calcAdhProgress(){
+  const ids=ADH_DATA[adhMode]||[];
+  const done=ids.filter(id=>{
+    const item=ADH_DATA.entries[id], floor=item.quantity||1;
+    return Array.isArray(item.text)?item.text.every(s=>adhValue(`${id}-s${s}`,floor)>=floor):adhValue(id,floor)>=floor;
+  }).length;
+  return {done,total:ids.length};
+}
+function updateAdhProgress(){
+  const t=$('#adh-overall-value');if(!t)return;
+  const {done,total}=calcAdhProgress();t.textContent=`أنجزت ${ard(done)} من ${ard(total)}`;
+  const bar=$('#adh-overall-bar');bar.value=done;bar.max=total;
 }
 function viewAdhkar(){
   const labels=Object.entries(ADH_MODES).map(([key,label])=>`<button type="button" data-adh-mode="${key}" aria-pressed="${adhMode===key}">${label}</button>`).join('');
   const summary=adhMode==='duas'?'أدعية مأثورة مرتبة حسب الموضوع، مع معانيها وما ثبت في فضلها.':'تكرار كل سورة بيتحسب من العدّاد تحت اسمها.';
+  const {done,total}=calcAdhProgress();
+  const progress=adhMode==='duas'?'':`<section class="card adh-overall" aria-label="تقدّم الأذكار"><span id="adh-overall-value" role="status">أنجزت ${ard(done)} من ${ard(total)}</span><progress id="adh-overall-bar" max="${total}" value="${done}" aria-label="تقدّم الأذكار"></progress><span class="adh-overall-small">للأذكار من غير عدد محدد، بيتسجّل الإنجاز بعد أول ضغطة.</span></section>`;
   const contents=adhMode==='duas'?ADH_DATA.groups.map(([topic,ids],i)=>`<section aria-labelledby="adh-group-${i}"><h3 class="adh-section-title" id="adh-group-${i}">${topic}</h3>${ids.map(adhCard).join('')}</section>`).join(''):ADH_DATA[adhMode].map(adhCard).join('');
-  return `${pageTitle(ADH_MODES[adhMode],summary)}<div class="adh-nav" role="group" aria-label="الأذكار والأدعية">${labels}</div><p class="adh-meta">${Object.keys(ADH_TRACKS).length?'الصوت المسجّل: محمد جمعة لـ <a href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer">OpenDua</a>.':'مصادر الأذكار والأدعية مكتوبة تحت كل نص.'}</p>${contents}${Object.keys(ADH_TRACKS).length?'<p class="adh-meta">'+ADH_AUDIO_CREDIT+'</p>':''}`;
+  return `${pageTitle(ADH_MODES[adhMode],summary)}<div class="adh-nav" role="group" aria-label="الأذكار والأدعية">${labels}</div>${progress}<p class="adh-meta">${Object.keys(ADH_TRACKS).length?'الصوت المسجّل: محمد جمعة لـ <a href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer">OpenDua</a>.':'مصادر الأذكار والأدعية مكتوبة تحت كل نص.'}</p>${contents}${Object.keys(ADH_TRACKS).length?'<p class="adh-meta">'+ADH_AUDIO_CREDIT+'</p>':''}`;
 }
 function adhStatus(id,msg){const node=$(`[data-adh-card="${id}"] [data-adh-status]`);if(node)node.textContent=msg;}
 function adhSync(){
@@ -1201,7 +1285,7 @@ $('#view').addEventListener('click',e=>{
   if(cur.tab!=='adhkar')return;
   const btn=e.target.closest('button');if(!btn)return;
   const mode=btn.dataset.adhMode,id=btn.dataset.adhCount||btn.dataset.adhReset;
-  if(mode&&mode!==adhMode){adhStop();adhMode=mode;render();window.scrollTo(0,0);$(`[data-adh-mode="${mode}"]`).focus({preventScroll:true});}
+  if(mode&&mode!==adhMode){adhStop();adhMode=mode;navRecord();render();window.scrollTo(0,0);$(`[data-adh-mode="${mode}"]`).focus({preventScroll:true});}
   else if(btn.dataset.adhPlay)void adhPlay(btn.dataset.adhPlay);
   else if(id){
     const box=btn.closest('.adh-counter'), count=box.querySelector('[data-adh-count]'), reset=box.querySelector('[data-adh-reset]');
@@ -1211,24 +1295,27 @@ $('#view').addEventListener('click',e=>{
     saveAdhCounters();
     if(btn===count)pulseAdhCounter();
     box.querySelector('[data-adh-value]').textContent=adhCountLabel(n,max);
-    count.disabled=done;reset.hidden=!n;
+    count.disabled=done;reset.hidden=!n;count.querySelector('.adh-count-plus').hidden=done;updateAdhProgress();
     box.querySelector('[data-adh-progress]').textContent=n?adhCountLabel(n,max):'العدّاد رجع للصفر.';
     if(done)reset.focus({preventScroll:true});else if(btn===reset)count.focus({preventScroll:true});
   }
 });
 
+let renderEpoch=0;
 async function render(){
-  const v=$('#view');
-  if(cur.tab==='home'){v.innerHTML=viewHome()}
-  else if(cur.tab==='listen'){v.innerHTML=cur.reciter?await viewReciter(cur.reciter):viewListen()}
-  else if(cur.tab==='dls'){v.innerHTML=await viewDls()}
-  else if(cur.tab==='adhkar'){v.innerHTML=viewAdhkar();void adhPack().catch(()=>{});}
-  else if(cur.tab==='prefs'){v.innerHTML=viewPrefs()}
-  else if(cur.tab==='reader'){v.innerHTML=viewReader(cur.surah)}
-  document.querySelectorAll('.tabbar button').forEach(b=>{const selected=b.dataset.tab===cur.tab||(cur.tab==='reader'&&b.dataset.tab==='home'); b.classList.toggle('on',selected); if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  const seq=++renderEpoch, route=cur;let html='';
+  if(route.tab==='home')html=viewHome();
+  else if(route.tab==='listen')html=route.reciter?await viewReciter(route.reciter):viewListen();
+  else if(route.tab==='dls')html=await viewDls();
+  else if(route.tab==='adhkar'){html=viewAdhkar();void adhPack().catch(()=>{});}
+  else if(route.tab==='prefs')html=viewPrefs();
+  else if(route.tab==='reader')html=viewReader(route.surah);
+  if(seq!==renderEpoch)return;
+  $('#view').innerHTML=html;
+  document.querySelectorAll('.tabbar button').forEach(b=>{const selected=b.dataset.tab===route.tab||(route.tab==='reader'&&b.dataset.tab==='home');b.classList.toggle('on',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   trackScroll();showBar();refreshMarks();
 }
-function go(t){if(cur.tab==='adhkar'&&t!=='adhkar')adhStop();restoringReader=false;cur={tab:t,surah:null,reciter:null,sub:cur.sub};window.scrollTo({top:0,behavior:'instant'});render()}
+function go(t){if(cur.tab===t&&!cur.reciter)return;if(cur.tab==='adhkar'&&t!=='adhkar')adhStop();restoringReader=false;cur={tab:t,surah:null,reciter:null,sub:cur.sub};navRecord();window.scrollTo({top:0,behavior:'instant'});render();}
 const TAFSIR_FILE='tafsir-muyassar-v1.0.1.json';
 const TAFSIR_BASE='https://quranenc.com/ar/browse/arabic_moyassar';
 let tafsirData,tafsirEpoch=0,tafsirReturnFocus=null;
@@ -1238,7 +1325,7 @@ function loadTafsir(){
     return d;
   }).catch(e=>{tafsirData=null;throw e}));
 }
-async function openTafsir(s,a){
+async function openTafsir(s,a,record=true){
   if(!validSurah(s)||!Number.isInteger(a)||a<1||a>DATA.verses[s-1].length)return;
   const epoch=++tafsirEpoch,dialog=$('#tafsir-sheet'),note=$('#tafsir-status');
   $('#tafsir-ref').textContent=surahName(s)+' · الآية '+ard(a);
@@ -1248,6 +1335,7 @@ async function openTafsir(s,a){
   note.textContent='بيتحمّل التفسير…';
   $('#tafsir-reading').scrollTop=0;
   if(!dialog.open){tafsirReturnFocus=document.activeElement;dialog.showModal();}
+  if(record)navRecord(a);
   $('#tafsir-close').focus({preventScroll:true});
   try{
     const vs=(await loadTafsir()).verses[s-1];
@@ -1262,7 +1350,13 @@ async function openTafsir(s,a){
   }catch(e){if(epoch===tafsirEpoch&&dialog.open)note.textContent='التفسير ما اتحمّلش. افتح التطبيق وإنت متصل مرة، أو افتح رابط المصدر تحت.';}
 }
 $('#tafsir-sheet').addEventListener('close',()=>{++tafsirEpoch;
-  if(tafsirReturnFocus?.isConnected)tafsirReturnFocus.focus({preventScroll:true});tafsirReturnFocus=null;});
+  if(tafsirReturnFocus?.isConnected)tafsirReturnFocus.focus({preventScroll:true});tafsirReturnFocus=null;
+  if(history.state?.mushafiNav?.tafsir)internalBack(()=>saveNav({...history.state.mushafiNav,tafsir:0},true));
+});
+let gripStart=null;
+$('#tafsir-grip').addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;gripStart=e.clientY;e.currentTarget.setPointerCapture(e.pointerId);});
+$('#tafsir-grip').addEventListener('pointerup',e=>{const y=gripStart;gripStart=null;if(y!==null&&e.clientY-y>42)$('#tafsir-sheet').close();});
+$('#tafsir-grip').addEventListener('pointercancel',()=>{gripStart=null;});
 let ayahHold=null;
 function stopAyahHold(){if(ayahHold)clearTimeout(ayahHold.timer);ayahHold=null;}
 $('#view').addEventListener('click',e=>{
@@ -1302,7 +1396,8 @@ const yearAr=n=>Number(n).toLocaleString('ar-EG',{useGrouping:false});
 let haramYear=1447;
 function showHaramYear(year){
   if(!Object.prototype.hasOwnProperty.call(HARAM_ARCHIVE,year))return;
-  haramYear=year;
+  if(haramYear===year)return;
+  haramYear=year;navRecord();
   paintHaramYear();
 }
 const escHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1360,11 +1455,11 @@ function readerPages(s){
   pages.push([start,verses.length]);readerPageCache.set(s,pages);return pages;
 }
 function pageForAyah(s,a){return Math.max(0,readerPages(s).findIndex(([start,end])=>a>start&&a<=end));}
-function pageControls(page,pages,top){
+function pageControls(page,pages){
   if(pages.length<=1)return '';
-  return `<nav class="reader-pages ${top?'pages-top':'pages-bottom'}" aria-label="${top?'التنقل أعلى صفحة القراءة':'التنقل أسفل صفحة القراءة'}">
+  return `<nav class="reader-pages pages-bottom" aria-label="التنقل بين صفحات القراءة">
     <button type="button" data-turn="-1" ${page===0?'disabled':''} aria-label="الصفحة السابقة">السابقة</button>
-    <span ${top?'role="status" tabindex="-1"':''}>${ard(page+1)} من ${ard(pages.length)}</span>
+    <span id="reader-page-label" role="status" tabindex="-1">${ard(page+1)} من ${ard(pages.length)}</span>
     <button type="button" data-turn="1" ${page===pages.length-1?'disabled':''} aria-label="الصفحة التالية">التالية</button>
   </nav>`;
 }
@@ -1396,12 +1491,77 @@ $('#view').addEventListener('click',e=>{
 });
 
 document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-(function(){try{const h=location.hash.slice(1);if(!h)return;const p=h.split('/');
-if(p[0]==='reader'&&validSurah(+p[1])){cur={tab:'reader',surah:+p[1],page:0,reciter:null,sub:cur.sub}}
-else if(p[0]==='reciter'){cur={tab:'listen',reciter:validReciter(p[1])?p[1]:'dosari',surah:null,sub:cur.sub}}
-else if(p[0]==='adhkar'){adhMode=Object.hasOwn(ADH_MODES,p[1])?p[1]:'morning';cur={tab:'adhkar',surah:null,reciter:null,sub:cur.sub}}
-else if(['home','listen','dls','prefs'].includes(p[0])){cur={tab:p[0],surah:null,reciter:null,sub:p[1]?validSub(p[1]):cur.sub}}}catch(e){}})();
-render();
+try { history.scrollRestoration='manual'; } catch(e){}
+const NAV_TABS=['home','reader','listen','adhkar','dls','prefs'];
+const NAV_WEB_ARCHIVE=() => typeof HARAM_ARCHIVE!=='undefined';
+function routeHash(v){
+  if(v.tab==='reader')return '#reader/'+v.surah+(v.page?'/'+v.page:'')+(v.tafsir?'/tafsir/'+v.tafsir:'');
+  if(v.tab==='listen'&&v.reciter)return '#reciter/'+v.reciter+'/'+v.sub;
+  if(v.tab==='listen')return '#listen/'+v.sub+(v.year?'/'+v.year:'');
+  if(v.tab==='adhkar')return '#adhkar/'+v.adhMode;
+  return v.tab==='home'?'':'#'+v.tab;
+}
+function parseHash(){
+  const [tab,a,b,c,d]=location.hash.slice(1).split('/');
+  const hasTafsir=b==='tafsir'||c==='tafsir';
+  return normalizeNav({tab:tab==='reciter'?'listen':tab,reciter:tab==='reciter'?a:null,sub:tab==='reciter'?b:tab==='listen'?a:cur.sub,surah:+a,page:+b||0,tafsir:hasTafsir?Number(b==='tafsir'?c:d):0,adhMode:a,year:tab==='listen'?+b:null,scroll:0,depth:0});
+}
+function normalizeNav(raw){
+  let tab=NAV_TABS.includes(raw.tab)?raw.tab:'home';
+  const surah=tab==='reader'&&validSurah(Number(raw.surah))?Number(raw.surah):0, page=Number(raw.page)||0;
+  if(tab==='reader'&&!surah)tab='home';
+  const pages=surah?readerPages(surah):null;
+  const tafsir=surah&&Number.isInteger(raw.tafsir)&&raw.tafsir>0&&raw.tafsir<=DATA.verses[surah-1].length?raw.tafsir:0;
+  return {tab,surah:surah||null,page:pages&&Number.isInteger(page)?Math.max(0,Math.min(page,pages.length-1)):0,tafsir,
+    reciter:tab==='listen'&&validReciter(raw.reciter)?raw.reciter:null,sub:validSub(raw.sub||cur.sub),
+    adhMode:Object.hasOwn(ADH_MODES,raw.adhMode)?raw.adhMode:'morning',
+    year:tab==='listen'&&raw.sub==='ramadan'&&NAV_WEB_ARCHIVE()&&Object.hasOwn(HARAM_ARCHIVE,raw.year)?+raw.year:null,
+    search:typeof raw.search==='string'?raw.search.slice(0,240):'',scroll:Number.isFinite(raw.scroll)?Math.max(0,raw.scroll):0,depth:Number.isSafeInteger(raw.depth)?Math.max(0,raw.depth):0};
+}
+function navPath(v){const loc=new URL(location.href);loc.hash=routeHash(v);return loc.pathname+loc.search+loc.hash;}
+function saveNav(v,replace){history[replace?'replaceState':'pushState']({mushafiNav:v},'',navPath(v));}
+function navRecord(tafsir=0){
+  ++navEpoch;
+  const prev=history.state?.mushafiNav;
+  const next=normalizeNav({...cur,tafsir,adhMode,year:NAV_WEB_ARCHIVE()?haramYear:null,depth:(prev?.depth??0)+1});
+  if(prev&&routeHash(prev)===routeHash(next))return;
+  if(prev){
+    const search=prev.tab==='home'?$('#srch')?.value:prev.tab==='listen'&&!prev.reciter?$('#view input[type=search]')?.value:null;
+    saveNav({...prev,scroll:window.scrollY,search:search||''},true);
+  }
+  saveNav(next,false);
+}
+let navEpoch=0;
+async function navRestore(raw){
+  const turn=++navEpoch, v=normalizeNav(raw), d=$('#tafsir-sheet');
+  if(cur.tab==='adhkar'&&(v.tab!=='adhkar'||adhMode!==v.adhMode))adhStop();
+  restoringReader=v.tab==='reader';
+  cur={tab:v.tab,surah:v.surah,page:v.page,reciter:v.reciter,sub:v.sub};adhMode=v.adhMode;
+  if(v.year&&NAV_WEB_ARCHIVE())haramYear=v.year;
+  if(d.open&&!v.tafsir)d.close();
+  await render();
+  if(turn!==navEpoch)return;
+  const search=v.tab==='home'?$('#srch'):v.tab==='listen'&&!v.reciter?$('#view input[type=search]'):null;
+  if(search&&v.search){search.value=v.search;search.dispatchEvent(new Event('input',{bubbles:true}));}
+  if(v.tab==='reader'){
+    const a=readerPages(v.surah)[v.page][0]+1;
+    state.last={s:v.surah,a};store.set('last',state.last);
+  }
+  window.scrollTo({top:v.scroll,behavior:'instant'});
+  if(v.tafsir)void openTafsir(v.surah,v.tafsir,false);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(turn===navEpoch)restoringReader=false;}));
+}
+function initNavigation(){
+  const incoming=history.state?.mushafiNav||parseHash();
+  const v=normalizeNav(incoming);saveNav(v,true);
+  window.addEventListener('popstate',e=>{const state=e.state?.mushafiNav||parseHash();void navRestore(state);});
+  void navRestore(v);
+}
+function internalBack(fallback){
+  if(history.state?.mushafiNav?.depth>0){history.back();return;}
+  if(fallback)fallback();
+}
+initNavigation();
 </script>
 <script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
