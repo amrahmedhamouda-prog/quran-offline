@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = '16';
+const BUILD = '17';
 const adhkarAudio = new URL('adhkar-audio-v3.bin',self.registration.scope).href;
 const tafsir = new URL('tafsir-muyassar-v1.0.1.json',self.registration.scope).href;
 const scope = self.registration.scope;
@@ -15,7 +15,7 @@ const appShell = async response => response.ok && !response.redirected &&
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version);
   // Reuse unchanged, versioned assets from the previous release rather than downloading them again.
-  const previous = [15,14,13,12,11,10,9,8].map(build=>`${prefix}${build}`);
+  const previous = [16,15,14,13,12,11,10,9,8].map(build=>`${prefix}${build}`);
   const prior = await Promise.all((await caches.keys()).filter(key=>previous.includes(key)).map(key=>caches.open(key)));
   for (const url of urls) {
     const saved = (url === tafsir || url === adhkarAudio) ? (await Promise.all(prior.map(cache=>cache.match(url)))).find(Boolean) : null;
