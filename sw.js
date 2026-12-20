@@ -1,11 +1,12 @@
 'use strict';
-const BUILD = '21';
+const BUILD = '22';
 const adhkarAudio = new URL('adhkar-audio-v3.bin',self.registration.scope).href;
 const tafsir = new URL('tafsir-muyassar-v1.0.1.json',self.registration.scope).href;
+const tafsirReading = new URL('tafsir-reading-v1.json',self.registration.scope).href;
 const scope = self.registration.scope;
 const prefix = `quran-private-shell:${scope}:`;
 const version = `${prefix}${BUILD}`;
-const items = ['./','manifest.webmanifest','mushafi-icon-192.png','mushafi-icon-512.png','mushafi-icon-maskable-512.png','mushafi-favicon-32.png',tafsir,adhkarAudio];
+const items = ['./','manifest.webmanifest','mushafi-icon-192.png','mushafi-icon-512.png','mushafi-icon-maskable-512.png','mushafi-favicon-32.png',tafsir,tafsirReading,adhkarAudio];
 const urls = new Set(items.map(path => new URL(path, scope).href));
 const launch = scope;
 const appShell = async response => response.ok && !response.redirected &&
@@ -15,7 +16,7 @@ const appShell = async response => response.ok && !response.redirected &&
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version);
   // Reuse unchanged, versioned assets from the previous release rather than downloading them again.
-  const previous = [20,19,18,17,16,15,14,13,12,11,10,9,8].map(build=>`${prefix}${build}`);
+  const previous = [21,20,19,18,17,16,15,14,13,12,11,10,9,8].map(build=>`${prefix}${build}`);
   const prior = await Promise.all((await caches.keys()).filter(key=>previous.includes(key)).map(key=>caches.open(key)));
   for (const url of urls) {
     const saved = (url === tafsir || url === adhkarAudio) ? (await Promise.all(prior.map(cache=>cache.match(url)))).find(Boolean) : null;
@@ -41,7 +42,7 @@ self.addEventListener('fetch', event => {
   if (!isLaunch && !urls.has(req.url)) return;
   event.respondWith((async () => {
     // A versioned update link has the same offline shell as the installed icon.
-    if(req.url===tafsir||req.url===adhkarAudio){const saved=await (await caches.open(version)).match(req.url);if(saved)return saved;}
+    if(req.url===tafsir||req.url===tafsirReading||req.url===adhkarAudio){const saved=await (await caches.open(version)).match(req.url);if(saved)return saved;}
     try {
       const response = await fetch(req, {cache:'no-store'});
       if (response.ok) return response;
