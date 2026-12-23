@@ -1,0 +1,9 @@
+Eid al-Fitr Fajr azan at Malmö Mosque - 19 August 2012
+Muezzin: Besim Azemi. Recording attribution: Islamic Center Malmö.
+Arabic (credits): بسيم أزمي، المركز الإسلامي في مالمو. أذان فجر عيد الفطر في مسجد مالمو، ١٩ أغسطس ٢٠١٢.
+Source: https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm
+Original publisher's video: https://www.youtube.com/watch?v=0IHfm4Y82xA
+License: Creative Commons Attribution 3.0 Unported (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/
+Changes: audio extracted from Wikimedia's 240p transcode, first 4.700 seconds of prelude removed before the first takbir, mild stationary-noise filtering and EQ, encoded as audio-only AAC-LC. No changes to the spoken wording, pacing or pitch. No endorsement implied.
+Source SHA-256: 87294962e21c3731931b71debd2e8b4f728e135ee7db5948b1de92d31d720c89
+Edited SHA-256: a7c0ade2f03adcba2c817679b8c762b198c7f66f4e2ea34e3dc157c09484109c

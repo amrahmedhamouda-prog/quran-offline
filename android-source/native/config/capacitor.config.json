@@ -1,0 +1,21 @@
+{
+	"appId": "com.quranoffline.preview",
+	"appName": "مصحفي الشامل",
+	"webDir": "www",
+	"server": {
+		"androidScheme": "https",
+		"hostname": "localhost",
+		"cleartext": false,
+		"errorPath": "webview-error.html"
+	},
+	"android": {
+		"allowMixedContent": false,
+		"minWebViewVersion": 120,
+		"backgroundColor": "#02196a"
+	},
+	"plugins": {
+		"SystemBars": {
+			"insetsHandling": "native"
+		}
+	}
+}

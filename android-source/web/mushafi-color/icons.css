@@ -1,0 +1,34 @@
+/* Sizes follow each button's existing grid and role. Only artwork is scaled. */
+.m-color {display:block;inline-size:21px;block-size:21px;object-fit:contain;flex:none;pointer-events:none;}
+.m-color-page-heading{display:flex;gap:8px;align-items:flex-start}
+.m-color-page-heading .m-color-title{inline-size:42px;block-size:42px;margin-block-start:2px;}
+nav.tabbar.ml-nav .m-color-nav{inline-size:24px;block-size:24px;}
+nav.tabbar.ml-nav button:not(.on) .m-color-nav{opacity:.87}
+.mglass-hub .m-color-glass{inline-size:clamp(63px,21vw,78px);block-size:clamp(63px,21vw,78px);margin-inline:auto;}
+.mglass-resume .m-color-glass{inline-size:clamp(70px,23vw,87px);block-size:clamp(70px,23vw,87px);}
+body .adh-six-tiles button{gap:5px;min-block-size:96px;padding-block:9px;}
+.adh-six-tiles .m-color-tile{inline-size:clamp(43px,13.5vw,53px);block-size:clamp(43px,13.5vw,53px);}
+.mpr-tabs .m-color-glass{inline-size:clamp(43px,12.5vw,48px);block-size:clamp(43px,12.5vw,48px);}
+.mpr-row .m-color-glass,.mpr-hero .m-color-glass{inline-size:31px;block-size:31px;}
+.mpr-hero small .m-color-glass{inline-size:24px;block-size:24px;}
+.mpr-shell .m-color-glass{display:inline-block;vertical-align:middle;}
+.mpr-hero .m-color-glass{margin-inline-end:4px;}
+.mpr-adhan .m-color-glass,.mpr-qibla .m-color-glass,.mglass-adhan-choices .m-color-glass{width:42px;height:42px;}
+
+/* Garden: size to the available phone width, not a fixed 100px image cap. */
+#adh-category-page.mshf-tasbih-garden #dhikr-garden{box-sizing:border-box;width:100%;max-width:540px;margin-inline:auto;padding-inline:clamp(8px,3vw,13px);}
+#dhikr-garden .garden-land{gap:clamp(7px,2.4vw,12px);}
+#dhikr-garden .garden-plot{grid-template-columns:minmax(0,1fr);gap:6px;min-height:0;padding:clamp(5px,1.8vw,9px);}
+#dhikr-garden .garden-plot img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px;}
+#dhikr-garden .garden-plot :is(span,small){max-width:100%;text-align:center;overflow-wrap:break-word;}
+
+/* Independent adhan choices use the approved small artwork in repeatable rows. */
+.m-adhan-prayer-panel,.mshf-adhan-select{min-inline-size:0}
+.m-adhan-prayer-panel h3,.m-adhan-recordings-title{margin:14px 0 8px;color:var(--mg-ink);font-size:15px}
+.m-adhan-prayer-panel .mshf-adhan-select{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;}
+.m-adhan-prayer-panel label.m-adhan-prayer{display:grid;grid-template-columns:minmax(83px,.43fr) minmax(0,1fr);gap:7px;align-items:center;min-height:46px;}
+.m-adhan-prayer-panel .m-adhan-prayer-name{display:flex;align-items:center;gap:5px;font-size:13px;}
+.m-adhan-prayer-panel .m-adhan-prayer-name img{inline-size:28px;block-size:28px;}
+.m-adhan-prayer-panel .mshf-adhan-select select{font-size:13px;min-height:43px;min-width:0;width:100%;padding-inline:7px;text-overflow:ellipsis;}
+.m-adhan-fajr-note{font-size:11px;color:var(--mg-muted);margin:13px 0 8px;line-height:1.55;}
+@media(max-width:350px){.m-adhan-prayer-panel label.m-adhan-prayer{grid-template-columns:minmax(70px,.46fr) minmax(0,1fr);gap:4px;}.m-adhan-prayer-panel .m-adhan-prayer-name img{inline-size:23px;block-size:23px;}.m-adhan-prayer-panel .mshf-adhan-select select{font-size:12px;}}

@@ -1,0 +1,51 @@
+.tools56{width:min(100%,600px);margin-inline:auto;padding:8px 14px 22px;box-sizing:border-box}
+.tools56-hero,.tools56-card{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px;margin-block:12px;min-width:0}
+.tools56-hero{display:flex;align-items:center;gap:12px;background:var(--accent-soft)}
+.tools56-hero img{width:53px;height:53px;object-fit:contain}.tools56-hero h1{margin:0;font-size:clamp(19px,6vw,29px);line-height:1.45;overflow-wrap:anywhere}
+.tools56 fieldset{border:0;padding:0;margin:0;min-width:0}.tools56 legend{font-weight:750;margin-block-end:8px}
+.tools56-options,.tools56-actions,.tools56-fields{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block:12px}
+.tools56-options label{position:relative;flex:1;min-width:64px;cursor:pointer;text-align:center}.tools56-options input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.tools56-options span,.tools56-actions button,.tools56 select{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;box-sizing:border-box;color:var(--ink);background:var(--bg);font:inherit}
+.tools56-options input:checked+span,#sleep-start,#ash-share{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:750}
+.tools56-options input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}.tools56 button:disabled{opacity:.54;cursor:default}
+.tools56-clock{display:block;text-align:center;color:var(--accent);font-size:2rem;font-variant-numeric:tabular-nums;font-weight:800}
+.tools56-note{font-size:.86rem;color:var(--muted);line-height:1.65}.tools56-note:empty{display:none}.tools56 [hidden]{display:none!important}
+.tools56-fields{align-items:stretch}.tools56-fields label{flex:1;min-width:0;font-weight:750}.tools56-fields label:first-child{flex:2}.tools56 select{width:100%;margin-block-start:5px}
+.tools56-picture{display:block;width:min(100%,422px);height:auto;border-radius:12px;margin-inline:auto;object-fit:contain}
+
+.tools57-custom-choice{margin-block:0 12px}.tools57-custom-choice label{text-align:start}
+#sleep-custom-field{margin-block:12px 16px}#sleep-custom-field label{display:block;font-weight:750;margin-block-end:6px}
+#sleep-custom-value{width:min(100%,12rem);box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 12px;font:inherit;text-align:start}
+#sleep-custom-value:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#sleep-custom-value[aria-invalid=true]{border-color:currentColor}.tools57-validation{font-size:.87rem;margin-block:6px 0;color:var(--ink)}
+.tools57-timer-actions{margin-block-end:0}
+
+.tools57-presets span,.tools57-custom-choice span,.tools57-timer-actions button,#sleep-custom-value{min-height:48px}
+
+/* Only the landing screen: fit all four rows at ordinary phone heights. */
+html:has(body[data-mglass-view=launcher]){overscroll-behavior-y:none}
+body[data-mglass-view=launcher] .mglass-shell{--home-art:clamp(45px,calc((100vh - 465px)/5),84px)}
+@supports(height:100svh){body[data-mglass-view=launcher] .mglass-shell{--home-art:clamp(45px,calc((100svh - 465px)/5),84px)}}
+body[data-mglass-view=launcher] .mglass-top{margin-block:0 9px}
+body[data-mglass-view=launcher] .mglass-head{margin-block:6px 4px}
+body[data-mglass-view=launcher] .mglass-resume.ml-resume{min-height:72px;padding-block:7px;margin-block-end:8px}
+body[data-mglass-view=launcher] .mglass-resume .mhome-color{width:clamp(46px,8svh,60px);height:auto;aspect-ratio:1}
+body[data-mglass-view=launcher] :is(#ml-sections,#ml-ideas .mglass-soon){gap:4px 7px}
+body[data-mglass-view=launcher] :is(#ml-sections,#ml-ideas .mglass-soon)>.mglass-tile{min-height:48px;gap:2px;padding-block:2px}
+body[data-mglass-view=launcher] :is(#ml-sections,#ml-ideas .mglass-soon)>.mglass-tile>.mhome-color{width:min(100%,var(--home-art));height:auto;aspect-ratio:1}
+/* Home has no tab bar. Keep the stock clearance while a player is present. */
+body[data-mglass-view=launcher]:not(.has-audio,.way2q-playing,.haram-inapp-playing) main#view{padding-block-end:max(18px,env(safe-area-inset-bottom,0px))}
+.tools57-presets span{padding-inline:6px;white-space:nowrap}
+.tools57-timer-actions button{padding-inline:9px;font-size:.94em}
+
+/* The three requested inner-screen adjustments are independent of Home. */
+body[data-mglass-view=prayer] .mpr-hero .mpr-count{min-inline-size:clamp(123px,36vw,153px);padding-block:8px 10px;max-inline-size:51%}
+body[data-mglass-view=prayer] .mpr-hero .mpr-count b{font-size:clamp(22px,7vw,28px);min-inline-size:0;max-inline-size:100%;letter-spacing:0;padding-inline:6px}
+body[data-mglass-view=prayer] .mpr-hero .mpr-count small{white-space:normal;justify-content:center}
+body[data-mglass-view=quran] .mglass-hub>.mglass-tile{min-block-size:clamp(135px,21svh,158px);padding-block:10px 12px}
+body[data-mglass-view=quran] .mglass-hub>.mglass-tile>.mglass-icon{inline-size:clamp(72px,23vw,96px);block-size:auto;aspect-ratio:1;max-inline-size:100%}
+body .adh-nav .adh-six-tiles:has(>button[data-adh-mode=tasbih]){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body .adh-nav .adh-six-tiles:has(>button[data-adh-mode=tasbih])>button{min-block-size:88px;padding-block:6px;gap:3px}
+body .adh-nav .adh-six-tiles:has(>button[data-adh-mode=tasbih])>button :is(.mglass-icon,.m-color-tile){inline-size:clamp(52px,16vw,64px);block-size:auto;aspect-ratio:1;max-inline-size:100%;object-fit:contain}
+.tools57-timer-actions:has(#sleep-cancel:not([hidden])){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools57-timer-actions button{min-width:0;overflow-wrap:anywhere;padding-inline:6px}

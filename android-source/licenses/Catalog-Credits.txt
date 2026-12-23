@@ -1,0 +1,8 @@
+Mushafi Al-Shamel: bundled prayer recordings
+This is an audio catalog only. No Quran recitation or adhkar recording is part of this bundle.
+
+Aaqib Azeez (Atcovi): see Recording.txt. CC0 1.0. Mild low-frequency filtering and gain adjustment.
+Beautiful adhan: Adam-synagda, CC0 1.0. Original bytes; app playback level reduced, with no change to the file. https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg | https://creativecommons.org/publicdomain/zero/1.0/
+Fajr: Besim Azemi (muezzin), Islamic Center Malmö (recording), CC BY 3.0. See Malmo-Credit.txt for original title, links and edits.
+Hamdy bin Ahmad Al-Daghriri and Mohammed Ali Shaker: recordings supplied to Mushafi Al-Shamel, unchanged from the existing distribution. Rights not licensed onward.
+Makkah adhan: user-selected display title only; the exact recording origin and performer are not independently verified. Recording supplied to Mushafi Al-Shamel, unchanged from the existing distribution. Rights not licensed onward.

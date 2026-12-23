@@ -1,0 +1,14 @@
+Mushafi Android 0.34 reader sources
+
+The page art and its publisher-provided ayah polygons are the verified Quran.wS Madinah Hafs (KFQC) SVG files already used by Mushafi 0.33, release v1.1.1. No changes were made to the art or Qur'an text. The interface draws its selection layer separately.
+https://cdn.quran.ws/svg/pages/v1.1.1/hafs-kfqc/
+
+Juz and hizb-quarter boundary data: Tanzil Quran Metadata 1.0 (© 2008–2009 Tanzil.info), CC BY. Arabic written labels are derived from the boundary data on the app's existing Madinah Hafs edition pagination.
+https://tanzil.net/res/text/metadata/quran-data.xml
+
+Ayah start times and matching recording sizes/checksums: MP3Quran timing release 2026.12.97, Hafs. This app uses the provider's published time markers; there is no new audio included. Source audio and reciter selection are unchanged from 0.33. Timing markers are a guide and can vary slightly with the recording and player. Missing/mismatched offsets are not guessed.
+https://cdn.mp3quran.net/timings/2026.12.97/manifest.json
+https://docs.mp3quran.net/sync-with-timings.md
+https://www.mp3quran.net/privacy-en.html
+
+Incremental checksum validation uses js-sha256 0.11.1 (MIT), see js-sha256-LICENSE.txt.

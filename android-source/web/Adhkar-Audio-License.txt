@@ -1,0 +1,48 @@
+Recitation by Muhammad Jumah for OpenDua.
+Licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Publisher terms: https://opendua.org/licence/audio
+Original recordings (unedited; bundled as concatenated independent MP3 byte ranges): OpenDua audio v0.0.3.
+
+ikhlas: https://audio.opendua.org/hisn/v0.0.3/OD-076.mp3
+sayyid: https://audio.opendua.org/hisn/v0.0.3/OD-079.mp3
+protect: https://audio.opendua.org/hisn/v0.0.3/OD-086.mp3
+afiyah: https://audio.opendua.org/hisn/v0.0.3/OD-084.mp3
+tasbih: https://audio.opendua.org/hisn/v0.0.3/OD-091.mp3
+byyou-am: https://audio.opendua.org/hisn/v0.0.3/OD-078-1.mp3
+byyou-pm: https://audio.opendua.org/hisn/v0.0.3/OD-078-2.mp3
+juwayriyah: https://audio.opendua.org/hisn/v0.0.3/OD-094.mp3
+evening-refuge: https://audio.opendua.org/hisn/v0.0.3/OD-097.mp3
+good: https://audio.opendua.org/hisn/v0.0.3/OD-235.mp3
+guidance: https://audio.opendua.org/hisn/v0.0.3/OD-046.mp3
+life: https://audio.opendua.org/hisn/v0.0.3/OD-095.mp3
+yunus: https://audio.opendua.org/hisn/v0.0.3/OD-124.mp3
+distress: https://audio.opendua.org/hisn/v0.0.3/OD-125.mp3
+worry: https://audio.opendua.org/hisn/v0.0.3/OD-121.mp3
+healing: https://audio.opendua.org/hisn/v0.0.3/OD-147.mp3
+visit: https://audio.opendua.org/hisn/v0.0.3/OD-148.mp3
+prayer: https://audio.opendua.org/hisn/v0.0.3/OD-057.mp3
+refuge: https://audio.opendua.org/hisn/v0.0.3/OD-042.mp3
+ask: https://audio.opendua.org/hisn/v0.0.3/OD-262-2.mp3
+
+New source and recordings used by the morning and evening expansion:
+OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.
+Data licence: https://opendua.org/licence/data
+Audio licence: https://opendua.org/licence/audio
+Changes: selection and Arabic explanatory summaries; MP3 files are redistributed byte-for-byte in the bundled archive. The verse of the Throne is rendered from the app's existing verified Tanzil text.
+kursi: https://audio.opendua.org/hisn/v0.0.3/OD-075.mp3
+kingdom-am: https://audio.opendua.org/hisn/v0.0.3/OD-077-1.mp3
+kingdom-pm: https://audio.opendua.org/hisn/v0.0.3/OD-077-2.mp3
+unseen: https://audio.opendua.org/hisn/v0.0.3/OD-085.mp3
+contentment: https://audio.opendua.org/hisn/v0.0.3/OD-087.mp3
+hayy: https://audio.opendua.org/hisn/v0.0.3/OD-088.mp3
+fitra-am: https://audio.opendua.org/hisn/v0.0.3/OD-090-1.mp3
+tahleel-ten: https://audio.opendua.org/hisn/v0.0.3/OD-092.mp3
+
+Further licensed OpenDua tracks (byte-identical original audio):
+gratitude-am: https://audio.opendua.org/hisn/v0.0.3/OD-081-1.mp3
+gratitude-pm: https://audio.opendua.org/hisn/v0.0.3/OD-081-2.mp3
+body-wellbeing: https://audio.opendua.org/hisn/v0.0.3/OD-082.mp3
+daily-tahleel: https://audio.opendua.org/hisn/v0.0.3/OD-093.mp3
+daily-istighfar: https://audio.opendua.org/hisn/v0.0.3/OD-096.mp3
+salawat-general: https://audio.opendua.org/hisn/v0.0.3/OD-098.mp3
+baqarah-ending: https://audio.opendua.org/hisn/v0.0.3/OD-101.mp3

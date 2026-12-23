@@ -1,0 +1,56 @@
+/* Khatma only: use the app theme tokens, without touching launcher or native startup colors. */
+.kh-shell{max-width:700px;margin:0 auto;padding:12px 14px 36px;color:var(--ink);line-height:1.55}
+.kh-shell h1,.kh-shell h2,.kh-shell h3,.kh-shell p{margin:0}
+.kh-shell h1{font-size:clamp(25px,7.4vw,34px);line-height:1.25}
+.kh-shell h2{font-size:1.18rem;line-height:1.45}
+.kh-shell h3{font-size:1.02rem}
+.kh-shell :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kh-header{display:flex;align-items:center;gap:14px;margin:15px 0 18px;padding:15px 14px;background:var(--accent-soft);border:1px solid var(--line);border-radius:20px}
+.kh-header .mglass-icon{height:57px;width:57px;flex:0 0 57px;object-fit:contain}
+.kh-kicker{font-weight:650;font-size:.82rem;color:var(--accent)}
+.kh-note{color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}
+.kh-card{display:grid;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-block:12px;min-width:0}
+.kh-choices{display:grid;gap:7px;padding:0;border:0;min-width:0;margin:0}
+.kh-choice{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);cursor:pointer}
+.kh-choice:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.kh-choice input{accent-color:var(--accent);height:18px;width:18px;margin:0;flex:none}
+.kh-choice small{display:block;color:var(--muted);font-size:.78rem}
+.kh-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px}
+.kh-field{display:grid;gap:4px;font-size:.84rem;font-weight:650;min-width:0}
+.kh-field input{color:var(--ink);background:var(--bg);min-height:44px;width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:5px 6px;font:inherit;font-size:16px}
+:root[data-theme=night] .kh-field input,:root[data-theme=plum] .kh-field input{color-scheme:dark}
+.kh-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px}
+.kh-button{font:inherit;font-weight:660;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--bg);color:var(--ink);cursor:pointer;white-space:normal;overflow-wrap:break-word}
+.kh-button.kh-primary{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.kh-preview{display:grid;gap:7px;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:10px}
+.kh-preview .kh-button{justify-self:start}
+#kh-ramadan{display:grid;gap:7px}
+.kh-shell [hidden]{display:none!important}
+.kh-bounds{margin:0;display:grid;gap:6px}
+.kh-bounds div{display:grid;grid-template-columns:42px 1fr;align-items:baseline;gap:5px;padding:5px 8px;border:1px solid var(--line);background:var(--bg);border-radius:9px}
+.kh-bounds dt{font-size:.82rem;color:var(--muted)}
+.kh-bounds dd{margin:0;font-weight:675;overflow-wrap:anywhere}
+.kh-bounds dd span,.kh-schedule small{font-weight:500;color:var(--muted)}
+.kh-progress-top{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.kh-percent{font-size:1.48rem;color:var(--accent);flex:none}
+.kh-progress progress{width:100%;height:9px;border:none;border-radius:8px;overflow:hidden;background:var(--line);accent-color:var(--accent)}
+.kh-progress progress::-webkit-progress-bar{background:var(--line)}
+.kh-progress progress::-webkit-progress-value{background:var(--accent)}
+.kh-schedule summary{cursor:pointer;font-weight:650;min-height:44px;padding-block:9px}
+.kh-schedule ol{padding-inline-start:26px;margin:0;max-height:280px;overflow:auto}
+.kh-schedule li{padding:4px;border-block-start:1px solid var(--line);font-size:.83rem}
+.kh-schedule li span,.kh-schedule li small{display:block}
+.kh-status{padding:8px 10px;border:1px solid var(--accent);border-radius:9px;background:var(--accent-soft);font-size:.88rem}
+.kh-dialog{width:min(92%,430px);padding:16px;max-block-size:85dvh;overflow:auto;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:17px}
+.kh-dialog::backdrop{background:#1119169e}
+.kh-dialog>*+*{margin-block-start:10px!important}
+.kh-reader-top{display:grid;gap:8px}
+.kh-verses ol{padding:0;margin:0;list-style:none}
+.kh-verses li,.kh-basmalah{font-family:'AmiriQuran',serif;font-size:clamp(23px,var(--quran-size),42px);line-height:1.85;overflow-wrap:normal;color:var(--ink);padding:9px 1px;border-block-end:1px solid var(--line);scroll-margin-top:80px}
+.kh-verses li small{font:600 .74rem system-ui,sans-serif;color:var(--accent);padding-inline:7px;white-space:nowrap}
+.kh-shell .kh-surah{font-family:'AmiriQuran',serif;background:var(--accent-soft);border-radius:9px;text-align:center;padding:5px 6px;margin-block:12px 5px}
+.kh-shell .kh-basmalah{text-align:center;font-size:1.42rem}
+.kh-page-actions{justify-content:space-between;margin-block-start:4px}
+.kh-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.mglass-soon .kh-live .ml-badge{color:var(--accent);background:var(--accent-soft);font-weight:700}
+.kh-civil{font-weight:500;color:var(--muted);font-size:.77rem}

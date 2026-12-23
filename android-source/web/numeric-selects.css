@@ -1,0 +1,10 @@
+/* Native selects remain native. Only compact numbers and number-led choices receive the centered arrow. */
+body select:is(#surah-tafsir-start,#surah-tafsir-end,#mem-ayah,#mem-count,#haram-night,#haram-year){
+ appearance:none;-webkit-appearance:none;box-sizing:border-box;min-width:48px;min-height:52px;
+ padding-block:6px 19px;padding-inline:5px;text-align:center;text-align-last:center;
+ --mshf-centered-chevron:8px;
+ background-image:linear-gradient(45deg,transparent 44%,currentColor 45%,currentColor 62%,transparent 63%),linear-gradient(-45deg,transparent 44%,currentColor 45%,currentColor 62%,transparent 63%);
+ background-size:5px 5px,5px 5px;background-repeat:no-repeat;background-position:calc(50% - 2px) calc(100% - var(--mshf-centered-chevron)),calc(50% + 2px) calc(100% - var(--mshf-centered-chevron));
+}
+body #surah-tafsir-start,body #surah-tafsir-end{width:52px;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+body select:is(#surah-tafsir-start,#surah-tafsir-end,#mem-ayah,#mem-count,#haram-night,#haram-year):focus-visible{outline:2px solid var(--accent);outline-offset:2px}

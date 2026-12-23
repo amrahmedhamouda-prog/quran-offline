@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+ <defs>
+  <linearGradient id="glass" x2=".85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#c7f8df"/><stop offset=".3" stop-color="#70bf9b"/><stop offset=".69" stop-color="#25684e"/><stop offset="1" stop-color="#123d31"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#80cdb4"/><stop offset="1" stop-color="#e3ecc5"/></linearGradient>
+  <linearGradient id="ground" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#53a36e"/><stop offset="1" stop-color="#1e5946"/></linearGradient>
+  <linearGradient id="shine" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff" stop-opacity=".58"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <clipPath id="mask"><rect x="9" y="8" width="62" height="61" rx="15"/></clipPath>
+ </defs>
+ <rect x="4" y="8" width="72" height="70" rx="20" fill="#18382c" opacity=".3"/>
+ <rect x="4" y="3" width="72" height="72" rx="20" fill="url(#glass)" stroke="#a9edce" stroke-width="1.5"/>
+ <g clip-path="url(#mask)">
+  <rect x="9" y="8" width="62" height="61" fill="url(#sky)"/>
+  <circle cx="56" cy="24" r="8" fill="#ffedab" opacity=".9"/>
+  <path d="M4 48q13-13 25-12 9 1 18 8 12-17 29-11v39H4Z" fill="#549a67"/>
+  <path d="M4 58q13-13 32-9 10 2 18 0 13-8 23-6v40H4Z" fill="url(#ground)"/>
+  <path d="M30 69c4-8 16-12 16-16 0-2-4-4-1-7 2 5 9 4 9 8 0 5-7 9-7 15Z" fill="#d6cda0"/>
+  <path d="M24 52V34m34 16V36" stroke="#efdcba" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M16 38c-5-4 1-9 4-7 0-6 8-11 12-3 6-2 10 6 6 10-1 6-10 7-13 3-4 4-8 1-9-3ZM53 37c-3-3 0-7 4-7 1-5 8-4 9 1 5 2 3 8-2 8-3 4-10 2-11-2Z" fill="#247354" stroke="#e1f7c4" stroke-opacity=".8" stroke-width="1.4"/>
+  <g fill="#f4d092"><circle cx="16" cy="58" r="1.7"/><circle cx="21" cy="61" r="1.35"/><circle cx="61" cy="58" r="1.5"/><circle cx="65" cy="55" r="1.25"/></g>
+  <path d="M8 16 22 7h51v12c-17-8-26-5-40 0C23 22 17 21 8 24Z" fill="url(#shine)"/>
+ </g>
+ <rect x="8.5" y="7.5" width="63" height="62" rx="15" stroke="#f2fff6" stroke-opacity=".55"/>
+ <path d="M12 28c-1-10 2-15 12-16h8" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+ <path d="M53 70c11 0 17-5 17-15" stroke="#84d9ae" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+</svg>

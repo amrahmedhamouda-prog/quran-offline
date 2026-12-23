@@ -1,0 +1,12 @@
+runtime/
+build/
+*.apk
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+local.properties
+signing.properties
+.env
+__pycache__/

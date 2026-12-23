@@ -1,0 +1,42 @@
+[
+  {
+    "pkg": "@capacitor/app",
+    "classpath": "com.capacitorjs.plugins.app.AppPlugin"
+  },
+  {
+    "pkg": "@capacitor/haptics",
+    "classpath": "com.capacitorjs.plugins.haptics.HapticsPlugin"
+  },
+  {
+    "pkg": "mushafi-reader",
+    "classpath": "com.quranoffline.preview.AyahSharePlugin"
+  },
+  {
+    "pkg": "mushafi-prayer",
+    "classpath": "com.quranoffline.preview.MushafiPrayer"
+  },
+  {
+    "pkg": "mushafi-adhan",
+    "classpath": "com.quranoffline.preview.MushafiAdhan"
+  },
+  {
+    "pkg": "mushafi-editions",
+    "classpath": "com.quranoffline.preview.MushafiEditions"
+  },
+  {
+    "pkg": "mushafi-daily-message",
+    "classpath": "com.quranoffline.preview.MushafiDailyReminder"
+  },
+  {
+    "pkg": "mushafi-sleep-and-image",
+    "classpath": "com.quranoffline.preview.MushafiTools"
+  },
+  {
+    "pkg": "mushafi-worship",
+    "classpath": "com.quranoffline.preview.MushafiWorship"
+  },
+  {
+    "pkg": "mushafi-reader-chrome",
+    "classpath": "com.quranoffline.preview.MushafiReaderChrome"
+  }
+]
