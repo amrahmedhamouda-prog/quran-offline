@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="quran-app-shell" content="1">
-<meta name="quran-app-release" content="34">
+<meta name="quran-app-release" content="35">
 <!--
   Tanzil Quran Text
   Copyright (C) 2007-2021 Tanzil Project
@@ -733,7 +733,7 @@ body.madina-tools-collapsed .madina-horizontal .madina-reading-page.madina-paper
 [data-hesham-offline] [hidden]{display:none!important}
 [data-hesham-offline] .plrow>div:nth-child(2)>span:not([hidden]){display:block}
 </style>
-<link rel="stylesheet" href="language-assets/locale.css"><script src="language-assets/config.js"></script><script src="language-assets/runtime.js"></script><link rel="stylesheet" href="pilgrimage-duas.css"></head>
+<link rel="stylesheet" href="language-assets/locale.css"><script src="language-assets/config.js"></script><script src="language-assets/runtime.js"></script><link rel="stylesheet" href="pilgrimage-duas.css"><link rel="stylesheet" href="portable.css"><link rel="stylesheet" href="khatma/style.css"><link rel="stylesheet" href="daily/style.css"><script src="portable.js"></script><script src="khatma/engine.js"></script><script src="khatma/storage.js"></script><script src="khatma/ui.js"></script></head>
 <body>
 <header class="top"><div class="top-inner"><span class="app-mark"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a8 8 0 0 0-9-2v14a8 8 0 0 1 9 2 8 8 0 0 1 9-2V5a8 8 0 0 0-9 2Zm0 0v14"/></svg></span><div><h1>مصحفي</h1><p>المصحف والتلاوات</p></div><span class="offline-chip" id="offline-chip" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.7-4.8"/></svg> النص جاهز بدون نت</span></div></header>
 <template id="additional-font-licenses"><h3>KFGQPC Hafs v3</h3><p><a href="https://qurancomplex.gov.sa/fonts/hafs" target="_blank" rel="noopener noreferrer">المصدر: مجمع الملك فهد لطباعة المصحف الشريف</a></p><pre lang="en" dir="ltr">The digitally signed machine readable Typeface(Font) licensed to you is copyrighted, (2010), King Fahd Glorious Quran Printing Complex.
@@ -1394,16 +1394,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </dialog>
 
-<nav class="tabbar" aria-label="أقسام التطبيق">
-<button type="button" data-tab="home" class="on" aria-current="page"><span class="e"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a8 8 0 0 0-9-2v14a8 8 0 0 1 9 2 8 8 0 0 1 9-2V5a8 8 0 0 0-9 2Zm0 0v14"/></svg></span>المصحف</button>
-<button type="button" data-tab="tafsir"><span class="e"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h4v16H3zM7 4h4v16H7zM13 5l4-1 4 15-4 1zM3 8h8M3 16h8m11-1-4 1m1-8-4 1"/></svg></span>التفسير</button>
-<button type="button" data-tab="index"><span class="e"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1 0-4h11M5 17V6a2 2 0 0 1 2-2m2 5h5"/></svg></span>الفهرس</button>
-<button type="button" data-tab="listen"><span class="e"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-5Z"/></svg></span>الاستماع</button>
-<button type="button" data-tab="adhkar" aria-label="الأذكار والأدعية"><span class="e"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 10h8m-8 4h5"/></svg></span>الأذكار</button>
-<button type="button" data-tab="dls"><span class="e"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg></span>التنزيلات</button>
-<button type="button" data-tab="memorize" aria-haspopup="dialog" aria-controls="memorize-sheet" aria-expanded="false"><span class="e"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a5 5 0 0 1 5-5h10m-3-3 3 3-3 3M20 14a5 5 0 0 1-5 5H5m3-3-3 3 3 3M10 9h4v6l-2-1.5-2 1.5z"/></svg></span>احفظ معي</button>
-<button type="button" data-tab="prefs"><span class="e"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7m4 0h5M4 12h3m4 0h9M4 18h10m4 0h2"/><circle cx="13" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></span>الإعدادات</button>
-</nav>
+<nav class="tabbar" aria-label="أقسام التطبيق"></nav>
 <aside id="reader-auto-dock" aria-label="التمرير التلقائي" hidden>
   <div id="reader-auto-speeds" role="group" aria-label="اختار سرعة التمرير" hidden>
     <button type="button" data-reader-speed="1" aria-label="سرعة بطيئة">بطيء</button>
@@ -2307,6 +2298,9 @@ let renderEpoch=0;
 async function render(){
   const seq=++renderEpoch, route=cur;let html='';
   if(route.tab==='home')html=route.mushafIndex?viewMadinaIndex():viewHome();
+  else if(route.tab==='launcher'||route.tab==='quran')html=p82view(route.tab);
+  else if(route.tab==='khatma'||route.tab==='khatma-read')html=await MushafiKhatmaUI.view(route.tab);
+  else if(route.tab==='daily')html=await p82Daily.view();
   else if(route.tab==='listen')html=route.reciter?await viewReciter(route.reciter):viewListen();
   else if(route.tab==='dls')html=await viewDls();
   else if(route.tab==='adhkar'){refreshAdhDay();html=viewAdhkar();if(adhMode!=='tasbih')void adhPack().catch(()=>{});}
@@ -2319,16 +2313,20 @@ async function render(){
   stopMadinaStack();
   document.body.classList.toggle('madina-index-page',!!route.mushafIndex);document.body.classList.toggle('madina-reading-body',route.tab==='mushaf'&&!route.mushafMem);
   $('#view').innerHTML=html;
-  if(route.tab==='adhkar'&&adhMode==='hub')MushafiLanguageStage.hub($('#mshf-web-adh-breadcrumb'));
+  if(route.tab==='adhkar'&&adhMode==='hub'){const breadcrumb=$('#mshf-web-adh-breadcrumb');const back=breadcrumb?.querySelector('button');if(back)back.onclick=()=>go('launcher');MushafiLanguageStage.hub(breadcrumb);}
   if(route.tab==='adhkar'&&adhMode==='tawaf')MushafiLanguageStage.webPilgrimage($('#view .pil-page'),adhTally.tawaf,ADH_TRACKS,adhCountLabel);
   if(route.tab==='prefs'){MushafiLanguageStage.prefs($('#view'),false);$('#app-sources')?.insertAdjacentHTML('beforeend',MushafiLanguageStage.credits());}
   if(route.tab==='translation')MushafiLanguageStage.quranMount(DATA);
   if(route.tab!=='translation')MushafiLanguageStage.quranClose();
   MushafiLanguageStage.paintUI(document.body,false);
-  document.querySelectorAll('.tabbar button').forEach(b=>{const selected=route.mushafIndex?b.dataset.tab==='index':(b.dataset.tab===route.tab||(route.tab==='fonts'&&b.dataset.tab==='prefs')||((route.tab==='reader'||route.tab==='mushaf')&&b.dataset.tab==='home'));b.classList.toggle('on',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  const p82bar=document.querySelector('.tabbar'), p82markup=p82navHTML(route.tab);
+  if(p82bar.dataset.markup!==p82markup){p82bar.innerHTML=p82markup;p82bar.dataset.markup=p82markup;}
+  p82bar.setAttribute('aria-label',mlaunchT('أقسام التطبيق','App sections'));
+  if(route.tab==='khatma'||route.tab==='khatma-read')MushafiKhatmaUI.painted(route.tab);
+  if(route.tab==='daily')p82Daily.painted();
   paintAutoScroll();trackScroll();showBar();refreshMarks();if(route.tab==='mushaf'){if(route.mushafMem)void paintMadinah(route);else openMadinaStack(route);}
 }
-function go(t){if(cur.tab===t&&!cur.reciter)return;resetAutoScroll();flushReaderPosition();if(cur.tab==='adhkar'&&t!=='adhkar')adhStop();restoringReader=false;cur={tab:t,surah:null,reciter:null,sub:cur.sub};navRecord();window.scrollTo({top:0,behavior:'instant'});render();}
+function go(t,khRef=null,_unused=null,khPlan=null){if(cur.tab===t&&!cur.reciter)return;if(cur.tab==='khatma-read')void MushafiKhatmaUI.flush();resetAutoScroll();flushReaderPosition();if(cur.tab==='adhkar'&&t!=='adhkar')adhStop();restoringReader=false;cur={tab:t,khRef,khPlan,surah:null,reciter:null,sub:cur.sub};navRecord();window.scrollTo({top:0,behavior:'instant'});render();}
 const TAFSIR_FILE='tafsir-muyassar-v1.0.1.json';
 const TAFSIR_BASE='https://quranenc.com/ar/browse/arabic_moyassar';
 let tafsirData,tafsirEpoch=0,tafsirReturnFocus=null;
@@ -3335,9 +3333,10 @@ for(const el of [tpFrom,tpTo])el.addEventListener('change',()=>{
 tp.addEventListener('close',()=>{++tpEpoch;tpState=null;if(tpFocus?.isConnected)tpFocus.focus({preventScroll:true});tpFocus=null;});
 window.addEventListener('popstate',()=>{if(tp.open)tp.close();});
 
-const NAV_TABS=['home','reader','mushaf','listen','adhkar','dls','fonts','prefs','translation'];
+const NAV_TABS=['home','reader','mushaf','listen','adhkar','dls','fonts','prefs','translation','launcher','quran','khatma','khatma-read','daily'];
 const NAV_WEB_ARCHIVE=() => typeof HARAM_ARCHIVE!=='undefined';
 function routeHash(v){
+  if(v.tab==='khatma-read')return '#khatma-read/'+(v.khPlan?v.khPlan+'/':'')+v.khRef;
   if(v.tab==='mushaf')return (v.mushafMem?'#memorize/':'#mushaf/')+v.mushafPage;
   if(v.tab==='home'&&v.mushafIndex)return '#mushaf-index';
   if(v.tab==='reader')return '#reader/'+v.surah+(v.tafsir?'/tafsir/'+v.tafsir:'');
@@ -3351,16 +3350,20 @@ function parseHash(){
   if(location.hash==='#mushaf-index')return normalizeNav({tab:'home',mushafIndex:true,scroll:0,depth:0});
   if(location.hash==='#index'||location.hash==='#home')return normalizeNav({tab:'home',scroll:0,depth:0});
   const [tab,a,b,c,d]=location.hash.slice(1).split('/');
+  if(tab==='khatma-read'){const id=/^p[1-9][0-9]{0,8}$/.test(a||'')?a:null,ref=id?b:a;return normalizeNav({tab,khPlan:id,khRef:/^\d{1,4}$/.test(ref||'')?Number(ref):null,depth:0});}
   const hasTafsir=b==='tafsir'||c==='tafsir';
   return normalizeNav({tab:tab==='reciter'?'listen':tab==='memorize'?'mushaf':tab,mushafMem:tab==='memorize',reciter:tab==='reciter'?a:null,sub:tab==='reciter'?b:tab==='listen'?a:cur.sub,surah:+a,page:+b||0,tafsir:hasTafsir?Number(b==='tafsir'?c:d):0,adhMode:a,mushafPage:(tab==='mushaf'||tab==='memorize')?+a:null,year:tab==='listen'?+b:null,scroll:0,depth:0});
 }
 function normalizeNav(raw){
   let tab=NAV_TABS.includes(raw.tab)?raw.tab:'home';
+  const khRef=tab==='khatma-read'&&Number.isInteger(raw.khRef)&&raw.khRef>=0&&raw.khRef<6236?raw.khRef:null;
+  const khPlan=tab==='khatma-read'&&/^p[1-9][0-9]{0,8}$/.test(raw.khPlan||'')?raw.khPlan:null;
+  if(tab==='khatma-read'&&khRef===null)tab='khatma';
   const surah=tab==='reader'&&validSurah(Number(raw.surah))?Number(raw.surah):0;
   if(tab==='reader'&&!surah)tab='home';
   const legacyAyah=surah?(validLast({s:surah,a:raw.legacyAyah})?.a||legacyPageAyah(surah,Number(raw.page))):0;
   const tafsir=surah&&Number.isInteger(raw.tafsir)&&raw.tafsir>0&&raw.tafsir<=DATA.verses[surah-1].length?raw.tafsir:0;
-  return {tab,surah:surah||null,legacyAyah,tafsir,mushafPage:tab==='mushaf'?(validMadinahPage(raw.mushafPage)||1):null,mushafRatio:tab==='mushaf'?madinaClampRatio(raw.mushafRatio):0,mushafMem:tab==='mushaf'&&raw.mushafMem===true,mushafIndex:tab==='home'&&raw.mushafIndex===true,indexMode:Object.hasOwn(MADINA_INDEX_LABELS,raw.indexMode)?raw.indexMode:'surah',
+  return {tab,khRef,khPlan,surah:surah||null,legacyAyah,tafsir,mushafPage:tab==='mushaf'?(validMadinahPage(raw.mushafPage)||1):null,mushafRatio:tab==='mushaf'?madinaClampRatio(raw.mushafRatio):0,mushafMem:tab==='mushaf'&&raw.mushafMem===true,mushafIndex:tab==='home'&&raw.mushafIndex===true,indexMode:Object.hasOwn(MADINA_INDEX_LABELS,raw.indexMode)?raw.indexMode:'surah',
     reciter:tab==='listen'&&validReciter(raw.reciter)?raw.reciter:null,sub:validSub(raw.sub||cur.sub),
     adhMode:Object.hasOwn(ADH_MODES,raw.adhMode)?raw.adhMode:'hub',
     year:tab==='listen'&&raw.sub==='ramadan'&&NAV_WEB_ARCHIVE()&&Object.hasOwn(HARAM_ARCHIVE,raw.year)?+raw.year:null,
@@ -3385,7 +3388,9 @@ async function navRestore(raw){
   resetAutoScroll();flushReaderPosition();
   if(cur.tab==='adhkar'&&(v.tab!=='adhkar'||adhMode!==v.adhMode))adhStop();
   restoringReader=v.tab==='reader';
-  const route={tab:v.tab,surah:v.surah,reciter:v.reciter,sub:v.sub,mushafPage:v.mushafPage,mushafMem:v.mushafMem,mushafRatio:v.mushafRatio,mushafIndex:v.mushafIndex,indexMode:v.indexMode};cur=route;adhMode=v.adhMode;
+  if(cur.tab==='khatma-read')await MushafiKhatmaUI.flush();
+  if(turn!==navEpoch)return;
+  const route={tab:v.tab,khRef:v.khRef,khPlan:v.khPlan,surah:v.surah,reciter:v.reciter,sub:v.sub,mushafPage:v.mushafPage,mushafMem:v.mushafMem,mushafRatio:v.mushafRatio,mushafIndex:v.mushafIndex,indexMode:v.indexMode};cur=route;adhMode=v.adhMode;
   if(v.year&&NAV_WEB_ARCHIVE())haramYear=v.year;
   if(d.open&&!v.tafsir)d.close();
   await render();
@@ -3395,7 +3400,7 @@ async function navRestore(raw){
   if(v.tab==='reader'){
     const pos=v.legacyAyah?{a:v.legacyAyah}:savedReader(v.surah);
     if(!await restoreReader(route,pos)||turn!==navEpoch)return;
-  }else if(v.tab!=='mushaf'||v.mushafMem)window.scrollTo({top:v.scroll,behavior:'instant'});
+  }else if(v.tab!=='khatma-read'&&(v.tab!=='mushaf'||v.mushafMem))window.scrollTo({top:v.scroll,behavior:'instant'});
   if(v.tafsir)void openTafsir(v.surah,v.tafsir,false);
 }
 function initNavigation(){
