@@ -1,0 +1,16 @@
+.pil-page{max-inline-size:670px;margin-inline:auto;padding-block-end:30px;text-align:start}
+.pil-gr{margin-block-start:15px}.pil-gr h3{font-size:1rem;margin:0 4px 7px;color:var(--ink)}
+.pil-gr details{border:1px solid var(--line);border-radius:13px;background:var(--card);margin-block:0 7px;overflow:hidden}
+.pil-gr summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-block-size:48px;padding:9px 12px;line-height:1.5;color:var(--ink);font-weight:650;cursor:pointer;list-style:none}
+.pil-gr summary::-webkit-details-marker{display:none}.pil-gr summary:focus-visible{outline-offset:-3px}
+.pil-gr summary svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:var(--accent);stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.pil-gr details[open] summary svg{transform:rotate(180deg)}
+.pil-body{border-block-start:1px solid var(--line);padding:11px 13px;color:var(--ink);font-size:clamp(17px,4.6vw,21px);line-height:1.85;font-weight:500}
+.pil-body p{margin:0 0 9px}.pil-body p:last-child{margin:0}.pil-body .pil-note{background:var(--accent-soft);border-radius:9px;padding:7px 9px;color:var(--ink);font-size:.78rem;line-height:1.65}
+.pil-shortcuts{display:flex;gap:6px;flex-wrap:wrap;margin-block:12px}.pil-shortcuts button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 10px;border-radius:10px;font-size:.78rem;font-weight:650}
+.pil-gr h3{scroll-margin-top:14px}.pil-gr h4{margin:10px 5px 6px;color:var(--ink);font-size:.88rem}.pil-optional{border-block-start:1px solid var(--line);margin-block:13px 19px}
+.pil-optional>.pil-guide{font-size:.79rem;line-height:1.6;padding:3px 5px 6px;color:var(--muted)}
+.pil-body .pil-guide,.pil-example h5{font-size:.8rem;line-height:1.55;color:var(--muted);margin:0 0 5px}
+.pil-example+.pil-example{border-block-start:1px solid var(--line);margin-block-start:10px;padding-block-start:8px}
+.pil-body .pil-fragment{color:var(--accent);margin-block-end:8px}
+.pil-example>p.pil-quran{font-family:AmiriQuran,serif;font-size:1.26em;line-height:1.75}

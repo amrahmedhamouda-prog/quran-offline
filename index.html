@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="quran-app-shell" content="1">
-<meta name="quran-app-release" content="33">
+<meta name="quran-app-release" content="34">
 <!--
   Tanzil Quran Text
   Copyright (C) 2007-2021 Tanzil Project
@@ -733,7 +733,7 @@ body.madina-tools-collapsed .madina-horizontal .madina-reading-page.madina-paper
 [data-hesham-offline] [hidden]{display:none!important}
 [data-hesham-offline] .plrow>div:nth-child(2)>span:not([hidden]){display:block}
 </style>
-</head>
+<link rel="stylesheet" href="language-assets/locale.css"><script src="language-assets/config.js"></script><script src="language-assets/runtime.js"></script><link rel="stylesheet" href="pilgrimage-duas.css"></head>
 <body>
 <header class="top"><div class="top-inner"><span class="app-mark"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a8 8 0 0 0-9-2v14a8 8 0 0 1 9 2 8 8 0 0 1 9-2V5a8 8 0 0 0-9 2Zm0 0v14"/></svg></span><div><h1>مصحفي</h1><p>المصحف والتلاوات</p></div><span class="offline-chip" id="offline-chip" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.7-4.8"/></svg> النص جاهز بدون نت</span></div></header>
 <template id="additional-font-licenses"><h3>KFGQPC Hafs v3</h3><p><a href="https://qurancomplex.gov.sa/fonts/hafs" target="_blank" rel="noopener noreferrer">المصدر: مجمع الملك فهد لطباعة المصحف الشريف</a></p><pre lang="en" dir="ltr">The digitally signed machine readable Typeface(Font) licensed to you is copyrighted, (2010), King Fahd Glorious Quran Printing Complex.
@@ -1723,6 +1723,7 @@ function viewHome(){
   </ol></details>`;
   let h=`<section class="index-hero" aria-label="القراءة"><span class="screen-kicker">القرآن الكريم</span><h2>المصحف</h2><p>${classic?'اختار سورة وافتحها في صفحات مصحف المدينة.':'فهرس السور للقراءة بالخطوط. صفحات مصحف المدينة هي العرض الأساسي.'}</p>`;
   if(!classic)h+=`<button type="button" class="madina-entry" id="open-madinah" onclick="resumeMadinah()"><span><strong>القراءة بالصور</strong><small>صفحات مصحف المدينة · كمّل من صفحة ${ard(madinahBookmarks())}</small></span><span aria-hidden="true" class="madina-enter-icon">←</span></button>`;
+  h+=`<button type="button" id="open-translated-mushaf" onclick="go('translation')">المصحف المترجم</button>`;
   const next=classic?`<b>كمّل القراءة</b><span>من صفحة ${ard(madinahBookmarks())}</span>`:last?`<b>كمّل ${madinaName(last.s)}</b><span>من الآية ${ard(last.a)}</span>`:'<b>ابدأ القراءة بالخطوط</b>';
   h+=`<button type="button" class="continue" onclick="${classic?`resumeMadinah()`:`openSurah(${last?last.s:1},${last?last.a:1})`}"><span class="ic"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a8 8 0 0 0-9-2v14a8 8 0 0 1 9 2 8 8 0 0 1 9-2V5a8 8 0 0 0-9 2Zm0 0v14"/></svg></span><span>${next}</span></button></section>`;
   h+=`<div class="section-line"><h2>فهرس السور</h2><span id="surah-result-count" role="status">${ard(DATA.surahs.length)} سورة</span></div>`+searchWrap(`<input class="search" id="srch" type="search" aria-label="ابحث عن سورة" placeholder="ابحث عن سورة…" oninput="filterSurahs(this.value)">`,true)+`<p class="empty card" id="surah-empty" role="status" hidden>مفيش سورة مطابقة للبحث.</p><div class="card" id="slist">`;
@@ -2031,12 +2032,12 @@ const ADH_MEANINGS={
   'visit':'سؤال الله العظيم ربّ العرش العظيم أن يشفي المريض.',
   'prayer':'اعتراف بظلم النفس، وسؤال الله وحده أن يغفر الذنوب ويرحم الداعي.'
 };
-const ADH_MODES={morning:'أذكار الصباح',evening:'أذكار المساء',hisn:'حصن المسلم',tasbih:'السُّبحة',duas:'أدعية النبي ﷺ'};
+const ADH_MODES={hub:'الأقسام',morning:'أذكار الصباح',evening:'أذكار المساء',hisn:'حصن المسلم',tasbih:'السُّبحة',duas:'أدعية النبي ﷺ'};
 const ADH_DATA_CREDIT="<span lang=\"en\" dir=\"ltr\">OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.</span> <a href=\"https://opendua.org/licence/data\" target=\"_blank\" rel=\"noopener noreferrer\">ترخيص البيانات</a>";
 const ADH_AUDIO_CREDIT=`<a href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Recitation by Muhammad Jumah for OpenDua</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">CC BY 4.0</a>`;
 const adhPlayer=new Audio();
 adhPlayer.preload='none';
-let adhMode='morning',adhAsset,adhURL,adhPlaying,adhTicket=0;
+let adhMode='hub',adhAsset,adhURL,adhPlaying,adhTicket=0;
 // Morning and evening counters belong to the device's local calendar day.
 const adhTally={morning:{},evening:{},duas:{}};
 const adhCounterDay=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');};
@@ -2065,7 +2066,7 @@ function refreshAdhDay(paint=false){
 setInterval(()=>{if(!document.hidden)refreshAdhDay(true);},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAdhDay(true);});
 function adhValue(key,max){
-  const n=adhTally[adhMode][key];
+  const n=adhTally[key==='daily-istighfar'?'morning':adhMode]?.[key];
   return Number.isSafeInteger(n)&&n>=0?Math.min(n,max||Number.MAX_SAFE_INTEGER):0;
 }
 const adhCountLabel=(n,max)=>max?(n===max?`تمّ ${ard(n)} من ${ard(max)}`:`${ard(n)} من ${ard(max)}`):ard(n);
@@ -2082,7 +2083,8 @@ function adhPack(){
   return adhAsset||(adhAsset=fetch('adhkar-audio-v3.bin').then(r=>{if(!r.ok)throw Error('adhkar audio');return r.arrayBuffer()}).catch(error=>{adhAsset=null;throw error}));
 }
 function adhCard(id){
-  const item=ADH_DATA.entries[id];
+  const item=MushafiLanguageStage.cardItem(adhMode,id,ADH_DATA.entries[id]);
+  const showAudio=!!ADH_TRACKS[id]&&MushafiLanguageStage.cardAudioAllowed(adhMode,id,item);
   const meaning=item.meaning||ADH_MEANINGS[id];
   const displayed=item.quranRange?DATA.verses[item.quranRange[0]-1].slice(item.quranRange[1]-1,item.quranRange[2]).join('<br>'):item.quranVerse?`${item.preface}<br>${DATA.verses[item.quranVerse[0]-1][item.quranVerse[1]-1]}`:item.text;
   const daily=adhMode!=='duas';
@@ -2101,21 +2103,21 @@ function adhCard(id){
   };
   return `<article class="card adh-card" aria-labelledby="adh-title-${id}" data-adh-card="${id}">
     <div class="adh-heading"><${daily?'h3':'h4'} id="adh-title-${id}">${item.title}</${daily?'h3':'h4'}>${item.quantity&&!isQuran?`<span class="adh-count">× <bdi>${ard(item.quantity)}</bdi></span>`:''}</div>
-    ${item.scope?`<p class="adh-status adh-scope-note">${item.scope}</p>`:''}
-    <div class="adh-actions">${ADH_TRACKS[id]?`<button type="button" data-adh-play="${id}" aria-labelledby="adh-play-label-${id} adh-title-${id}"><span id="adh-play-label-${id}">▶ استمع</span></button>`:''}</div>
+    ${item.scope&&!['morning','evening'].includes(adhMode)?`<p class="adh-status adh-scope-note">${item.scope}</p>`:''}
+    <div class="adh-actions">${showAudio?`<button type="button" data-adh-play="${id}" aria-labelledby="adh-play-label-${id} adh-title-${id}"><span id="adh-play-label-${id}">▶ استمع</span></button>`:''}</div>
     <p class="adh-status" role="status" data-adh-status></p>
-    ${isQuran?item.text.map(qtext).join(''):`<p class="adh-text${daily?'':' adh-text-dua'}">${displayed}</p>${daily||item.quantity?adhCounter(id,item.title,'dua',item.quantity):''}`}
+    ${isQuran?item.text.map(qtext).join(''):`<p class="adh-text${daily?'':' adh-text-dua'}">${displayed}</p>${MushafiLanguageStage.cardExtra(adhMode,id)}${daily||item.quantity?adhCounter(id,item.title,'dua',item.quantity):''}`}
     ${daily?'<details class="adh-references adh-extra"><summary><span class="adh-open-label">عرض المعنى</span><span class="adh-close-label">إخفاء المعنى</span></summary>':''}
     <div class="adh-context"><b>المعنى</b><p>${meaning||item.detail}</p>${meaning&&item.detail&&item.mode==='context'?`<p class="adh-status">${item.detail}</p>`:''}</div>
     ${item.mode==='merit'?`<div class="adh-context adh-merit"><b>الفضل الوارد</b><p>${item.detail}</p></div>`:''}
-    ${!ADH_TRACKS[id]?'<p class="adh-status">النص متاح للقراءة، ولا يوجد تسجيل مطابق لهذا اللفظ هنا بعد.</p>':''}
+    ${!showAudio&&!['morning','evening'].includes(adhMode)?'<p class="adh-status">النص متاح للقراءة، ولا يوجد تسجيل مطابق لهذا اللفظ هنا بعد.</p>':''}
     ${daily?'</details>':''}
   </article>`;
 }
 function calcAdhProgress(){
   const ids=ADH_DATA[adhMode]||[];
   const done=ids.filter(id=>{
-    const item=ADH_DATA.entries[id], floor=item.quantity||1;
+    const item=MushafiLanguageStage.cardItem(adhMode,id,ADH_DATA.entries[id]), floor=item.quantity||1;
     return Array.isArray(item.text)?item.text.every(s=>adhValue(`${id}-s${s}`,floor)>=floor):adhValue(id,floor)>=floor;
   }).length;
   return {done,total:ids.length};
@@ -2167,8 +2169,7 @@ const MSHF_HISN_EDITION=[[0,0,"صفحة العنوان","Title page",[[1,[[0,"ح
 
 const mshfHisnLegacy=[['morning','أذكار الصباح','Morning adhkar'],['evening','أذكار المساء','Evening adhkar'],['duas','أدعية النبي ﷺ','Prophetic supplications']];
 const mshfHisnCross={27:['morning','evening']};
-let webHisnLang=store.get('hisn-reader-language','ar')==='en'?'en':'ar';
-const mshfTileEnglish=(a,b)=>webHisnLang==='en'?b:a;
+const mshfTileEnglish=(a,b)=>MushafiLanguageStage.uiChoice()==='en'?b:a;
 const mshfEscape=x=>escHTML(x);
 const mshfHisnOpen=new Set();let mshfHisnQuery='',mshfHisnCardsOpen=false;
 const mshfHisnOpenLinks=(modes)=>modes.map(mode=>{
@@ -2177,21 +2178,21 @@ const mshfHisnOpenLinks=(modes)=>modes.map(mode=>{
 }).join('');
 const mshfHisnIndexNorm=s=>s.normalize('NFKD').replace(/[\p{M}\u0640]/gu,'').replace(/[أإآٱ]/gu,'ا').replace(/ى/gu,'ي').replace(/ة/gu,'ه').replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776)).toLowerCase().trim();
 const mshfHisnIndex=[...MSHF_HISN_EDITION].map(c=>mshfHisnIndexNorm(c[2]+' '+c[3]));
-const mshfHisnHits=(i,q)=>/^\d+$/.test(q)?String(MSHF_HISN_EDITION[i][1])===q:mshfHisnIndex[i].includes(q);
+const mshfHisnHits=(i,q)=>/^\d+$/.test(q)?String(MSHF_HISN_EDITION[i][1])===q:(mshfHisnIndex[i]+' '+mshfHisnIndexNorm(MushafiLanguageStage.group(MSHF_HISN_EDITION[i][0],'heading')[0]||'')).includes(q);
 const mshfHisnSource=(gid,lx)=>`<a href="https://islamenc.com/${lx('ar','en')}/books/24${gid?'#group-'+gid:''}" target="_blank" rel="noopener noreferrer">${lx('موسوعة المحتوى الإسلامي (islamenc.com)','Islamic Encyclopedia (islamenc.com)')}</a>`;
 function mshfHisnBody(row){
- const [gid,number,ar,en,groups]=row,lx=mshfTileEnglish,english=webHisnLang==='en',e=mshfEscape,cross=mshfHisnCross[number]||[];
- const texts=groups.map(([g,items,notes])=>`<div class="hisn-paragraph" data-hisn-paragraph="${g}"><p lang="ar" dir="rtl" class="hisn-ar">${items.map(([k,text])=>`<span class="hisn-type-${k}">${e(text)}</span>`).join(' ')}</p>${english?`<p lang="en" dir="ltr" class="hisn-en">${items.map(([k,a,text])=>`<span>${e(text)}</span>`).join(' ')}</p>`:''}${notes.length?`<details class="hisn-notes"><summary>${lx('الحواشي','Source notes')}</summary>${notes.map(([a,t])=>`<p lang="ar" dir="rtl">${e(a)}</p>${english?`<p lang="en" dir="ltr">${e(t)}</p>`:''}`).join('')}</details>`:''}</div>`).join('');
- return `<div class="hisn-content">${cross.length?`<aside class="hisn-related"><p>${lx('بطاقات التطبيق المرتبطة · بالعدّادات الحالية','Related app cards · with the existing counters')}</p>${mshfHisnOpenLinks(cross)}</aside>`:''}${texts}</div>`;
+ const [gid,number,ar,en,groups]=row,lx=mshfTileEnglish,e=mshfEscape,L=MushafiLanguageStage;
+ const texts=groups.map(([g,items,notes])=>`<div class="hisn-paragraph" data-hisn-paragraph="${g}"><p lang="ar" dir="rtl" class="hisn-ar" translate="no">${items.map(([k,a])=>`<span class="hisn-type-${k}">${e(a)}</span>`).join(' ')}</p>${L.group(g,'p').map(t=>L.para(t,'hisn-official-text')).join('')}${notes.length?`<details class="hisn-notes"><summary>${lx('الحواشي','Footnotes')}</summary>${notes.map(([a],i)=>`<p lang="ar" dir="rtl" translate="no">${e(a)}</p>${L.para(L.group(g,'footnote')[i],'hisn-official-note')}`).join('')}</details>`:''}</div>`).join('');
+ return `<div class="hisn-content">${texts}</div>`;
 }
 function mshfHisnPage(lx){
- const e=mshfEscape,en=webHisnLang==='en';
- const label=lx('ابحث في عناوين الأبواب أو برقم الباب','Search titles or chapter numbers'); const normal=mshfHisnIndexNorm(mshfHisnQuery);const present=mshfHisnIndex.filter((s,i)=>mshfHisnHits(i,normal)).length;
+ const e=mshfEscape,L=MushafiLanguageStage, count=q=>MSHF_HISN_EDITION.filter((_,i)=>mshfHisnHits(i,q)).length;
+ const label=lx('ابحث في عناوين الأبواب أو برقم الباب','Search titles or chapter numbers');const normal=mshfHisnIndexNorm(mshfHisnQuery),present=count(normal);
  const rows=MSHF_HISN_EDITION.map((c,i)=>{
-  const [gid,n,a,b]=c,o=mshfHisnOpen.has(gid),v=en?b:a;
-  return `<details class="hisn-chapter" data-hisn-chapter="${gid}" data-hisn-number="${n}"${o?' open':''}${mshfHisnHits(i,normal)?'':' hidden'}><summary><span class="hisn-n"${n?'':' aria-hidden="true"'}>${n?lx(ard(n),n):'·'}</span><span lang="${en?'en':'ar'}">${e(n?v.replace(/^\d+\.\s*/, ''):v)}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div data-hisn-content>${o?mshfHisnBody(c):''}</div></details>`;
+  const [gid,n,a]=c,o=mshfHisnOpen.has(gid),translated=L.group(gid,'heading')[0],v=translated||a;
+  return `<details class="hisn-chapter" data-hisn-chapter="${gid}" data-hisn-number="${n}"${o?' open':''}${mshfHisnHits(i,normal)?'':' hidden'}><summary><span class="hisn-n"${n?'':' aria-hidden="true"'}>${n?lx(ard(n),n):'·'}</span><bdi translate="no" lang="${translated?L.hisnChoice():'ar'}">${e(n?v.replace(/^\d+\.\s*/, ''):v)}</bdi></summary><div data-hisn-content>${o?mshfHisnBody(c):''}</div></details>`;
  }).join('');
- return `<section id="hisn-page" dir="${en?'ltr':'rtl'}" lang="${en?'en':'ar'}" aria-labelledby="adh-category-title"><header class="adh-category-head hisn-head"><h2 id="adh-category-title" tabindex="-1">${lx('حصن المسلم','Hisn al-Muslim')}</h2><p class="hisn-reader-credit">${mshfHisnSource(0,lx)}</p><div class="hisn-languages" role="group" aria-label="${lx('لغة نص الكتاب','Book language')}"><button type="button" data-hisn-language="ar" lang="ar" aria-pressed="${!en}">العربية</button><button type="button" data-hisn-language="en" lang="en" aria-pressed="${en}">English</button></div></header><details class="hisn-quick" data-hisn-quick${mshfHisnCardsOpen?' open':''}><summary>${lx('بطاقات الأذكار والدعاء في التطبيق','Adhkar cards in the app')}</summary><p>${lx('البطاقات السابقة هنا، مع العدّادات والتسجيلات المتاحة كما هي. نص الكتاب الكامل مرتب أدناه.','The existing cards keep their counters and available recordings. The complete book follows below in order.')}</p><div class="hisn-decks">${mshfHisnOpenLinks(mshfHisnLegacy.map(c=>c[0]))}</div></details><div class="hisn-index-head"><h3>${lx('فهرس الكتاب','Book contents')}</h3><span>${lx('١٣٢ بابًا','132 chapters')}</span></div><label for="hisn-search" class="hisn-search-label">${label}</label><input type="search" id="hisn-search" maxlength="120" enterkeyhint="search" value="${e(mshfHisnQuery)}" autocomplete="off" placeholder="${lx('مثلاً: الصباح أو ٢٧','Example: morning or 27')}"><p id="hisn-no-results" role="status"${present?' hidden':''}>${lx('لا توجد عناوين مطابقة.','No matching titles.')}</p><div class="hisn-chapters">${rows}</div></section>`;
+ return `<section id="hisn-page" aria-labelledby="adh-category-title"><header class="adh-category-head hisn-head"><h2 id="adh-category-title" tabindex="-1">${lx('حصن المسلم','Hisn al-Muslim')}</h2></header><div class="hisn-index-head"><h3>${lx('فهرس الكتاب','Book contents')}</h3><span>${lx('١٣٢ بابًا','132 chapters')}</span></div><label for="hisn-search" class="hisn-search-label">${label}</label><input type="search" id="hisn-search" maxlength="120" enterkeyhint="search" value="${e(mshfHisnQuery)}" autocomplete="off" placeholder="${lx('مثلاً: الصباح أو ٢٧','Example: morning or 27')}"><p id="hisn-no-results" role="status"${present?' hidden':''}>${lx('لا توجد عناوين مطابقة.','No matching titles.')}</p><div class="hisn-chapters">${rows}</div></section>`;
 }
 $('#view').addEventListener('input',ev=>{
  if(adhMode!=='hisn'||ev.target.id!=='hisn-search')return;
@@ -2209,13 +2210,15 @@ $('#view').addEventListener('toggle',ev=>{
 },true);
 
 function viewAdhkar(){
+  if(adhMode==='hub')return MushafiLanguageStage.webHub(ADH_MODES);
+  const webPort=MushafiLanguageStage.webExtra(adhMode,adhCard,ADH_MODES);if(webPort)return webPort;
   const labels=Object.entries(ADH_MODES).map(([key,label])=>`<button type="button" data-adh-mode="${key}" aria-pressed="${adhMode===key}">${label}</button>`).join('');
   if(adhMode==='hisn')return `<div class="adh-nav" role="group" aria-label="الأذكار والأدعية">${labels}</div>${mshfHisnPage(mshfTileEnglish)}`;
   if(adhMode==='tasbih')return `${pageTitle('السُّبحة',tasbihView==='tracked'?'تابع عدد المرات لكل ذكر.':tasbihView==='garden'?'شوف تقدمك في الأذكار.':'اضغط مرة لكل تسبيحة.')}<div class="adh-nav" role="group" aria-label="الأذكار والأدعية">${labels}</div>${tasbihInnerNav()}${tasbihView==='tracked'?viewTrackedDhikr():tasbihView==='garden'?viewDhikrGarden():viewTasbih()}`;
   const summary=adhMode==='duas'?'أدعية مأثورة مرتبة حسب الموضوع، مع معانيها وما ثبت في فضلها.':'تكرار كل سورة بيتحسب من العدّاد تحت اسمها.';
   const {done,total}=calcAdhProgress();
   const progress=adhMode==='duas'?'':`<section class="card adh-overall" aria-label="تقدّم الأذكار"><span id="adh-overall-value" role="status">أنجزت ${ard(done)} من ${ard(total)}</span><progress id="adh-overall-bar" max="${total}" value="${done}" aria-label="تقدّم الأذكار"></progress><span class="adh-overall-small">للأذكار من غير عدد محدد، بيتسجّل الإنجاز بعد أول ضغطة.</span></section>`;
-  const contents=adhMode==='duas'?ADH_DATA.groups.map(([topic,ids],i)=>`<section aria-labelledby="adh-group-${i}"><h3 class="adh-section-title" id="adh-group-${i}">${topic}</h3>${ids.map(adhCard).join('')}</section>`).join(''):ADH_DATA[adhMode].map(adhCard).join('');
+  const contents=adhMode==='duas'?ADH_DATA.groups.map(([topic,ids],i)=>`<section aria-labelledby="adh-group-${i}"><h3 class="adh-section-title" id="adh-group-${i}">${topic}</h3>${ids.map(adhCard).join('')}</section>`).join(''):ADH_DATA[adhMode].map((id,i,a)=>(MushafiLanguageStage.extras(adhMode,id)&&(!i||!MushafiLanguageStage.extras(adhMode,a[i-1]))?'<h3 class="adh-section-title">أذكار إضافية</h3>':'')+adhCard(id)).join('');
   return `${pageTitle(ADH_MODES[adhMode],summary)}<div class="adh-nav" role="group" aria-label="الأذكار والأدعية">${labels}</div>${progress}${contents}`;
 }
 function adhStatus(id,msg){const node=$(`[data-adh-card="${id}"] [data-adh-status]`);if(node)node.textContent=msg;}
@@ -2265,9 +2268,8 @@ $('#view').addEventListener('change',e=>{
 $('#view').addEventListener('click',e=>{
   if(cur.tab!=='adhkar')return;
   const btn=e.target.closest('button');if(!btn)return;
-  if(adhMode==='hisn'&&['ar','en'].includes(btn.dataset.hisnLanguage)){webHisnLang=btn.dataset.hisnLanguage;store.set('hisn-reader-language',webHisnLang);render();$(`[data-hisn-language="${webHisnLang}"]`)?.focus();return;}
-  const mode=btn.dataset.adhMode,id=btn.dataset.adhCount||btn.dataset.adhReset;
-  if(mode&&mode!==adhMode){adhStop();adhMode=mode;navRecord();render();window.scrollTo(0,0);$(`[data-adh-mode="${mode}"]`).focus({preventScroll:true});}
+  const mode=btn.dataset.adhMode||(btn.dataset.adhHub?'hub':null),id=btn.dataset.adhCount||btn.dataset.adhReset;
+  if(mode&&mode!==adhMode){adhStop();adhMode=mode;navRecord();render();window.scrollTo(0,0);$(`[data-adh-mode="${mode}"]`)?.focus({preventScroll:true});}
   else if(adhMode==='tasbih'){
     const updateTab=(data,value)=>{render();$(`[${data}="${value}"]`)?.focus({preventScroll:true});};
     if(['free','tracked','garden'].includes(btn.dataset.tasbihView)){tasbihView=btn.dataset.tasbihView;updateTab('data-tasbih-view',tasbihView);return;}
@@ -2290,14 +2292,14 @@ $('#view').addEventListener('click',e=>{
     refreshAdhDay(true);
     const box=btn.closest('.adh-counter'), count=box.querySelector('[data-adh-count]'), reset=box.querySelector('[data-adh-reset]');
     const max=Number(box.dataset.counterMax)||null;
-    const n=adhTally[adhMode][id]=btn===reset?0:Math.min(max||Number.MAX_SAFE_INTEGER,adhValue(id,max)+1);
+    const n=adhTally[id==='daily-istighfar'?'morning':adhMode][id]=btn===reset?0:Math.min(max||Number.MAX_SAFE_INTEGER,adhValue(id,max)+1);
     const done=max!==null&&n===max;
     saveAdhCounters();
     if(btn===count)pulseAdhCounter();
     box.querySelector('[data-adh-value]').textContent=adhCountLabel(n,max);
-    count.disabled=done;reset.hidden=!n;count.querySelector('.adh-count-plus').hidden=done;updateAdhProgress();
+    count.disabled=done;if(reset)reset.hidden=!n;const plus=count.querySelector('.adh-count-plus');if(plus)plus.hidden=done;updateAdhProgress();
     box.querySelector('[data-adh-progress]').textContent=n?adhCountLabel(n,max):'العدّاد رجع للصفر.';
-    if(done)reset.focus({preventScroll:true});else if(btn===reset)count.focus({preventScroll:true});
+    if(done)reset?.focus({preventScroll:true});else if(btn===reset)count.focus({preventScroll:true});
   }
 });
 
@@ -2310,12 +2312,19 @@ async function render(){
   else if(route.tab==='adhkar'){refreshAdhDay();html=viewAdhkar();if(adhMode!=='tasbih')void adhPack().catch(()=>{});}
   else if(route.tab==='prefs')html=viewPrefs();
   else if(route.tab==='fonts')html=viewFontLibrary();
+  else if(route.tab==='translation')html=MushafiLanguageStage.quranView(DATA);
   else if(route.tab==='reader')html=viewReader(route.surah);
   else if(route.tab==='mushaf'){if(!route.mushafMem)madinahZoom=madinaSavedZoom();html=viewMadinah(route.mushafPage);}
   if(seq!==renderEpoch)return;
   stopMadinaStack();
   document.body.classList.toggle('madina-index-page',!!route.mushafIndex);document.body.classList.toggle('madina-reading-body',route.tab==='mushaf'&&!route.mushafMem);
   $('#view').innerHTML=html;
+  if(route.tab==='adhkar'&&adhMode==='hub')MushafiLanguageStage.hub($('#mshf-web-adh-breadcrumb'));
+  if(route.tab==='adhkar'&&adhMode==='tawaf')MushafiLanguageStage.webPilgrimage($('#view .pil-page'),adhTally.tawaf,ADH_TRACKS,adhCountLabel);
+  if(route.tab==='prefs'){MushafiLanguageStage.prefs($('#view'),false);$('#app-sources')?.insertAdjacentHTML('beforeend',MushafiLanguageStage.credits());}
+  if(route.tab==='translation')MushafiLanguageStage.quranMount(DATA);
+  if(route.tab!=='translation')MushafiLanguageStage.quranClose();
+  MushafiLanguageStage.paintUI(document.body,false);
   document.querySelectorAll('.tabbar button').forEach(b=>{const selected=route.mushafIndex?b.dataset.tab==='index':(b.dataset.tab===route.tab||(route.tab==='fonts'&&b.dataset.tab==='prefs')||((route.tab==='reader'||route.tab==='mushaf')&&b.dataset.tab==='home'));b.classList.toggle('on',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   paintAutoScroll();trackScroll();showBar();refreshMarks();if(route.tab==='mushaf'){if(route.mushafMem)void paintMadinah(route);else openMadinaStack(route);}
 }
@@ -3326,7 +3335,7 @@ for(const el of [tpFrom,tpTo])el.addEventListener('change',()=>{
 tp.addEventListener('close',()=>{++tpEpoch;tpState=null;if(tpFocus?.isConnected)tpFocus.focus({preventScroll:true});tpFocus=null;});
 window.addEventListener('popstate',()=>{if(tp.open)tp.close();});
 
-const NAV_TABS=['home','reader','mushaf','listen','adhkar','dls','fonts','prefs'];
+const NAV_TABS=['home','reader','mushaf','listen','adhkar','dls','fonts','prefs','translation'];
 const NAV_WEB_ARCHIVE=() => typeof HARAM_ARCHIVE!=='undefined';
 function routeHash(v){
   if(v.tab==='mushaf')return (v.mushafMem?'#memorize/':'#mushaf/')+v.mushafPage;
@@ -3353,7 +3362,7 @@ function normalizeNav(raw){
   const tafsir=surah&&Number.isInteger(raw.tafsir)&&raw.tafsir>0&&raw.tafsir<=DATA.verses[surah-1].length?raw.tafsir:0;
   return {tab,surah:surah||null,legacyAyah,tafsir,mushafPage:tab==='mushaf'?(validMadinahPage(raw.mushafPage)||1):null,mushafRatio:tab==='mushaf'?madinaClampRatio(raw.mushafRatio):0,mushafMem:tab==='mushaf'&&raw.mushafMem===true,mushafIndex:tab==='home'&&raw.mushafIndex===true,indexMode:Object.hasOwn(MADINA_INDEX_LABELS,raw.indexMode)?raw.indexMode:'surah',
     reciter:tab==='listen'&&validReciter(raw.reciter)?raw.reciter:null,sub:validSub(raw.sub||cur.sub),
-    adhMode:Object.hasOwn(ADH_MODES,raw.adhMode)?raw.adhMode:'morning',
+    adhMode:Object.hasOwn(ADH_MODES,raw.adhMode)?raw.adhMode:'hub',
     year:tab==='listen'&&raw.sub==='ramadan'&&NAV_WEB_ARCHIVE()&&Object.hasOwn(HARAM_ARCHIVE,raw.year)?+raw.year:null,
     search:typeof raw.search==='string'?raw.search.slice(0,240):'',scroll:Number.isFinite(raw.scroll)?Math.max(0,raw.scroll):0,depth:Number.isSafeInteger(raw.depth)?Math.max(0,raw.depth):0};
 }
@@ -3401,6 +3410,9 @@ function internalBack(fallback){
   if(history.state?.mushafiNav?.depth>0){history.back();return;}
   if(fallback)fallback();
 }
+MushafiLanguageStage.setup({render:()=>render(),isPrefs:()=>cur.tab==='prefs',surface:'web',migrate:store.get('hisn-reader-language','ar'),setApp:null});
+MushafiLanguageStage.webSetup(ADH_MODES,ADH_DATA,adhTally,DATA);
+MushafiLanguageStage.rebase(ADH_DATA,adhTally,'web');
 initNavigation();
 queueMicrotask(initVectorDownloads);
 </script>
