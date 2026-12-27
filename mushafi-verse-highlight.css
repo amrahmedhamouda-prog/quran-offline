@@ -1,0 +1,5 @@
+.madina-verse-geometry path.mshf-recited-shape{fill:#57ae7b50;stroke:none;pointer-events:none}
+.madina-reflow-ayah[data-ayah-hit].mshf-recited{background:#57ae7b36;border-radius:16px}
+:root[data-theme=night] .madina-verse-geometry path.mshf-recited-shape{fill:#78db984d}
+:root[data-theme=night] .madina-reflow-ayah[data-ayah-hit].mshf-recited{background:#78db9840}
+.madina-reflow-ayah.is-marked[data-ayah-hit].mshf-recited{background:#2e82b749;box-shadow:inset 3px 0 #57ae7b}
