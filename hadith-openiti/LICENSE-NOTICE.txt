@@ -1,0 +1,19 @@
+# OpenITI Hadith data in Mushafi, noncommercial redistribution only
+
+Classical works: Sahih al-Bukhari by Muhammad ibn Isma'il al-Bukhari, and Sahih Muslim by Muslim ibn al-Hajjaj.
+
+Arabic digital source: Open Islamicate Texts Initiative (OpenITI), 0275AH repository, pinned at 44e1c36738a2bf5c14dafa232a6ae1891e6171cd.
+- Sahih al-Bukhari, ed. Mustafa Dib al-Bugha, 3rd edition, Dar Ibn Kathir / Dar al-Yamama, 1407 AH / 1987 CE. OpenITI version 0256Bukhari.Sahih.JK000110-ara1.completed. OpenITI annotator metadata credits HRH and the cleanup credits HRH and MGR.
+  https://raw.githubusercontent.com/OpenITI/0275AH/44e1c36738a2bf5c14dafa232a6ae1891e6171cd/data/0256Bukhari/0256Bukhari.Sahih/0256Bukhari.Sahih.JK000110-ara1.completed
+- Sahih Muslim, ed. Muhammad Fu'ad Abd al-Baqi, Dar Ihya al-Turath al-Arabi. OpenITI version 0261Muslim.Sahih.JK000109-ara1. Edition number and date not recorded in the source header.
+  https://raw.githubusercontent.com/OpenITI/0275AH/44e1c36738a2bf5c14dafa232a6ae1891e6171cd/data/0261Muslim/0261Muslim.Sahih/0261Muslim.Sahih.JK000109-ara1
+
+Project attribution: Lorenz Nigst, Maxim Romanov, Sarah Bowen Savant, Masoumeh Seydi, Peter Verkinderen, and Hamidreza Hakimi, OpenITI: a Machine-Readable Corpus of Islamicate Texts, Zenodo release 2023.1.8.
+https://zenodo.org/records/10007820
+https://doi.org/10.5281/zenodo.10007820
+
+Level of adaptation by Mushafi: converted these pinned Arabic text bodies from OpenITI mARkdown to ordered JSON; mapped editorial header information to source metadata; converted structural and milestone markers to reader fields; joined line wraps; partitioned chapters and added navigational labels and short excerpts for the expandable list. No external numbering was used. Numbered chapter lines remain chapter context. Original narration numbers, repeats, and raw irregular source labels remain in the data; no replacement numbers were assigned. The reader does not claim independent collation against printed books. The provided volume/page locator is approximate.
+
+The adapted OpenITI hadith data in this directory is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International. No change to the licensing of unrelated application assets is implied.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en

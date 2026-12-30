@@ -1,0 +1,19 @@
+.mshf-selected-intro{color:var(--muted);line-height:1.65;margin:0 0 12px}
+.mshf-selected-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mshf-selected-topics button{font:inherit;font-weight:750;display:grid;place-items:center;align-content:center;gap:4px;padding:8px;min-height:80px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);cursor:pointer;line-height:1.35;text-align:center}
+.mshf-selected-topics img{inline-size:38px;block-size:38px;object-fit:contain}
+.mshf-selected-topics button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#adh-category-page[data-ruqyah-layout]{min-block-size:calc(100dvh - var(--nav-height,70px) - 14px - env(safe-area-inset-bottom))}
+#adh-category-page[data-ruqyah-layout] .adh-category-head{margin-block-end:2px;padding-block:0 2px;background:none;box-shadow:none}
+#adh-category-page[data-ruqyah-layout] .adh-category-head>h2{margin-block:3px 0}
+#adh-category-page[data-ruqyah-layout] .mshf-adh-deck-meta{margin-block:0 4px}
+#adh-category-page[data-ruqyah-layout] .adh-flash-card{max-inline-size:none;margin-block:0;border-radius:10px;padding:10px clamp(12px,4vw,21px);box-shadow:none}
+#adh-category-page[data-ruqyah-layout] .adh-heading{margin-block:0 4px}
+#adh-category-page[data-ruqyah-layout] .mshf-adh-reading-core{justify-content:flex-start;padding-block:4px 10px;gap:0}
+#adh-category-page[data-ruqyah-layout] .mshf-adh-reading-text[data-short=true]{align-content:start;min-block-size:0}
+#adh-category-page[data-ruqyah-layout] .adh-text{font-size:clamp(24px,calc(var(--quran-size) + 2px),40px);line-height:1.72}
+#adh-category-page[data-ruqyah-layout] .mshf-adh-reading-text[data-short=true] .adh-text{font-size:clamp(28px,calc(var(--quran-size) + 8px),46px);line-height:1.55}
+#adh-category-page[data-ruqyah-layout] [data-adh-status]:empty{display:none}
+
+.mshf-selected-section{margin-block:0 16px}
+.mshf-selected-section h3{margin:0 0 8px;font-size:1rem;line-height:1.45;color:var(--ink)}

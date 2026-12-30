@@ -70,7 +70,7 @@ function button(action,label,style='',attrs=''){return `<button type="button" cl
 const khatmaBackLabel=()=>tr('العودة إلى صفحة الختمة','Back to Khatma');
 const appHomeLabel=()=>tr('الصفحة الرئيسية للتطبيق','App home');
 function heading(sub,title,key='kh-title'){
- return `<header class="kh-header">${mhomePic('plan','svg')}<div><p class="kh-kicker">${sub}</p><h1 id="${key}" tabindex="-1">${title}</h1></div></header>`;
+ return `<header class="kh-header ml-hero" data-kind="khatma">${mhomePic('plan','svg')}<div><p class="kh-kicker">${sub}</p><h1 id="${key}" tabindex="-1">${title}</h1></div></header>`;
 }
 function panel(main){return `<section class="kh-shell" aria-labelledby="kh-title">${main}<p id="kh-status" class="kh-status" role="status" aria-live="polite" hidden></p><dialog class="kh-dialog" id="kh-confirm" aria-labelledby="kh-confirm-title"></dialog></section>`;}
 function refs(n){const [s,a]=engine().ayahs[n], row=DATA.surahs[s-1];return `${enc(mlaunchEnglish()?row.en:row.name)} <span>· ${tr('آية','verse')} ${num(a)}</span>`;}
@@ -109,7 +109,7 @@ function khatmaDua(finished=false){
 function planSwitch(tx){
  const rows=ids(tx.b).map(id=>{
   const v=tx.b.plans[id],p=engine().stats(v,E.today(v.zone));
-  return `<button type="button" class="kh-plan-item" data-kh="select-plan" data-kh-id="${id}" aria-pressed="${tx.id===id}"><span><strong>${typeName(v.kind)}</strong><small>${tr('الخطة','Plan')} ${num(Number(id.slice(1)))} · ${date(v.start)} • ${date(v.end)}</small></span><span>${p.finished?tr('مكتملة','Complete'):`${num(p.percent)}%`}</span></button>`;
+  return `<button type="button" class="kh-plan-item" data-kh="select-plan" data-kh-id="${id}" aria-pressed="${tx.id===id}"><span><strong>${typeName(v.kind)}</strong><small>${tr('الخطة','Plan')} ${num(Number(id.slice(1)))} · ${date(v.start)} • ${date(v.end)}</small></span><span>${p.finished?tr('مكتملة','Complete'):p.percent>0?`${num(p.percent)}%`:tr('جديدة','New')}</span></button>`;
  });
  const types=['month','ramadan','custom'];
  return `<section id="kh-other-types" class="kh-card" aria-labelledby="kh-other-types-title"><h2 id="kh-other-types-title">${tr('خطط الختمة','Khatma plans')}</h2><div class="kh-plan-list">${rows.join('')}</div><p class="kh-note">${tr('لكل ختمة جدول وتقدّم منفصلان.','Each plan keeps its own schedule and progress.')}</p><h3>${tr('ابدأ ختمة جديدة','Start a new Khatma')}</h3><div class="kh-actions kh-new-plans">${types.map(x=>button('new-plan',typeName(x),'',`data-kind="${x}"`)).join('')}</div></section>`;
@@ -119,7 +119,7 @@ function dashboard(tx){
  const id=tr('خطة الختمة','Khatma plan'), home=`<button type="button" class="ml-back mglass-back" data-kh="home">${mlaunchI('arrow')}${appHomeLabel()}</button>`;
  if(!v)return home+heading(tr('ورد يومي ومتابعة دون اتصال بالإنترنت','Daily reading and offline progress'),id)+forms(null)+khatmaDua();
  const d=E.today(v.zone), info=engine().stats(v,d), r=engine().current(v), last=v.done.at(-1), time=`<p class="kh-note">${date(v.start)} <span aria-hidden="true">·</span> ${date(v.end)} <span aria-hidden="true">·</span> <bdi>${enc(v.zone)}</bdi></p>`;
- const progress=`<section class="kh-card kh-progress"><div class="kh-progress-top"><div><h2>${info.finished?tr('تمّت الختمة','Khatma complete'):tr('تقدّم الختمة','Reading progress')}</h2><p class="kh-note">${num(v.done.length)} ${tr('ورد تم تسجيله','portions marked read')} · ${num(info.read)} ${tr('من','of')} ${num(engine().N)} ${tr('آية','verses')}</p></div><b class="kh-percent" dir="ltr">${num(info.percent)}%</b></div><progress value="${info.read}" max="${engine().N}" aria-label="${tr('نسبة الآيات المقروءة','Portion of verses marked read')}"></progress>${time}${info.finished?`<p>${tr('تم تسجيل آخر ورد بتاريخ','Final portion marked on')} <b>${date(last.mark)}</b>.</p>`:''}</section>`;
+ const progress=`<section class="kh-card kh-progress"><div class="kh-progress-top"><div><h2>${info.finished?tr('تمّت الختمة','Khatma complete'):tr('تقدّم الختمة','Reading progress')}</h2><p class="kh-note">${num(v.done.length)} ${tr('ورد تم تسجيله','portions marked read')} · ${num(info.read)} ${tr('من','of')} ${num(engine().N)} ${tr('آية','verses')}</p></div><b class="kh-percent${info.read>0?'':' kh-percent-word'}">${info.read>0?num(info.percent)+'%':tr('لم تبدأ','Not started')}</b></div><progress value="${info.read}" max="${engine().N}" aria-label="${tr('نسبة الآيات المقروءة','Portion of verses marked read')}"></progress>${time}${info.finished?`<p>${tr('تم تسجيل آخر ورد بتاريخ','Final portion marked on')} <b>${date(last.mark)}</b>.</p>`:''}</section>`;
  const due=r?(info.expired?tr('انتهت المدة ولم تكتمل الختمة. يمكنك المتابعة أو إعادة توزيع الأوراد المتبقية.','The schedule has ended and the Khatma is unfinished. You can keep reading or reschedule.'):
   info.missed?`${tr('أوراد فائتة لم تُسجّل قراءتها','Past-due portions')}: ${num(info.missed)}. ${tr('ابدأ بأقدم ورد.','Start with the oldest.')}`:
   r.d>d?tr('هذا هو الورد التالي. يمكنك قراءته قبل موعده.','This is your next portion. You can read it early.'):

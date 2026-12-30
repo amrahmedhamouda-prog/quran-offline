@@ -1,0 +1,47 @@
+/* Use the same theme tokens, home art, and navigation as the existing tools. */
+.qt{padding-block-end:32px}
+.qt-hero{align-items:center;padding:13px 14px;margin-block:9px 11px;gap:10px}
+.qt-hero img{width:50px;height:50px;flex:none}
+.qt-hero h1{font-size:clamp(1.16rem,6vw,1.65rem);line-height:1.35}
+.qt-hero p{color:var(--muted);font-size:.81rem;line-height:1.6;margin:4px 0 0}
+.qt-card{border:1px solid var(--line);border-radius:15px;background:var(--card);padding:13px;margin-block-end:9px;min-width:0}
+.qt-controls{display:grid;gap:6px}
+.qt-controls label{display:block;line-height:1.55;font-size:.9rem;font-weight:750;min-width:0}
+.qt-controls select,.qt-controls input,.qt button:not(.mglass-back){box-sizing:border-box;min-height:44px;min-width:0;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 9px;font:inherit}
+.qt-controls :is(select,input){width:100%;font-size:16px}
+.qt-controls label>select{margin-top:3px}
+.qt-pickers,.qt-search-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(77px,28%);gap:8px}
+.qt-search-row{margin-block-end:3px}
+.qt-controls input::placeholder{color:var(--muted);opacity:1}
+.qt :is(button,select,input,a,summary):focus-visible,.qt-verse:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qt :is(button,select,summary){cursor:pointer}
+.qt button:not(.mglass-back):disabled{opacity:.5;cursor:default}
+.qt button.qt-primary{background:var(--accent-soft);color:var(--accent);font-weight:750;border-color:var(--accent)}
+.qt a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}
+.qt-status{margin:10px 2px;font-size:.875rem;line-height:1.55;color:var(--muted);min-height:1.3em}
+.qt-ref{font-size:.88rem;font-weight:750;color:var(--accent);margin:0;line-height:1.6}
+.qt-verse{padding:11px 13px;scroll-margin-top:14px}
+.qt-verse-ar{font-family:AmiriQuran,serif;font-size:1.53rem;line-height:1.9;margin:2px 0 5px;text-align:right;overflow-wrap:anywhere}
+.qt-meaning{font-family:system-ui,sans-serif;font-size:.94rem;line-height:1.58;margin:4px 0;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.qt-notes{margin-top:7px;border-block-start:1px solid var(--line);padding-block-start:2px;color:var(--muted)}
+.qt-notes summary{min-height:44px;align-content:center;font-size:.84rem}
+.qt-notes .qt-meaning{font-size:.88rem}
+.qt-actions{display:flex;flex-wrap:wrap;gap:6px;margin-block-start:8px}
+.qt-actions button{flex:1 1 118px;font-size:.88rem!important;overflow-wrap:anywhere}
+.qt :is(#qt-page-nav,#qt-more):empty{display:none}
+/* These tools already have their own heading; keep first results closer to the fold. */
+body:is([data-mglass-view=translation],[data-mglass-view=find])>header.top{display:none}
+.qt-controls select{font-size:clamp(14px,4.4vw,16px)}
+
+/* Keep all home tools in view at ordinary portrait heights, with more space between rows. */
+@media (orientation:portrait){
+ body[data-mglass-view=launcher] :is(#ml-sections,#ml-ideas .mglass-soon){row-gap:clamp(10px,calc((100vh - 600px)*.24),40px)}
+ @supports(height:100svh){body[data-mglass-view=launcher] :is(#ml-sections,#ml-ideas .mglass-soon){row-gap:clamp(10px,calc((100svh - 600px)*.24),40px)}}
+}
+#app-translation-credit p,#app-translation-credit ul{margin-block:0}
+#app-translation-credit ul{padding-inline-start:1.25em}
+
+#prefs-sources-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;width:100%;text-align:start;font:inherit;font-weight:800;color:var(--ink)}
+#prefs-sources-back{min-height:48px;margin-block-end:.4em}
+#prefs-sources-title{font-size:clamp(20px,6vw,26px);margin:0 0 .5em}
+#app-sources{overflow-wrap:anywhere}

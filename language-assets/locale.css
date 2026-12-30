@@ -7,3 +7,12 @@
 #mshf-quran-meanings>header.mshf-language-top>h1{margin:0;font-size:clamp(1.4rem,6.5vw,2rem);line-height:1.24;overflow-wrap:normal}
 #mshf-quran-meanings>header.mshf-language-top>.mshf-language-inline{grid-column:1/-1}
 .mshf-release-notes h2{font-size:1.14rem;margin:0 0 .65rem}.mshf-release-notes p{margin:.3rem 0;font-weight:700;line-height:1.45;text-align:start}
+
+#mshf-meanings-chooser .mshf-language-row small{flex-shrink:0;white-space:nowrap}
+
+.mshf-adh-quran-meanings{display:block;margin-block:.6rem .85rem}.mshf-adh-quran-meaning{border-inline-start:2px solid var(--line,#aaa);padding:.25rem .65rem;margin:.4rem 0;overflow-wrap:anywhere}.mshf-adh-quran-meaning-label{font-size:.8em;font-weight:650}.mshf-adh-quran-meaning p[lang]{text-align:start;font-size:1rem;line-height:1.55;white-space:pre-wrap;margin:.2rem 0}.mshf-adh-quran-meaning .mshf-meaning-notes{font-size:.82rem;margin:.3rem 0}
+
+#mshf-adhkar-chooser .mshf-language-row{flex-wrap:wrap;column-gap:.55em}#mshf-adhkar-chooser .mshf-meaning-only{margin-inline-start:auto;white-space:normal}
+
+@font-face{font-family:MushafiQuranKR;src:url(fonts/mushafi-quran-kr.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}@font-face{font-family:MushafiQuranSC;src:url(fonts/mushafi-quran-sc.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
+.mshf-adh-quran-meaning p[lang=ko],.mshf-meaning-text[lang=ko],.mshf-meaning-notes p[lang=ko]{font-family:MushafiQuranKR,sans-serif}.mshf-adh-quran-meaning p[lang=zh-Hans],.mshf-meaning-text[lang=zh-Hans],.mshf-meaning-notes p[lang=zh-Hans]{font-family:MushafiQuranSC,sans-serif}

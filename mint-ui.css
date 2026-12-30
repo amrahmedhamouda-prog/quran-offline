@@ -1,0 +1,69 @@
+/* Mushafi approved mint treatment. Original content/reader page pixels are not styled. */
+:root{--mint-bg:#f3f1e7;--mint-paper:#fffefa;--mint-wash:#dceee3;--mint-line:#cddfd3;--mint-ink:#163a2e;--mint-muted:#4d655a;--mint-accent:#1c604c;--mint-on:#fff;--mint-radius:18px}
+:root[data-theme=night]{--mint-bg:#172820;--mint-paper:#1f342a;--mint-wash:#2a493b;--mint-line:#496a5c;--mint-ink:#eef9f1;--mint-muted:#b8d0c3;--mint-accent:#a9e2c9;--mint-on:#11271e}
+:root:not([data-theme=ocean]):not([data-theme=plum]):not([data-theme=olive]){--bg:var(--mint-bg);--card:var(--mint-paper);--ink:var(--mint-ink);--muted:var(--mint-muted);--accent:var(--mint-accent);--accent-soft:var(--mint-wash);--line:var(--mint-line);--on-accent:var(--mint-on)}
+body:not(.madina-reading-body){background:linear-gradient(176deg,var(--mint-wash),var(--bg) 24rem);color:var(--ink)}
+body .tabbar,body>header.top{background:var(--card);border-color:var(--line);color:var(--ink)}
+body .tabbar button.on{background:var(--mint-wash);border-radius:14px;color:var(--mint-ink)}
+body .tabbar .mint-photo{width:32px;height:32px;object-fit:contain}
+body .mint-photo{object-fit:contain;max-width:100%;aspect-ratio:1;mask-image:radial-gradient(ellipse closest-side,#000 78%,#000c 88%,transparent 100%);filter:none}
+body .mint-photo.m-color-resume{width:clamp(76px,26vw,130px);height:auto;flex:none;mask-image:radial-gradient(ellipse farthest-side,#000 72%,#000e 88%,transparent 118%)}
+body .mglass-tile .mint-photo,.adh-six-tiles .mint-photo{width:58px;height:58px}
+body .mglass-resume,body .mglass-tile,body .mpr-panel,body .mpr-list,body .adh-six-tiles>button,body dialog:not([id*=madina]){border:1px solid var(--line);border-radius:var(--mint-radius);color:var(--ink);background:var(--card);box-shadow:0 3px 12px #1743310a}
+body :is(.mglass-head,.ml-section,.adh-category-head,.m-color-page-heading){color:var(--ink)}
+body :is(.mglass-tile,.mglass-resume,.mpr-panel,.adh-six-tiles>button) small{color:var(--muted)}
+body .mglass-resume b{color:var(--mint-on);background:var(--mint-accent);border-radius:12px;width:fit-content;padding:.42em .8em}
+body.ml-launcher .mglass-top{position:relative;display:block;isolation:isolate;min-height:196px;padding:18px 14px;margin-block-end:0;border:1px solid var(--mint-line);border-radius:24px 24px 0 0;background:linear-gradient(0deg,var(--mint-wash) 1%,#e3f2e500 31%),linear-gradient(270deg,#e3f2e5e0 0%,#e3f2e560 46%,#e3f2e505 73%),url('mint/mosque-hero.webp') center 53%/cover no-repeat;color:#163a2e;text-align:start}
+html[dir=ltr] body.ml-launcher .mglass-top{background-image:linear-gradient(0deg,var(--mint-wash) 1%,#e3f2e500 31%),linear-gradient(90deg,#e3f2e5f2 0%,#e3f2e577 46%,#e3f2e505 73%),url('mint/mosque-hero.webp')}
+:root[data-theme=night] body.ml-launcher .mglass-top{background-image:linear-gradient(0deg,var(--mint-wash) 0%,#1030261c 42%),linear-gradient(270deg,#142f25ef 0%,#142f257d 50%,#142f2529 80%),url('mint/mosque-hero.webp');color:var(--mint-ink)}
+:root[data-theme=night][dir=ltr] body.ml-launcher .mglass-top{background-image:linear-gradient(0deg,var(--mint-wash) 0%,#1030261c 42%),linear-gradient(90deg,#142f25ef 0%,#142f257d 50%,#142f2529 80%),url('mint/mosque-hero.webp')}
+body.ml-launcher .mglass-top :is(span,h1){color:inherit;text-shadow:none}
+body.ml-launcher .mglass-top h1{font-size:clamp(1.5rem,5vw,2.3rem);margin-block:.3em}
+.mint-home-prayer{position:relative;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:9px;z-index:1;margin:-15px 8px 9px;padding:12px;background:var(--mint-paper);color:var(--mint-ink);border:1px solid var(--mint-line);border-radius:18px}
+.mint-home-prayer>div:first-child{display:grid;gap:3px}.mint-home-prayer small{color:var(--mint-muted)}.mint-home-prayer button{min-height:44px;min-width:0;max-width:100%;justify-self:end;background:var(--mint-wash);color:var(--mint-ink);border:0;border-radius:999px;padding:4px 10px;overflow-wrap:anywhere}
+.mint-home-prayer .mint-home-location{font-size:clamp(.75rem,3.55vw,.9rem);line-height:1.45;text-wrap:pretty;text-align:start}
+.mint-home-times{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;text-align:center;font-size:.75rem}.mint-home-times>div{display:grid;gap:3px;padding:5px 1px;min-width:0;overflow-wrap:anywhere}.mint-home-times .mint-next{border-radius:9px;background:var(--mint-wash);font-weight:700}
+.mint-qibla{display:grid;justify-items:center;gap:0;padding:9px 6px 14px;margin-block:5px 11px;color:var(--ink);text-align:center}.mint-qibla h2{margin:0;font-size:1.2rem}.mint-qibla-diagram{width:min(100%,276px);height:auto;display:block;aspect-ratio:248/254}.mint-qibla-diagram:not([data-live]) [data-mint-live]{display:none}.mint-guidance{margin:0;min-height:1.6em;font-weight:700;padding:0 4px}.mint-qibla-support{display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap;margin-block-start:10px;color:var(--muted);font-size:.8rem}.mint-qibla-support .mpr-primary{min-height:44px}
+.mint-kaaba{fill:#16221c;stroke:#d8eadd;stroke-width:.6}.mint-arc{stroke:var(--mint-accent)}.mint-needle,.mint-tip{fill:var(--mint-accent)}.mint-dash{stroke:var(--mint-muted);opacity:.72}
+.mint-times-title{font-size:1rem;margin:0 0 8px;color:var(--ink)}.mint-qibla-list,.mint-qibla-extra{background:var(--card);border:1px solid var(--line);border-radius:var(--mint-radius);overflow:hidden;color:var(--ink)}.mint-qibla-row{display:grid;align-items:center;gap:8px;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);min-height:47px;padding-inline:12px;border-block-end:1px solid var(--line);overflow-wrap:anywhere}.mint-qibla-row:last-child{border:0}.mint-qibla-row bdi{text-align:end}.mint-current{background:var(--mint-wash);font-weight:700}.mint-prayer-sound{display:grid;place-content:center;width:44px;height:44px;border:0;background:transparent;color:var(--mint-accent);padding:0}.mint-prayer-sound svg{width:20px;height:20px}.mint-qibla-extra{margin-block:10px}.mint-qibla-extra summary{cursor:pointer;padding:12px;min-height:44px;font-weight:700}.mint-qibla-extra .mint-qibla-list{border-width:1px 0 0;border-radius:0}
+@media(max-width:350px){.mint-home-prayer{margin-inline:2px}.mint-home-times{font-size:.7rem}.mint-qibla-row{gap:4px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.mint-qibla-diagram *{transition:none!important}}
+/* Mint shared tokens keep the surrounding chrome in one visual family. */
+:root,:root[data-theme=night]{--mg-paper:var(--mint-paper);--mg-border:var(--mint-line);--mg-soft:var(--mint-wash);--mg-ink:var(--mint-ink);--mg-wash:var(--mint-bg);--mg-muted:var(--mint-muted);--mg-pine:var(--mint-accent)}
+body :is(.card,.player,.mshf-adh-jump-dialog,.adh-nav,.mpr-settings,.mglass-extra,.haram-entries,.mpr-voice,.mshf-adh-audio-pack,.ml-extra-back){border-color:var(--line);color:var(--ink)}
+body .mint-adh-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:18px;background:var(--mint-wash);border:1px solid var(--mint-line);margin-block:0 10px}
+.mint-adh-title .mint-photo{width:58px;height:58px;flex:none}
+body .mint-qibla-diagram{width:min(100%,226px)}
+body .mpr-shell:has(.mint-qibla) .mpr-tabs>button{min-height:44px;padding:6px 4px;box-shadow:none}.mpr-shell:has(.mint-qibla) .mpr-tabs img{display:none}.mpr-shell:has(.mint-qibla) .mpr-top{margin-block-end:5px}.mpr-shell:has(.mint-qibla) .mpr-top h1{font-size:clamp(1.05rem,4.9vw,1.5rem)}.mpr-shell:has(.mint-qibla) .mint-qibla h2{font-size:1rem}.mint-qibla-support .mpr-primary{padding-inline:.7em}.mint-qibla-support .mpr-primary[hidden]{display:none!important}
+body.madina-reading-body #madina-reader-toolbar,body.madina-reading-body .madina-tools-reveal{background:#1c604c;color:#fff;border-color:#245d4e}
+body.madina-reading-body .tabbar,body.madina-index-page .tabbar{background:var(--mint-paper);border-color:var(--mint-line)}
+body.madina-reading-body .tabbar button.on,body.madina-index-page .tabbar button.on{color:var(--mint-accent);box-shadow:inset 0 2px var(--mint-accent)}
+body .mshf-tasbih-screen .mshf-tasbih-tap{background:radial-gradient(ellipse at center,var(--mint-wash),transparent 62%)}
+body .mshf-tasbih-screen .mshf-tasbih-tap:active{background-color:var(--mint-paper)}
+body #mshf-tasbih-count{font-family:QuranNotoSans,system-ui,sans-serif}
+body :is(.kh-card,.kh-hero,.tools56-card,.mshf-selected-topics button,.mshf-adh-flash,.mqtools-card){color:var(--ink);border-color:var(--line)}
+
+body.ml-launcher{--nav-height:68px}body.ml-launcher>.tabbar{display:flex}body.ml-launcher>#view{padding-block-end:calc(78px + env(safe-area-inset-bottom))}.mint-home-count{justify-self:start;color:var(--mint-accent);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* The next-prayer card uses quiet sage, not the original high-contrast green slab. */
+:root{--mint-prayer-bg:#e3eee5;--mint-prayer-edge:#c6dace;--mint-prayer-box:#f6faf5;--mint-prayer-ink:#234b3e;--mint-prayer-muted:#436154}
+:root[data-theme=night]{--mint-prayer-bg:#29433a;--mint-prayer-edge:#4b6b5c;--mint-prayer-box:#20372f;--mint-prayer-ink:#eef8ef;--mint-prayer-muted:#cadcd0}
+body .mpr-shell .mpr-hero{background:var(--mint-prayer-bg)!important;color:var(--mint-prayer-ink)!important;border-color:var(--mint-prayer-edge)!important;box-shadow:0 2px 6px #102f220c!important}
+body .mpr-shell .mpr-hero :is(strong,span,bdi){color:var(--mint-prayer-ink)!important;text-shadow:none!important}
+body .mpr-shell .mpr-hero small{color:var(--mint-prayer-muted)!important;text-shadow:none!important}
+body .mpr-shell .mpr-hero .mpr-count,
+body .mpr-shell .mpr-hero .mpr-count strong{background:var(--mint-prayer-box)!important;color:var(--mint-prayer-ink)!important;border-color:var(--mint-prayer-edge)!important;box-shadow:none!important;text-shadow:none!important}
+body .mpr-shell .mpr-hero .mpr-count::before{display:none!important}
+body .mpr-shell .mpr-hero img{filter:saturate(.78)!important}
+body .mpr-shell .mpr-hero #mpr-count{background:var(--mint-prayer-bg)!important;color:var(--mint-prayer-ink)!important;border-color:var(--mint-prayer-edge)!important;box-shadow:none!important;text-shadow:none!important}
+.m3d-prayer{width:28px;height:28px;vertical-align:middle;margin-inline-end:6px}.m3d-art{object-fit:contain}.mglass-tile .m3d-art{width:62px;height:62px}body.ml-launcher #view{padding-block-end:max(90px,env(safe-area-inset-bottom))!important}
+body img.m3d-quiet-legacy{filter:saturate(.52) contrast(.93)}
+
+/* Night violet is a standard theme. Feed its tokens into the shared Mint/Glass chrome
+   instead of mixing the violet foreground with the default cream card backgrounds. */
+:root[data-theme=plum]:not([data-mpalette]){
+ --mint-bg:var(--bg);--mint-paper:var(--card);--mint-wash:var(--accent-soft);--mint-line:var(--line);
+ --mint-ink:var(--ink);--mint-muted:var(--muted);--mint-accent:var(--accent);--mint-on:var(--on-accent);
+}
+/* Keep scrolling text from showing through the violet bottom bar. */
+:root[data-theme=plum]:not([data-mpalette]) body[data-mglass-view] nav.tabbar.ml-nav{background:var(--card)}

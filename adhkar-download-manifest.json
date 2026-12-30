@@ -1,0 +1,647 @@
+{
+  "ikhlas": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-076.mp3",
+    "length": 921752,
+    "sha256": "9b1f3bac8540292e9ee73725213cb62567f7c22ca22097675080374eb9d96e4e"
+  },
+  "sayyid": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-079.mp3",
+    "length": 497432,
+    "sha256": "f6fc003736bd524e651eab7b510a3a34675d6a1c96c42400e5dc04cc54042338"
+  },
+  "protect": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-086.mp3",
+    "length": 162872,
+    "sha256": "09cc95c1a30ada18c3383ce1930aeff1993c69fe51afc55a1c8d86c89b286e65"
+  },
+  "afiyah": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-084.mp3",
+    "length": 721112,
+    "sha256": "1f5f1113cb8ea4bcce864cd8232bd4ec395320319d48b77a66a8c8fa6c86d054"
+  },
+  "tasbih": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-091.mp3",
+    "length": 35912,
+    "sha256": "41dbbf2db698c7189a205fb358458216b2a80a5df1c6615a599df2dcb46ebd2a"
+  },
+  "byyou-am": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-078-1.mp3",
+    "length": 190714,
+    "sha256": "a078a281afb99a48205da157a2329fa1428502a0d9bc88b3746fcc2f454a2f95"
+  },
+  "byyou-pm": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-078-2.mp3",
+    "length": 215194,
+    "sha256": "3f91bdc30cad9cb53e3670b333aab3ded5c87eb05474b7d54aa55ff4323bcebe"
+  },
+  "juwayriyah": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-094.mp3",
+    "length": 179432,
+    "sha256": "daf91827f523a5fd39de671632e56ccd26de682e3519dea49e039a30c39c0d11"
+  },
+  "evening-refuge": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-097.mp3",
+    "length": 87992,
+    "sha256": "ada8ec3d2a902ca936e6b913c04d3cc7ae6f72b53448045231efcfc4ddb6d511"
+  },
+  "good": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-235.mp3",
+    "length": 144392,
+    "sha256": "a96c2d139f9dd41d22a3bab43dee9815045c4d2658a7e6224c463b164bd4cb81"
+  },
+  "guidance": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-046.mp3",
+    "length": 138872,
+    "sha256": "2f573a215507f86d57243950dc8f3e4e160b165cf3d6fac09a3c75b09e97b0da"
+  },
+  "life": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-095.mp3",
+    "length": 183992,
+    "sha256": "caf399ae2ce1f8b207edfa50de9ad907e02f1422e826f109836ff8d5321b749c"
+  },
+  "yunus": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-124.mp3",
+    "length": 140072,
+    "sha256": "e5d5239e0e269750fd46b4cd7c3a66e0860fe4fbf31a8129009c739493a99135"
+  },
+  "distress": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-125.mp3",
+    "length": 93752,
+    "sha256": "46348f230a394645ec360fd2d8ef4e3f8de4a4cde6a3a011d8a2c12eed5106ef"
+  },
+  "worry": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-121.mp3",
+    "length": 204152,
+    "sha256": "c305ed04b4db27a6c5589e1864090c11f4eb49bc21ef0db81e6023dc1f8b29f7"
+  },
+  "healing": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-147.mp3",
+    "length": 67592,
+    "sha256": "a2f3382993f491dfc242b9e4ab8dfc902aa92930b6138b0d4301fb52f880e01f"
+  },
+  "visit": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-148.mp3",
+    "length": 55085,
+    "sha256": "482e478c4d56485cb621528497d03ace5bc37bf634761a1c4c58129c021f2345"
+  },
+  "prayer": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-057.mp3",
+    "length": 234632,
+    "sha256": "d984b1a8ce123208402dc02f24b8f22c4bf71dbe7f1085d9f29f391057fbbf62"
+  },
+  "refuge": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-042.mp3",
+    "length": 104072,
+    "sha256": "3969a6c2fb09cfdbed70b3265d6a11c834440200abd6b949b89650d2ee843262"
+  },
+  "ask": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-262-2.mp3",
+    "length": 84634,
+    "sha256": "1347cbe383cf3a150f51cf35536f8feb5b479646bcc3709b191681362efdccd6"
+  },
+  "kursi": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-075.mp3",
+    "length": 838232,
+    "sha256": "19ebf9863699da2794f28f23aaa99b6c4723ad78e149f1bd7461edfc34664f07"
+  },
+  "kingdom-am": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-077-1.mp3",
+    "length": 781594,
+    "sha256": "bb5fbcd0cce781c52d225aba7b6a200eaaa1f6fceef75b69e75ac4f80e906e6d"
+  },
+  "kingdom-pm": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-077-2.mp3",
+    "length": 833434,
+    "sha256": "20ab2391214d2e73024fd313305d80fd40426556d7384cd96ec4a10da636312c"
+  },
+  "unseen": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-085.mp3",
+    "length": 365432,
+    "sha256": "3c1f903c7ad52c75dfe1aa0c084a6fe4c84090f343651a88403868d84d9914b9"
+  },
+  "contentment": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-087.mp3",
+    "length": 171752,
+    "sha256": "25a44eb0e1824e0ecf8a6e756539cea35661905215eba55a9c991cf11db4efa9"
+  },
+  "hayy": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-088.mp3",
+    "length": 242552,
+    "sha256": "67c6a14f436d19b5da4e0033bcc7ccf1eaa20908a82d6b2b6bd665ed02b5687e"
+  },
+  "fitra-am": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-090-1.mp3",
+    "length": 466954,
+    "sha256": "8373a9052cd86eaaa741e9343dc55e2f5197689906e0f6398717e5ba0800b04c"
+  },
+  "tahleel-ten": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-092.mp3",
+    "length": 182072,
+    "sha256": "9a4cb219468ef60132392b370eafc3b2ea1326648630d20f468b50209edf1f99"
+  },
+  "gratitude-am": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-081-1.mp3",
+    "length": 226474,
+    "sha256": "044e3d601b2984d1365bada321b15218898eb9b7e4896ec79ce1a0e024141573"
+  },
+  "gratitude-pm": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-081-2.mp3",
+    "length": 198394,
+    "sha256": "db1cab400e2e87763e79940fd3165b3e18182918696eb64223f6eea2f34bcf1a"
+  },
+  "body-wellbeing": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-082.mp3",
+    "length": 532232,
+    "sha256": "ec79046d1d53bd0ecb2ebc3026d5da38f80194f171883557ef56d5a51663567f"
+  },
+  "daily-tahleel": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-093.mp3",
+    "length": 182072,
+    "sha256": "6ac4bfb1d8b1ce382ff865c5d6b2c295b064605f6ba78821c25720945f579ac1"
+  },
+  "daily-istighfar": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-096.mp3",
+    "length": 65192,
+    "sha256": "e33a17bb7dec1821f76705d9d8a125e60f303fb8d10f69b80550ec3612a2f048"
+  },
+  "salawat-general": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-098.mp3",
+    "length": 92792,
+    "sha256": "27a6d4d94fa54c369980e6599c4f1fffdafa1044acdccc9e2989d27d46bc4e7d"
+  },
+  "baqarah-ending": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-101.mp3",
+    "length": 1189592,
+    "sha256": "714f9574fe22768d9acc2fe8872220f4e68b79edfda6a0e5df0f51c6cf076a19"
+  },
+  "selected-guidance": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-030.mp3",
+    "length": 502472,
+    "sha256": "7a380e60c596ca27333d987545263ec6297ecbd614bb6c2322860f1f8c70485d"
+  },
+  "selected-forgiveness": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-250.mp3",
+    "length": 153272,
+    "sha256": "57c650b9cf6b56900c1c3f8e7f468fc0e9643bd69e9cf45a4cb810ae22024e6f"
+  },
+  "selected-refuge": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-216.mp3",
+    "length": 87992,
+    "sha256": "6705b55a862065488459eb9a67a613ffdedab4f4e976f6cd5151a78bcf3ea0fa"
+  },
+  "od-089-1": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-089-1.mp3",
+    "length": 377194,
+    "sha256": "398cd51f6bc9b6c9738b1f3e104ba6676200e0bc31e4bea90f329d12f5807083"
+  },
+  "od-237": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-237.mp3",
+    "length": 166232,
+    "sha256": "6498a019f5504b5d7c51a9e88aefd9e796674ec8a55f96a367f109e9dac06f9b"
+  },
+  "od-073": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-073.mp3",
+    "length": 183992,
+    "sha256": "724fbaf854e00dd8e138a699fc2a85b78b07fd62fd889ea933cd7a2127cdc7fe"
+  },
+  "od-240": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-240.mp3",
+    "length": 25352,
+    "sha256": "9447189125a07d06a65e1549aa508deb24e456843c0364daa6605ff477ac6114"
+  },
+  "od-188-1": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-188-1.mp3",
+    "length": 24847,
+    "sha256": "7a3ec1d90cbcc849356963d87254a449d60cc96b42fcc46f1308d9684cbc9866"
+  },
+  "od-241": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-241.mp3",
+    "length": 19352,
+    "sha256": "52da9f6ef5853117f05681595f37ac5741d784386fd98ba64252010dd2ccdcbb"
+  },
+  "od-259": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-259.mp3",
+    "length": 52712,
+    "sha256": "ada75f754c9c87e45cd05189f23e93de27f87d7e331e6c7f637961c67ba6eb38"
+  },
+  "od-089-2": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-089-2.mp3",
+    "length": 361834,
+    "sha256": "a7410b0b7705643eb2c25db521201f32a69124d5a7a5d62bc152f8d1fee13dee"
+  },
+  "od-090-2": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-090-2.mp3",
+    "length": 462634,
+    "sha256": "8d43cce6a8b3bd915b75ac614c38cf2c5eb04bd72ad90da9f0d37bce41f2ceb4"
+  },
+  "od-102": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-102.mp3",
+    "length": 263192,
+    "sha256": "94573b654228c380cfb653cf51831e828d25e61c89880c0bec5fa3d5d811c7c2"
+  },
+  "od-104": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-104.mp3",
+    "length": 64472,
+    "sha256": "2d5167d9db7e1002521d5226615dc4d9579223aca117a7921370ddf5e8917d4c"
+  },
+  "od-105": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-105.mp3",
+    "length": 57992,
+    "sha256": "c4e2e6ea1b19cea62178832d40357bf6839a00a8b08b601b273de88e898ea43f"
+  },
+  "od-107": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-107.mp3",
+    "length": 625832,
+    "sha256": "4c2f3053c0934b627e99ef1f2944d5c796ebe43ebe43cf16e5528927731dd594"
+  },
+  "od-108": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-108.mp3",
+    "length": 178952,
+    "sha256": "b73f58fc064f659372fef65d5feeabdbab7c32507cd5d7da8dd94de5725ef805"
+  },
+  "od-111": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-111.mp3",
+    "length": 381032,
+    "sha256": "4bef95667d39e04d782720f61ae0e871598c691942663173b99db9515ad18188"
+  },
+  "od-001": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-001.mp3",
+    "length": 160952,
+    "sha256": "5ec821cf0c6538f5fc1f34833af8bdbff4da515849ae6e29a8a9d2430644f128"
+  },
+  "od-002": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-002.mp3",
+    "length": 494312,
+    "sha256": "3414621c99d694cad116cdf6c4560c77222fdbb47f722fb114fe890a8b2c0035"
+  },
+  "od-003": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-003.mp3",
+    "length": 130472,
+    "sha256": "28317506a10d61e8d8387d15a20527f24aef33af8002273a9fefcd65861d083d"
+  },
+  "od-112": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-112.mp3",
+    "length": 204872,
+    "sha256": "653b5cea3117a81060c290cb1fd5cc6c4d792d8a02df5e2b05bd324c12a7fdad"
+  },
+  "od-113": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-113.mp3",
+    "length": 217832,
+    "sha256": "c68864cd9fe197c0e9bac8b01d2d2d9500d646bbb19074acd2370ab3fe02a142"
+  },
+  "od-207-2": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-207-2.mp3",
+    "length": 185914,
+    "sha256": "8b53ad4f0428d816aca7f44fa14f8318a2559f2ffed572a625f1bff3a3ae67b8"
+  },
+  "od-009": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-009.mp3",
+    "length": 23432,
+    "sha256": "fc2a12f8010c5f53128b25d742a7c90fcf0e27c40d7bd3fa2ac0336d23a77eb3"
+  },
+  "od-208": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-208.mp3",
+    "length": 461672,
+    "sha256": "48169adcfabfad967338c4b9c9149854b623b46a7571f1f520d074370b547156"
+  },
+  "od-211": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-211.mp3",
+    "length": 67592,
+    "sha256": "69709bcc0f324989588a0e459672dffad5f704cef84e00a11f85e61d1f0da7bf"
+  },
+  "od-212": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-212.mp3",
+    "length": 87512,
+    "sha256": "13f48137dce501242e046582f78aabe93a9d01faaf7cc9f45637b87c513a1ac7"
+  },
+  "od-213": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-213.mp3",
+    "length": 123032,
+    "sha256": "bcf63adcf7951cb408bed77a254172206652ab7872fa221bf67d8c16cd6c1e3f"
+  },
+  "od-215": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-215.mp3",
+    "length": 235112,
+    "sha256": "735d849b9e8283c24a2645f3b72603e00c2c7a3253658c6a6d5295139b7da260"
+  },
+  "od-217": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-217.mp3",
+    "length": 464072,
+    "sha256": "1826edd7e3d0ee16b4f760555e05b2d597217af20b740148437849b48f1b52a9"
+  },
+  "od-034": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-034.mp3",
+    "length": 104072,
+    "sha256": "b132c6f690bac402d6d0d57d03dc2c71a484b429dfa6af3a24e1b0abf32a874a"
+  },
+  "od-150": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-150.mp3",
+    "length": 106232,
+    "sha256": "04185ef7e9d7fa8b200dd7ed94fef22f7f6ccce788aabb282fe076c891e357f8"
+  },
+  "od-136": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-136.mp3",
+    "length": 145112,
+    "sha256": "f4a857bc183555253f5380111f7b5135ef136ab8105f7c864f5f93adf0f137ea"
+  },
+  "od-263": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-263.mp3",
+    "length": 92312,
+    "sha256": "45b37cd77d05029b8397424591e74d7ee5561d6e177f6f0038ea0b18c572001b"
+  },
+  "od-256": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-256.mp3",
+    "length": 75512,
+    "sha256": "4c36d2db12f54bbdacb3d20714164dc5c786c33946e69d26a07654e5b4f9d095"
+  },
+  "od-261": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-261.mp3",
+    "length": 131432,
+    "sha256": "997134b2ae4cd7ef1477f740135d521ae21286465da71bc6763cfae2f5cdccf7"
+  },
+  "od-134": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-134.mp3",
+    "length": 45992,
+    "sha256": "1688630a5fa4c34485f0bb3f48b427a499451f4a1e8679ab905f7aa3303a2756"
+  },
+  "od-193": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-193.mp3",
+    "length": 56792,
+    "sha256": "835144308d23c0707da53afcaf1fbe593f00b36be7c5b01c21b61d44a25b8969"
+  },
+  "od-158": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-158.mp3",
+    "length": 298472,
+    "sha256": "63191b1bcef112bfa66a21428a5feee90f737bfbb6e6140f1f446bba605a2b2e"
+  },
+  "od-163": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-163.mp3",
+    "length": 54392,
+    "sha256": "ea142a72ca1a05ac571e807abf59f1706e244e9e894efff102221ebcca7443cc"
+  },
+  "od-164": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-164.mp3",
+    "length": 59672,
+    "sha256": "fce374d908941ba75446a4f27d456061a461bd9c804a2274e249cd2eb5e4d92d"
+  },
+  "od-151": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-151.mp3",
+    "length": 115592,
+    "sha256": "53f8781f2f5f6a12cecf4e9d8e7a933a9be0d631febf792969b98bfd27820f05"
+  },
+  "od-245": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-245.mp3",
+    "length": 46472,
+    "sha256": "b2ba829e248d42583c84be17e7dc9fe7caf6de33db89227612f82beb41417803"
+  },
+  "od-154": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-154.mp3",
+    "length": 199832,
+    "sha256": "6fabd47bfc3f340f30afbed21bd9582ee4657695c799ff34b36110fb88abdfcb"
+  },
+  "od-120": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-120.mp3",
+    "length": 623192,
+    "sha256": "5f65378cce9af9443c9319357dde37f9124398f65ea75e871173396dd5bd02e4"
+  },
+  "od-122": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-122.mp3",
+    "length": 345272,
+    "sha256": "a4d986350e99bbf9e0777fddeded02c706bbe22841fc8409bccd5d710d60164d"
+  },
+  "od-123": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-123.mp3",
+    "length": 199352,
+    "sha256": "17d506b7c6e46a7a781f6fe8fdeeeebf6d3ce1171e4091ab46095fce2f880743"
+  },
+  "od-139": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-139.mp3",
+    "length": 135512,
+    "sha256": "7af305cfa8543b8df676eb8013e2b1aab91cec859c56d5108a955a5164029828"
+  },
+  "od-144": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-144.mp3",
+    "length": 45512,
+    "sha256": "02d68f0ecf54cb1ac9df377679683a6c1238c59215ee79ae2931c367f55d41fb"
+  },
+  "od-074": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-074.mp3",
+    "length": 956552,
+    "sha256": "6d615b1bd61212b48bb82948b554ae3d6b639235deece0826b036361334c116f"
+  },
+  "od-011": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-011.mp3",
+    "length": 17432,
+    "sha256": "f4c32bf530de8ee45599cbfe9de32a6b46015c946f684d8e952b3bc35735624d"
+  },
+  "od-006": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-006.mp3",
+    "length": 185912,
+    "sha256": "0306564a7f072e18e391cdef26f81275aa47668380520e2594e33aff51abfe5f"
+  },
+  "od-180": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-180.mp3",
+    "length": 149432,
+    "sha256": "8e4625f842f92725023762f1447bf9c75a7bb8dc9bb8a258b3819198165dabc3"
+  },
+  "od-179-2": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-179-2.mp3",
+    "length": 83674,
+    "sha256": "28461ff74557c11077067c1bfcd4d6b6c2ed4ca78e181be491d5158f6d9c376a"
+  },
+  "od-184": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-184.mp3",
+    "length": 186392,
+    "sha256": "cafe7516692652c320e7017ea31e00fd59915476eb90075fc5396ce6f9530560"
+  },
+  "od-173": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-173.mp3",
+    "length": 49112,
+    "sha256": "8580d943a389a4072b039ec5b2fee6f8f8f558b5fad4fd3e66c35ad5deb425c7"
+  },
+  "od-167": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-167.mp3",
+    "length": 210872,
+    "sha256": "dcbbb4a44739de9e49eb1ad5df58adcedb128365cc0dd914ab26061f714db957"
+  },
+  "od-169": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-169.mp3",
+    "length": 207512,
+    "sha256": "440f46ec353b6aec2c81d3c550e8d1241df0816a71d5ef009c04220ac93519e5"
+  },
+  "od-188-2": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-188-2.mp3",
+    "length": 29887,
+    "sha256": "c52f61864ea4404529a945d236c6eae2e65c743dbbae759b2f80061f9f1f5010"
+  },
+  "od-188-3": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-188-3.mp3",
+    "length": 49807,
+    "sha256": "2a50d247a9fb3ab83cb328e5ba3d3e69020086f906d5158c3a9786cfa79cf332"
+  },
+  "od-015": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-015.mp3",
+    "length": 169112,
+    "sha256": "23c005d55ef8acb4ad5e997dc3007644958f7e2da94296fedc9a2647d8cab2c0"
+  },
+  "od-013": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-013.mp3",
+    "length": 192392,
+    "sha256": "2baf9b29015694376eb651a96793c31bba9add9604efd5949207f5892271819c"
+  },
+  "od-017": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-017.mp3",
+    "length": 182792,
+    "sha256": "08d0d9120a9c11b6e2d8483dbb5797e3488c73f9ff8a1d7ee9966c4932c5bce9"
+  },
+  "od-022": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-022.mp3",
+    "length": 59192,
+    "sha256": "ab427080f1f3ee5f3ca7fa1e97be67ffd9b2e48219bc71132855863957311854"
+  },
+  "od-023": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-023.mp3",
+    "length": 347672,
+    "sha256": "7357932f63d75ee8d337b98622623f8878bebbb5cd98ba39e1c0113ee8920ea2"
+  },
+  "od-027": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-027.mp3",
+    "length": 250472,
+    "sha256": "1d778ffa482bafa0fee0e5dd54430a6f5b87162c00186495824b66a6ab14a495"
+  },
+  "od-028": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-028.mp3",
+    "length": 161192,
+    "sha256": "982af3b30889296f32cc3e7627422fa340512334ca0aa07b969f6d19b4a9a158"
+  },
+  "od-029": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-029.mp3",
+    "length": 1305032,
+    "sha256": "870373df381b6664381e100a31c8439df0a93860dd1885872029720a54dbdbfd"
+  },
+  "od-035": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-035.mp3",
+    "length": 75512,
+    "sha256": "16e4ebaa7ab9722ab7f23cd8ec7c1f715e93c4f4edee587d27610483deba1b5d"
+  },
+  "od-037": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-037.mp3",
+    "length": 141272,
+    "sha256": "6c938682cae82653fd07a861f9ff3dc75a9bae7f14b0ddd6eeb04df1211033e6"
+  },
+  "od-038": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-038.mp3",
+    "length": 41672,
+    "sha256": "32f0a0320b8cc08bfd1b38bc90fa50e4d810cc015e0bb4a46e61e8ab92410620"
+  },
+  "od-039": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-039.mp3",
+    "length": 114152,
+    "sha256": "6b3886ec724032276a6ff25cdbb8beaed54fbf0b7bc336e029b592afe303ec51"
+  },
+  "od-040": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-040.mp3",
+    "length": 430952,
+    "sha256": "5c1d5aebfdb49bb027dfcb91b8357c9d1e934ebd4f51efe012e9b9ec6dbaa15a"
+  },
+  "od-044": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-044.mp3",
+    "length": 292952,
+    "sha256": "65254151ee96f53e2a3ba8f686d13007519704f6a597330e6cc54995d9a0dfe6"
+  },
+  "od-047": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-047.mp3",
+    "length": 233672,
+    "sha256": "f40acdd211e3fa5a5162fed15bcfe655dc8e46389f3f06b6b7277e68d13dedf9"
+  },
+  "od-049": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-049.mp3",
+    "length": 140072,
+    "sha256": "0cd928083596a00cad8825be26cd5cde7295f5f838f3ccb0a119b144dd36a845"
+  },
+  "od-050": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-050.mp3",
+    "length": 253352,
+    "sha256": "b5e288acf2f076ac22201171399f936bd5bd64d158c45bdf644e606a9df274cc"
+  },
+  "od-051": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-051.mp3",
+    "length": 229112,
+    "sha256": "0f9531d92a847c0f6c6b3d4b813aad1c8b9c1056276a0dba9bcad1b8f9c8389e"
+  },
+  "od-052": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-052.mp3",
+    "length": 431912,
+    "sha256": "6d3209b86fe61e14c0d53c456bc89dfae78500959a7aa3463584a539455645eb"
+  },
+  "od-053": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-053.mp3",
+    "length": 645752,
+    "sha256": "9bdb16e4cec858add500f8188685d50325630c7239b40d6b4d2d603fc6e22d83"
+  },
+  "od-054": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-054.mp3",
+    "length": 385832,
+    "sha256": "873237d7e93ac0450894bd0781da415ad3b7b9a7419f9eee32af903af0380dc0"
+  },
+  "od-055": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-055.mp3",
+    "length": 272312,
+    "sha256": "7977266468420c275c97876b18d7dbae4b5530646e083c13b0289b6e73570a08"
+  },
+  "od-056": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-056.mp3",
+    "length": 256712,
+    "sha256": "28dc6e39bf7b6fbe4a7426266b37a808c9b18f86799d7abdd29268c9dfca93fb"
+  },
+  "od-058": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-058.mp3",
+    "length": 287432,
+    "sha256": "31cb991ed277e2091d06af305db53b420d8e85e66fcdc166d479893e26f310b2"
+  },
+  "od-059": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-059.mp3",
+    "length": 97112,
+    "sha256": "4241744f6c3575f7c74620f535f080ad14f1249c3643e9f63ec89f303a622b57"
+  },
+  "od-060": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-060.mp3",
+    "length": 235592,
+    "sha256": "0ebcd8101b9fd203aeae5ed1a5d3419349d59a004c48d90177d63dea7b8ee0d6"
+  },
+  "od-061": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-061.mp3",
+    "length": 120632,
+    "sha256": "bbe998b93e317f72ec5868330266829df1a03c66ddfb78583966833428ab914b"
+  },
+  "od-062": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-062.mp3",
+    "length": 899672,
+    "sha256": "c6d9be90e6f03d79f109a9fd24c4e4539f333d610ca90336bc0e7a65e1d34ef2"
+  },
+  "od-063": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-063.mp3",
+    "length": 339032,
+    "sha256": "167aa4ab90ad0d4e576f5725787082a5c32f8eb69b121ab45be44d6cf6d03172"
+  },
+  "od-064": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-064.mp3",
+    "length": 468872,
+    "sha256": "da1f369618aad67eacb209989cca534610b466ce4d34a95b3f18f9991ae2aa24"
+  },
+  "od-065": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-065.mp3",
+    "length": 248792,
+    "sha256": "4faf46fee540768d844aec42eccf12e8aec73489d0f74136c49bc175758423ba"
+  },
+  "od-068": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-068.mp3",
+    "length": 574712,
+    "sha256": "3e1c6377798f0d6bf1c8d06f01d18de0ea980886077f672ccbde3996f5ff2e07"
+  },
+  "od-233": {
+    "url": "https://audio.opendua.org/hisn/v0.0.3/OD-233.mp3",
+    "length": 206312,
+    "sha256": "83a94a9d0d27795894f9ef4aa86bcccfb3669678f54f64b1210d332eec1460ae"
+  }
+}

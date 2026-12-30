@@ -1,0 +1,14 @@
+#mush-update-sheet{box-sizing:border-box;width:min(calc(100% - 36px),430px);max-height:calc(100% - 32px);padding:0;margin:auto;border:1px solid #476459;border-radius:23px;background:#142720;color:#f2f9f4;font:inherit;overflow:auto;box-shadow:0 24px 60px #0006}
+#mush-update-sheet::backdrop{background:#0a1411bb}
+.mush-update-shell{padding:24px;display:flex;flex-direction:column;gap:12px;text-align:start}
+.mush-update-shell h2,.mush-update-shell p{margin:0;line-height:1.55}
+.mush-update-shell h2{font-size:26px;font-weight:800;line-height:1.35}
+.mush-update-shell p{font-size:15px;color:#d2e4d9;white-space:pre-line;overflow-wrap:anywhere}
+.mush-update-shell .mush-update-kicker{font-size:13px;color:#9bddb4;font-weight:700}
+.mush-update-shell .mush-update-detail{font-size:13px;color:#bbd0c2}
+.mush-update-shell .mush-update-notes{background:#1d3a2f;border-radius:13px;padding:12px;color:#edfff3}
+.mush-update-actions{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:8px}
+.mush-update-actions button{min-height:46px;padding:9px 16px;color:#ecfff2;background:#1b352a;border:1px solid #476459;border-radius:12px;font:inherit;font-weight:700;font-size:14px;line-height:1.35;cursor:pointer}
+.mush-update-actions button.mush-update-primary{background:#a5e9ba;color:#113421;border-color:#a5e9ba;flex:1}
+.mush-update-actions button:focus-visible{outline:2px solid #dcfcea;outline-offset:2px}
+#mush-update-progress{width:100%;height:13px;accent-color:#a5e9ba}

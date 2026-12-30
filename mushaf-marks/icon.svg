@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+ <defs>
+  <linearGradient id="cover" x1="8%" x2="87%" y1="0" y2="100%"><stop stop-color="#c2ff9b"/><stop offset=".32" stop-color="#409e60"/><stop offset=".72" stop-color="#206f57"/><stop offset="1" stop-color="#124548"/></linearGradient>
+  <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fffce8"/><stop offset=".55" stop-color="#ffe3a8"/><stop offset="1" stop-color="#eab671"/></linearGradient>
+  <linearGradient id="gold" x1="10%" x2="75%" y2="100%"><stop stop-color="#fffaba"/><stop offset=".29" stop-color="#eda44b"/><stop offset=".5" stop-color="#ffeb9c"/><stop offset=".82" stop-color="#d99234"/><stop offset="1" stop-color="#99512b"/></linearGradient>
+  <linearGradient id="glass" x1="18%" x2="100%" y2="95%"><stop stop-color="#edfffb" stop-opacity=".96"/><stop offset=".55" stop-color="#83e8d3" stop-opacity=".55"/><stop offset="1" stop-color="#3db09d" stop-opacity=".62"/></linearGradient>
+ </defs>
+ <ellipse cx="64" cy="112" rx="42" ry="7" fill="#163f35" opacity=".19"/>
+ <g transform="rotate(-9 55 62)">
+  <rect x="24" y="17" width="60" height="86" rx="11" fill="#103d3f" stroke="#285e45" stroke-width="2.5"/>
+  <path d="M34 22h44v76H34c-5.5 0-8-3-8-7V30c0-4.5 3-8 8-8Z" fill="url(#paper)"/>
+  <path d="M31 94h47m-43-4h43" stroke="#bf8d53" stroke-width="1.3" opacity=".68"/>
+  <path d="M32 16h45c4 0 7 3 7 7v59c0 4-3 7-7 7H34c-4 0-7 1-10 4V25c0-5 3.5-9 8-9Z" fill="url(#cover)" stroke="url(#gold)" stroke-width="2.6"/>
+  <path d="M34 22v61" stroke="#e2ee8d" opacity=".72" stroke-width="1.5"/>
+  <rect x="42" y="29" width="33" height="46" rx="5" fill="url(#paper)" opacity=".95"/>
+  <path d="M51 44h16m-16 8h16m-16 8h11" stroke="#43765b" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+ </g>
+ <path d="m86 83 22 23a6 6 0 0 1-8 8L78 91Z" fill="#82462c" stroke="#843f1f" stroke-width="2"/>
+ <path d="m84 82 22 23a5 5 0 0 1-7 7L77 89Z" fill="url(#gold)"/>
+ <circle cx="75" cy="69" r="22" fill="url(#glass)" stroke="#94602c" stroke-width="7"/>
+ <circle cx="74" cy="68" r="22" fill="none" stroke="url(#gold)" stroke-width="5"/>
+ <path d="M62 66a13 13 0 0 1 10-11" fill="none" stroke="#fff" opacity=".85" stroke-width="3" stroke-linecap="round"/>
+ <path d="M94 21c2.3 7.1 3.8 8.4 10.8 10.8C98 34 96.3 36 94 43c-2.2-7-4-8.9-10.8-11.2 7-2.4 8.6-3.7 10.8-10.8Z" fill="#ffe69d" stroke="#d89644" stroke-width="1"/>
+</svg>

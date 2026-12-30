@@ -1,0 +1,29 @@
+/* Optional coloured tajweed edition: reader dialog. Colours come from the scheme data. */
+.tj-dialog{border:0;padding:0;background:transparent;max-width:100%;width:100%;height:100%;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tj-dialog::backdrop{background:rgba(8,20,16,.55)}
+.tj-shell{background:var(--card,#fbfdf9);color:var(--ink,#12302a);min-height:100%;padding:14px 14px 28px;box-sizing:border-box}
+.tj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tj-top h2{margin:0;font-size:19px;font-family:'Noto Kufi Arabic',system-ui,sans-serif}
+.tj-top p{margin:2px 0 0;font-size:12px;color:var(--muted,#5c7268)}
+.tj-close{font:inherit;font-size:13px;border:1px solid var(--line,#d9e2d5);background:transparent;color:inherit;border-radius:10px;padding:6px 12px}
+.tj-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,sans-serif;font-size:12.5px;margin:8px 0 0}
+.tj-bar button{font:inherit;border:1px solid var(--line,#d9e2d5);background:transparent;color:inherit;border-radius:10px;padding:6px 10px}
+.tj-bar button[disabled]{opacity:.4}
+.tj-legend{margin:0 0 10px;font-family:system-ui,sans-serif;font-size:12.5px}
+.tj-legend summary{cursor:pointer;color:var(--muted,#5c7268)}
+.tj-legend ul{list-style:none;padding:8px 0 0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.tj-legend li{display:flex;align-items:center;gap:7px}
+.tj-sw{width:14px;height:14px;border-radius:4px;flex:0 0 auto;border:1px solid rgba(0,0,0,.08)}
+/* continuous mushaf text, exactly as the source renders it: no verse numbers,
+   no page breaks. Follows the reading font the user picked; QuranKitab is only a
+   glyph fallback for marks the Amiri Quran subset lacks (U+065E fatha with two dots). */
+.tj-basmalah{text-align:center;margin:0 0 4px}
+/* end-of-verse ornament ۝ with the verse number inside it, as in the printed mushaf */
+.tj-end{color:#a67c2e;margin:0 .18em;font-size:1.18em}
+/* the mushaf's own face: KFGQPC Hafs Uthmanic Script (already embedded in the app as
+   QuranHafsMadina); it covers every codepoint of this corpus. Not the user's reading font. */
+.tj-flow{font-family:'QuranHafsMadina','QuranKitab',serif;font-size:var(--quran-size,26px);line-height:2.05;text-align:justify;direction:rtl;padding:0}
+/* printed page: cream leaf inside a gold double rule, clean margins around the text */
+.tj-page{position:relative;background:#fffdf6;border:1px solid #c2a05a;padding:20px 16px 22px;margin:2px 0 10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tj-page:before{content:"";position:absolute;inset:5px;border:2px solid #c2a05a;border-radius:2px;pointer-events:none}
+.tj-page:after{content:"";position:absolute;inset:9px;border:1px solid rgba(194,160,90,.55);pointer-events:none}

@@ -1,0 +1,5 @@
+OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.
+https://opendua.org/licence/data
+https://creativecommons.org/licenses/by/4.0/
+https://opendua.org/v0.0.5/catalogue.json
+This selection subsets the versioned dataset; Mushafi uses some of the Arabic texts, its own titles and meanings and its existing audio. No OpenDua audio is included.

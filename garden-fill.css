@@ -1,0 +1,17 @@
+@media (min-height:600px) and (max-width:599px){
+ #adh-category-page.mshf-tasbih-garden #dhikr-garden{
+  position:relative;inset-inline-start:-2%;width:104%;max-width:none;padding-inline:9px;
+  min-height:calc(100svh - 170px - env(safe-area-inset-bottom,0px));
+  display:grid;grid-template-rows:auto auto 1fr auto;align-content:stretch;
+ }
+ #dhikr-garden .garden-land{grid-auto-rows:1fr;gap:8px}
+ #dhikr-garden .garden-plot{
+  min-width:0;overflow:hidden;padding:6px 3px 9px;
+  grid-template-rows:minmax(0,1fr) auto auto;align-items:center;
+ }
+ #dhikr-garden .garden-plot img{
+  width:calc(100% + 9px);max-width:none;height:auto;aspect-ratio:1;
+  max-height:100%;object-fit:contain;align-self:center;
+ }
+ #dhikr-garden .garden-plot span,#dhikr-garden .garden-plot small{text-align:center}
+}

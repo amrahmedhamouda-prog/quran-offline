@@ -1,0 +1,112 @@
+/* Opt-in Mushafi palette adapters. No default or installed theme colors are modified. */
+:root[data-theme][data-mpalette] {
+  --bg:var(--mp-bg);--card:var(--mp-surface);--ink:var(--mp-text);--muted:var(--mp-muted);
+  --accent:var(--mp-accent);--on-accent:var(--mp-on-action);--accent-soft:var(--mp-tint);--line:var(--mp-divider);
+  --mg-paper:var(--mp-surface);--mg-border:var(--mp-divider);--mg-soft:var(--mp-tint);--mg-wash:var(--mp-bg);
+  --mg-ink:var(--mp-text);--mg-muted:var(--mp-muted);--mg-shadow:color-mix(in srgb,var(--mp-hero-end) 17%,transparent);
+  --mg-pine:var(--mp-hero-start);--mg-deep:var(--mp-hero-end);--mg-gold:var(--mp-hero-detail);
+  --audio-bg:var(--mp-hero-end);--audio-ink:var(--mp-hero-ink);--audio-muted:var(--mp-hero-ink);--audio-progress:var(--mp-hero-detail);
+}
+:root[data-theme][data-mpalette] #view :is(.mpr-hero,.mpr-qibla,.mglass-adhan-title){
+  background:linear-gradient(142deg,var(--mp-hero-start),var(--mp-hero-end));color:var(--mp-hero-ink);
+  border-color:var(--mp-input-border);
+}
+:root[data-mpalette] #view :is(.mpr-hero,.mpr-qibla,.mglass-adhan-title) :is(h2,p){color:var(--mp-hero-ink)}
+:root[data-mpalette] #view :is(.mpr-hero,.mglass-adhan-title) small{color:var(--mp-hero-detail)}
+:root[data-mpalette] #view .mpr-hero .mglass-count{
+  background:linear-gradient(150deg,var(--mp-hero-start),var(--mp-hero-end));
+  border-color:var(--mp-hero-detail);box-shadow:inset 0 1px 2px #ffffff54,0 4px 8px #0005;
+}
+:root[data-mpalette] #view .mpr-hero .mglass-count b{
+  color:var(--mp-hero-detail);background:var(--mp-hero-end);border-color:var(--mp-hero-detail);text-shadow:none;box-shadow:none;
+}
+:root[data-mpalette] #view .mpr-qibla .mpr-primary {background:var(--mp-hero-detail);color:var(--mp-hero-end)!important}
+:root[data-mpalette] #view :is(input:not([type=checkbox]):not([type=radio]),select,.search) {border-color:var(--mp-input-border)}
+:root[data-mpalette] #view :is(.ml-top>span,.ml-section>button,.ml-back,.mglass-resume-copy b){color:var(--mp-accent)}
+:root[data-mpalette] #view .mglass-head span {color:var(--mp-muted)}
+:root[data-mpalette] #view .mglass-resume.ml-resume {background:linear-gradient(130deg,var(--mp-hero),var(--mp-surface))}
+:root[data-mpalette] #view .mglass-soon .ml-badge {color:var(--mp-secondary)}
+:root[data-mpalette] #view .mpr-row.mpr-next {border-inline-start:3px solid var(--mp-accent)}
+:root[data-mpalette] #view .mpr-tabs button[aria-pressed=true] {color:var(--mp-accent)}
+:root[data-mpalette] #view .mpr-top .mpr-pill {color:var(--mp-accent);border-color:var(--mp-input-border)}
+:root[data-mpalette] .audiobar.mshf-mini-player .in {background:var(--mp-hero-end);color:var(--mp-hero-ink)}
+:root[data-mpalette] .audiobar.mshf-mini-player #ab-play{background:var(--mp-action);color:var(--mp-on-action)}
+:root[data-mpalette] #surah-tafsir {
+  --tp-bg:var(--bg);--tp-card:var(--card);--tp-ink:var(--ink);--tp-muted:var(--muted);--tp-line:var(--line);
+  --tp-active:var(--accent-soft);--tp-green:var(--accent);background:var(--tp-bg);color:var(--tp-ink);border-color:var(--tp-line)
+}
+:root[data-theme][data-mpalette] body:is(.madina-index-page,.madina-reading-body){
+  --mushaf-bg:var(--bg);--mushaf-card:var(--card);--mushaf-ink:var(--ink);--mushaf-muted:var(--muted);
+  --mushaf-green:var(--accent);--mushaf-selected:var(--accent-soft);--mushaf-rule:var(--accent);--mushaf-line:var(--line)
+}
+.mp-collection {margin-block-start:12px;padding-block-start:8px;border-block-start:1px solid var(--line);color:var(--ink)}
+.mp-collection summary {min-block-size:44px;cursor:pointer;font-size:.94rem;font-weight:700;line-height:1.4;align-content:center;color:var(--accent);overflow-wrap:anywhere}
+.mp-collection summary small {margin-inline:6px;color:var(--muted);font-size:.77rem;font-weight:500}
+.mp-body {display:grid;gap:10px;padding:3px 0 5px}
+.mp-field {margin:0;padding:0;border:0;min-inline-size:0}
+.mp-field legend {font-size:.86rem;font-weight:700;color:var(--ink);margin:0 0 6px}
+.mp-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mp-mode-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mp-grid button,.mp-mode-grid button{
+  font:inherit;font-size:.83rem;line-height:1.27;min-block-size:44px;inline-size:100%;min-inline-size:0;
+  padding:5px 6px;border:1px solid var(--mp-input-border,var(--line));border-radius:10px;
+  background:var(--card);color:var(--ink);cursor:pointer;overflow-wrap:anywhere
+}
+.mp-grid button {display:grid;grid-template-columns:20px minmax(0,1fr) 12px;gap:5px;align-items:center;text-align:start}
+.mp-mode-grid button {text-align:center}
+.mp-grid button[aria-pressed=true],.mp-mode-grid button[aria-pressed=true]{
+  background:var(--accent-soft);color:var(--accent);border-color:var(--accent);outline:1px solid var(--accent);outline-offset:-2px;font-weight:700
+}
+.mp-grid button:focus-visible,.mp-mode-grid button:focus-visible,.mp-collection summary:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.mp-chip {
+  width:20px;height:20px;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:50%;
+  background:conic-gradient(from 0deg,var(--swatch-base) 0deg 180deg,var(--swatch-gold) 180deg 270deg,var(--swatch-bright) 270deg 360deg)
+}
+.mp-check {visibility:hidden;line-height:1;color:var(--accent);font-size:.8em}
+.mp-grid button[aria-pressed=true] .mp-check {visibility:visible}
+
+/* One opt-in palette drives both legacy component tokens and Mint chrome. */
+:root[data-theme][data-mpalette][data-mpalette-mode] {
+  --bg:var(--mp-bg);--card:var(--mp-surface);--ink:var(--mp-text);--muted:var(--mp-muted);
+  --accent:var(--mp-accent);--on-accent:var(--mp-on-action);--accent-soft:var(--mp-tint);--line:var(--mp-divider);
+  --quiet:var(--mp-tint);--paper:var(--mp-surface);
+  --mint-bg:var(--mp-bg);--mint-paper:var(--mp-surface);--mint-wash:var(--mp-tint);--mint-line:var(--mp-divider);
+  --mint-ink:var(--mp-text);--mint-muted:var(--mp-muted);--mint-accent:var(--mp-action);--mint-on:var(--mp-on-action);
+  --mint-prayer-bg:var(--mp-raised);--mint-prayer-box:var(--mp-surface);--mint-prayer-edge:var(--mp-divider);
+  --mint-prayer-ink:var(--mp-text);--mint-prayer-muted:var(--mp-muted);
+  --mg-paper:var(--mp-surface);--mg-border:var(--mp-divider);--mg-soft:var(--mp-tint);--mg-wash:var(--mp-bg);
+  --mg-ink:var(--mp-text);--mg-muted:var(--mp-muted);--mg-pine:var(--mp-action);--mg-deep:var(--mp-hero-end);
+  --mg-gold:var(--mp-hero-detail);--mg-shadow:color-mix(in srgb,var(--mp-hero-end) 20%,transparent);
+  --audio-bg:var(--mp-hero-end);--audio-ink:var(--mp-hero-ink);--audio-muted:var(--mp-hero-ink);--audio-progress:var(--mp-hero-detail);
+}
+:root[data-mpalette] body.ml-launcher .mglass-top {
+  background:linear-gradient(0deg,var(--mp-bg),transparent 42%),linear-gradient(var(--mp-direction,270deg),color-mix(in srgb,var(--mp-hero-end) 94%,transparent),color-mix(in srgb,var(--mp-hero-start) 78%,transparent) 44%,color-mix(in srgb,var(--mp-hero-end) 21%,transparent)),url('../mint/mosque-hero.webp') center 53%/cover no-repeat;
+  color:var(--mp-hero-ink);border-color:var(--mp-divider);
+}
+:root[dir=ltr][data-mpalette] body.ml-launcher .mglass-top{--mp-direction:90deg}
+:root[data-mpalette] #view .mglass-resume-copy b{background:var(--mp-action);color:var(--mp-on-action)}
+:root[data-mpalette] body.madina-reading-body :is(#madina-reader-toolbar,.madina-tools-reveal){background:var(--mp-raised);border-color:var(--mp-divider);color:var(--mp-text)}
+:root[data-mpalette] body.madina-reading-body .madina-reader-panel{background:var(--mp-surface);border-color:var(--mp-divider);color:var(--mp-text)}
+:root[data-mpalette] #view .mint-kaaba{stroke:var(--mp-accent)}
+:root[data-mpalette] #view .mint-qibla {color:var(--mp-text);background:var(--mp-raised);border-color:var(--mp-divider)}
+:root[data-mpalette] #view .mint-qibla :is(h2,p){color:var(--mp-text)}
+:root[data-mpalette] #view .mint-qibla .mpr-primary{background:var(--mp-action);color:var(--mp-on-action)!important}
+:root[data-mpalette] #view :is(.mint-home-prayer,.mint-adh-title,.mint-qibla-list,.mint-qibla-extra){box-shadow:0 3px 12px var(--mg-shadow)}
+:root[data-mpalette] #view .mar-dhikr{border-color:var(--mp-divider)}
+:root[data-mpalette] :is(.kh-dialog,.mar-dialog)::backdrop{background:color-mix(in srgb,var(--mp-hero-end) 70%,transparent)}
+:root[data-mpalette] .mshf-adh-audio-pack button{background:var(--mp-action);color:var(--mp-on-action)}
+:root[data-theme][data-mpalette] .mmarks-card{background:var(--mp-surface)}
+:root[data-theme][data-mpalette] .mmarks-sheet{--mm-mark:var(--mp-accent);--mm-panel:var(--mp-surface);--mm-highlight:var(--mp-tint)}
+:root[data-theme][data-mpalette] {--mshf-lip:color-mix(in srgb,var(--mp-divider) 72%,var(--mp-bg));--mshf-gloss:color-mix(in srgb,var(--mp-accent) 18%,transparent)}
+:root[data-mpalette] body.madina-reading-body .madina-image-placeholder{color:var(--mp-muted);background:var(--mp-bg)}
+:root[data-mpalette] :is(.tabbar,body.madina-reading-body .tabbar,body.madina-index-page .tabbar) {background:var(--mp-surface);border-color:var(--mp-divider)}
+:root[data-mpalette] progress{appearance:none;accent-color:var(--mp-accent);background:var(--mp-tint);border-radius:100px}
+:root[data-mpalette] progress::-webkit-progress-bar{background:var(--mp-tint);border-radius:100px}
+:root[data-mpalette] progress::-webkit-progress-value{background:var(--mp-accent);border-radius:100px}
+:root[data-mpalette] progress::-moz-progress-bar{background:var(--mp-accent);border-radius:100px}
+
+/* Artwork uses transparent source edges in every appearance, including standard themes. */
+body .mint-photo, body .mint-photo.m-color-resume {mask-image:none;background:none;filter:none}
+body .mglass-icon{filter:none}
+/* The active tab already has a theme-colored selection surface. Do not also put a chip behind its illustration. */
+body .tabbar.ml-nav button.on .e { background:transparent; border-color:transparent; box-shadow:none }
