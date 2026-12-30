@@ -12,33 +12,6 @@ const options=(pairs,n)=>pairs.map(([val,ar,eng])=>`<option value="${val}"${val=
 const checkbox=(name,title,on,disabled=false)=>`<label class="mar-check"><input type="checkbox" name="${name}" ${on?'checked':''} ${disabled?'disabled':''}><span>${title}</span></label>`;
 const time=(name,title,num)=>`<label class="mar-row"><span>${title}</span><input type="time" required name="${name}" value="${mins(num)}" dir="ltr"></label>`;
 const button=(action,name)=>`<button type="button" data-mar="${action}">${name}</button>`;
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const voicedList=()=>Array.isArray(window.MushafiFloatingAudioCatalogue)?window.MushafiFloatingAudioCatalogue:[];
-function voiced(){
- const list=voicedList();
- if(!list.length)return '';
- const rows=list.map(v=>`<div><span><b lang="ar" dir="rtl">${esc(v.label||'')}</b></span><button type="button" data-adhkar-audio="${esc(v.key)}">${tr('استماع','Listen')}</button></div>`).join('');
- return `<section data-mar-voiced aria-labelledby="mar-voiced-title"><h3 id="mar-voiced-title">${tr('الأذكار المسموعة','Voiced adhkar')}</h3>
- <p>${tr('تسع تسجيلات بصوت محمد جمعة، محفوظة داخل التطبيق وتعمل من سماعة الهاتف.','Nine recordings by Mohamed Gomaa, stored inside the app and played through the phone speaker.')}</p>
- <div class="mshf-adhan-media" id="mshf-adhkar-audio-list">${rows}</div>
- <div id="mshf-voiced-settings"></div>
- <p id="mshf-voiced-status" role="status"></p>
- <p id="mshf-adhkar-audio-note" role="status"></p></section>`;
-}
-const mshfGapFix=state=>{
- if(!state||!state.overlayAutomatic||!state.overlay||!state.salawat)return null;
- const os=Number(state.overlayStart),op=Number(state.overlayPeriod),vs=Number(state.start),vp=Number(state.period);
- if(![os,op,vs,vp].every(Number.isFinite)||op<5||vp<5)return null;
- const onCard=m=>((m-os)%op+op)%op===0;
- const span=Math.max(1,Math.min(state.end>state.start?state.end-state.start:1440,1440));
- const offsets=op===vp?[Math.floor(op/2)]:[...Array(op)].map((_,i)=>i+1);
- for(const off of offsets){
-  const cand=(vs+off)%1440;let ok=true;
-  for(let m=cand;m<cand+span;m+=vp){if(onCard(m%1440)){ok=false;break;}}
-  if(ok)return cand===vs?null:{start:cand};
- }
- return null;
-};
 const markup=()=>plugin()?`<details class="card settings-card mar" id="${id}"><summary>${tr('الأذكار على الشاشة','On-screen adhkar')}</summary><div data-mar-body></div></details>`:'';
 const updateOverlayPermission=(form,s)=>{
  const show=form.elements.overlay, allowed=s.overlaySupported&&s.overlayPermission;
@@ -64,9 +37,7 @@ const overlayTestMessage=(reason)=>({
 let epoch=0,previewActive=false;
 const stopSample=async()=>{if(!previewActive)return;previewActive=false;await plugin()?.stopPreview();};
 const load=async panel=>{ const now=++epoch,body=panel.querySelector('[data-mar-body]');
- try {const state=await plugin().getState();if(now!==epoch||!panel.isConnected)return;
-  try{const fixed=mshfGapFix(state);if(fixed){const saved=await plugin().saveUnified(fixed);Object.assign(state,saved);}}catch(_){}
-  paint(panel,state);}
+ try {const state=await plugin().getState();if(now!==epoch||!panel.isConnected)return;paint(panel,state);}
  catch{if(now===epoch&&panel.isConnected)body.textContent=tr('تعذّر فتح إعدادات التذكير.','Could not open reminder settings.');}
 };
 function paint(panel,s){
@@ -86,7 +57,6 @@ function paint(panel,s){
  <p>${tr('يمكن أن تظهر البطاقة فوق تطبيق آخر. لا تقرأ البطاقة محتوى التطبيقات.', 'The card can appear over another app. It does not read the other app.')}</p>
  ${button('overlaySettings',tr('فتح إعداد إذن الظهور فوق التطبيقات','Open display-over-apps permission'))}</div>
  ${!s.overlaySupported?`<p>${tr('العرض فوق التطبيقات يتطلّب أندرويد ١١ أو أحدث.','Display over apps requires Android 11 or later.')}</p>`:''}
- ${voiced()}
 
  <section data-mar-auto aria-labelledby="mar-auto-title">
  <h3 id="mar-auto-title">${tr('الظهور التلقائي','Automatic floating card')}</h3>
@@ -132,15 +102,6 @@ function paint(panel,s){
  form.addEventListener('submit',async e=>{e.preventDefault();const f=form.elements;
    const data={selected:[...draft],overlay:f.overlay.checked,morning:f.morning.checked,evening:f.evening.checked,salawat:f.salawat.checked,vibrate:f.vibrate.checked,morningAt:minute(f.morningAt.value),eveningAt:minute(f.eveningAt.value),start:minute(f.start.value),end:minute(f.end.value),period:Number(f.period.value),font:Number(f.font.value),ink:f.ink.value,family:f.family.value,sound:f.sound.value};
    Object.assign(data,{overlayAutomatic:f.overlayAutomatic.checked,overlayPeriod:Number(f.overlayPeriod.value),overlayStart:minute(f.overlayStart.value),overlayEnd:minute(f.overlayEnd.value)});
-   if(data.overlayAutomatic&&data.overlay&&data.salawat&&Number.isFinite(data.overlayStart)&&Number.isFinite(data.overlayPeriod)&&Number.isFinite(data.start)&&Number.isFinite(data.period)){
-    const cardSlot=m=>{const d=(m-data.overlayStart)%data.overlayPeriod;return (d+data.overlayPeriod)%data.overlayPeriod===0;};
-    const span=Math.max(1,Math.min(data.end>data.start?data.end-data.start:1440,1440));
-    let moved=null;
-    const candidates=data.overlayPeriod===data.period?[Math.floor(data.overlayPeriod/2)]:[...Array(Math.max(2,data.overlayPeriod))].map((_,i)=>i+1);
-    for(const off of candidates){const cand=(data.start+off)%1440;let ok=true;for(let m=cand;m<cand+span;m+=data.period){if(cardSlot(m%1440)){ok=false;break;}}if(ok){moved=cand;break;}}
-    if(moved!==null&&moved!==data.start)data.start=moved;
-   }
-
    if(data.overlayAutomatic&&(!data.overlay||!draft.length)){notice(tr('فعّل الظهور فوق التطبيقات واختر ذكرًا واحدًا على الأقل.','Allow display over other apps and choose at least one phrase.'));return;}
    if(data.overlayStart===data.overlayEnd){notice(tr('اختر وقتين مختلفين لبداية الظهور التلقائي ونهايته.','Choose different start and end times for the automatic card.'));return;}
    if(data.salawat&&data.start===data.end){notice(tr('اختر وقتين مختلفين للبداية والنهاية.','Choose different start and end times.'));return;}
